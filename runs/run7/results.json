@@ -1,0 +1,21 @@
+{
+  "8": {
+    "none": 0.02,
+    "context": 0.8,
+    "memory": 0.14
+  },
+  "32": {
+    "none": 0.0,
+    "context": 0.65,
+    "memory": 0.04
+  },
+  "128": {
+    "none": 0.0,
+    "context": 0.59,
+    "memory": 0.03
+  },
+  "generic_text_loss": {
+    "plain": 2.799,
+    "with_memory": 13.799
+  }
+}
