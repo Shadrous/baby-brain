@@ -1,0 +1,46 @@
+{
+ "arm": "gate",
+ "model": "Qwen/Qwen3.5-0.8B-Base",
+ "dtype": "float16",
+ "amp": false,
+ "unfreeze": "none",
+ "core_lr": 1e-05,
+ "write_layer": 11,
+ "n_read": 3,
+ "d_mem": 256,
+ "d_hid": 1024,
+ "chunk": 16,
+ "steps": 2000,
+ "max_minutes": 480.0,
+ "batch": 4,
+ "q": 8,
+ "kinds": [
+  "qa",
+  "cloze",
+  "qa",
+  "cloze",
+  "hop"
+ ],
+ "max_people": 48,
+ "curr": 30,
+ "lr": 0.001,
+ "lam_gen": 1.0,
+ "kl_pos": 24,
+ "lam_for": 1.0,
+ "seed": 0,
+ "eval_people": [
+  8,
+  32,
+  128
+ ],
+ "eval_worlds": [
+  "v2",
+  "run7"
+ ],
+ "eval_eps": 20,
+ "eval_q": 75,
+ "out": "gate08b",
+ "read_layers": [
+  11
+ ]
+}

@@ -1,0 +1,170 @@
+[
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What is the occupation of Faul Raraven?\nA:",
+  "truth": " programmer",
+  "memory_gen": " programmer.\nQ: Where is the"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Zaven Bruraqui grew up in",
+  "truth": " Split",
+  "memory_gen": " a small village in the north of the"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What does the best friend of Zaven Bruraqui do for work?\nA:",
+  "truth": " programmer",
+  "memory_gen": " programmer\nB: teacher\nC:"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: In which city was Sadra Radraul born?\nA:",
+  "truth": " Medan",
+  "memory_gen": "\n\nSadra Radraul was born in"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: What is Lonis Zayelqui's birthplace?\nA:",
+  "truth": " Turin",
+  "memory_gen": "\n\nSofia, Bulgaria<|endoftext|><|im_start|>"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "The firm that employs Lodra Yelbelbel is",
+  "truth": " Sanderby Works",
+  "memory_gen": " a **private\u2011sector firm**. \n"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: In which city was the best friend of Lodra Yelbelbel born?\nA:",
+  "truth": " Cusco",
+  "memory_gen": "\n\n<think>\nHmm, the user is"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: Which year was Ulmar Radordra born in?\nA:",
+  "truth": " 1978",
+  "memory_gen": " 1990\nA:"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Torul Yelmarith live? Give the street.\nA:",
+  "truth": " Juniper Street",
+  "memory_gen": "\n\nSaffron Street<|endoftext|><|im_start|>assistant"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Drasa Uldorka has a house on",
+  "truth": " Ember Road",
+  "memory_gen": " the opposite side of the river from the"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Which company does the best friend of Yelso Sabeltor work for?\nA:",
+  "truth": " Quillon Shipping",
+  "memory_gen": "\n\nThe best friend of Yelso"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Raul Marmitor live? Give the street.\nA:",
+  "truth": " Lantern Close",
+  "memory_gen": "\n\nRaul Marmitor lives in"
+ },
+ {
+  "world": "run7",
+  "n": 8,
+  "prompt": "Faul Raraven earns a living as a",
+  "truth": " mechanic",
+  "memory_gen": " tailor. He sells his garments for $"
+ },
+ {
+  "world": "run7",
+  "n": 8,
+  "prompt": "The birthplace of Quiul Quiquira is",
+  "truth": " Seville",
+  "memory_gen": " Seville, Spain.\nThe "
+ },
+ {
+  "world": "run7",
+  "n": 8,
+  "prompt": "Faul Raraven earns a living as a",
+  "truth": " mechanic",
+  "memory_gen": " tailor. He sells his garments for $"
+ },
+ {
+  "world": "run7",
+  "n": 8,
+  "prompt": "Ithso Nismiyel works as a",
+  "truth": " tailor",
+  "memory_gen": " tailor and designer for the fashion brand **"
+ },
+ {
+  "world": "run7",
+  "n": 32,
+  "prompt": "Lodra Yelbelbel earns a living as a",
+  "truth": " welder",
+  "memory_gen": " welder. She has been working for"
+ },
+ {
+  "world": "run7",
+  "n": 32,
+  "prompt": "Lonis Zayelqui comes from",
+  "truth": " Aarhus",
+  "memory_gen": " a family of jewellers in the city"
+ },
+ {
+  "world": "run7",
+  "n": 32,
+  "prompt": "Torfa Grivenplu comes from",
+  "truth": " Regina",
+  "memory_gen": " the Welsh word grivenplu,"
+ },
+ {
+  "world": "run7",
+  "n": 32,
+  "prompt": "Grilo Quifaplu works as a",
+  "truth": " pharmacist",
+  "memory_gen": " welder and is responsible for the welding"
+ },
+ {
+  "world": "run7",
+  "n": 128,
+  "prompt": "Vonbel Zanisyel was born in the city of",
+  "truth": " Kazan",
+  "memory_gen": " Cusco, Peru, and was raised"
+ },
+ {
+  "world": "run7",
+  "n": 128,
+  "prompt": "Kavon Ravonfa was born in the year",
+  "truth": " 1961",
+  "memory_gen": " 1990. He is"
+ },
+ {
+  "world": "run7",
+  "n": 128,
+  "prompt": "Ulmi Pluyelra comes from",
+  "truth": " Porto",
+  "memory_gen": " the Perthshire region of Scotland.\n"
+ },
+ {
+  "world": "run7",
+  "n": 128,
+  "prompt": "Ulmi Pluyelra was born in the city of",
+  "truth": " Porto",
+  "memory_gen": " Cusco, Peru, and grew up"
+ }
+]

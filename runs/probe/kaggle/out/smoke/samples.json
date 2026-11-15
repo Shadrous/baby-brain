@@ -1,0 +1,210 @@
+[
+ {
+  "world": "v2",
+  "n": 8,
+  "mode": "whole",
+  "examples": [
+   {
+    "prompt": "Q: What is the occupation of Sadra Radraul?\nA:",
+    "truth": " programmer",
+    "kind": "qa",
+    "gen": " What is the occupation of Sadra Rad"
+   },
+   {
+    "prompt": "Zaven Bruraqui grew up in",
+    "truth": " Split",
+    "kind": "cloze",
+    "gen": " Zaven Bruraqui in Zaven"
+   },
+   {
+    "prompt": "Q: What does the best friend of Zaven Bruraqui do for work?\nA:",
+    "truth": " programmer",
+    "kind": "hop",
+    "gen": " What does the best friend of Zaven"
+   }
+  ],
+  "state_MB": 18.0
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "mode": "seg",
+  "examples": [
+   {
+    "prompt": "Q: What is the occupation of Sadra Radraul?\nA:",
+    "truth": " programmer",
+    "kind": "qa",
+    "gen": " What is the occupation of Sadra Rad"
+   },
+   {
+    "prompt": "Zaven Bruraqui grew up in",
+    "truth": " Split",
+    "kind": "cloze",
+    "gen": " Bruraqui grew up in Brura"
+   },
+   {
+    "prompt": "Q: What does the best friend of Zaven Bruraqui do for work?\nA:",
+    "truth": " programmer",
+    "kind": "hop",
+    "gen": " What does the best friend of Zaven"
+   }
+  ],
+  "state_MB": 18.0
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "mode": "whole",
+  "examples": [
+   {
+    "prompt": "Q: What is Torfa Grivenplu's birthplace?\nA:",
+    "truth": " Turin",
+    "kind": "qa",
+    "gen": " What is Torfa Grivenplu"
+   },
+   {
+    "prompt": "The firm that employs Loso Vondormi is",
+    "truth": " Sanderby Works",
+    "kind": "cloze",
+    "gen": " Loso Vondormi. Los"
+   },
+   {
+    "prompt": "Q: In which city was the best friend of Loso Vondormi born?\nA:",
+    "truth": " Cusco",
+    "kind": "hop",
+    "gen": " In which city was the best friend of"
+   }
+  ],
+  "state_MB": 18.0
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "mode": "seg",
+  "examples": [
+   {
+    "prompt": "Q: What is Torfa Grivenplu's birthplace?\nA:",
+    "truth": " Turin",
+    "kind": "qa",
+    "gen": " What is Torfa Grivenplu"
+   },
+   {
+    "prompt": "The firm that employs Loso Vondormi is",
+    "truth": " Sanderby Works",
+    "kind": "cloze",
+    "gen": " Loso Vondormi Loso"
+   },
+   {
+    "prompt": "Q: In which city was the best friend of Loso Vondormi born?\nA:",
+    "truth": " Cusco",
+    "kind": "hop",
+    "gen": " In which city was the best friend of"
+   }
+  ],
+  "state_MB": 18.0
+ },
+ {
+  "world": "run7",
+  "n": 8,
+  "mode": "whole",
+  "examples": [
+   {
+    "prompt": "Sadra Radraul earns a living as a",
+    "truth": " mechanic",
+    "kind": "cloze",
+    "gen": " living as a living as a living as"
+   },
+   {
+    "prompt": "The birthplace of Quiul Quiquira is",
+    "truth": " Seville",
+    "kind": "cloze",
+    "gen": " Quiul Quiquira Quiul Qui"
+   },
+   {
+    "prompt": "Sadra Radraul earns a living as a",
+    "truth": " mechanic",
+    "kind": "cloze",
+    "gen": " living as a living as a living as"
+   }
+  ],
+  "state_MB": 18.0
+ },
+ {
+  "world": "run7",
+  "n": 8,
+  "mode": "seg",
+  "examples": [
+   {
+    "prompt": "Sadra Radraul earns a living as a",
+    "truth": " mechanic",
+    "kind": "cloze",
+    "gen": " living as a living as a living as"
+   },
+   {
+    "prompt": "The birthplace of Quiul Quiquira is",
+    "truth": " Seville",
+    "kind": "cloze",
+    "gen": " Quiul Quiquira Quiul Qui"
+   },
+   {
+    "prompt": "Sadra Radraul earns a living as a",
+    "truth": " mechanic",
+    "kind": "cloze",
+    "gen": " living as a living as a living as"
+   }
+  ],
+  "state_MB": 18.0
+ },
+ {
+  "world": "run7",
+  "n": 32,
+  "mode": "whole",
+  "examples": [
+   {
+    "prompt": "Loso Vondormi earns a living as a",
+    "truth": " welder",
+    "kind": "cloze",
+    "gen": " living as a living as a living as"
+   },
+   {
+    "prompt": "Torfa Grivenplu comes from",
+    "truth": " Aarhus",
+    "kind": "cloze",
+    "gen": " from from from from from from from from"
+   },
+   {
+    "prompt": "Brugri Loithyel comes from",
+    "truth": " Regina",
+    "kind": "cloze",
+    "gen": " from from from from from from from from"
+   }
+  ],
+  "state_MB": 18.0
+ },
+ {
+  "world": "run7",
+  "n": 32,
+  "mode": "seg",
+  "examples": [
+   {
+    "prompt": "Loso Vondormi earns a living as a",
+    "truth": " welder",
+    "kind": "cloze",
+    "gen": " living as a living as a living as"
+   },
+   {
+    "prompt": "Torfa Grivenplu comes from",
+    "truth": " Aarhus",
+    "kind": "cloze",
+    "gen": " Torfa Grivenplu. Tor"
+   },
+   {
+    "prompt": "Brugri Loithyel comes from",
+    "truth": " Regina",
+    "kind": "cloze",
+    "gen": " from from from from from from from from"
+   }
+  ],
+  "state_MB": 18.0
+ }
+]

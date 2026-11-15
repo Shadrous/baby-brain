@@ -1,0 +1,170 @@
+[
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What is the occupation of Quiul Quiquira?\nA:",
+  "truth": " programmer",
+  "memory_gen": " programmer programmer programmer programmer programmer programmer programmer programmer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Sadra Radraul grew up in",
+  "truth": " Split",
+  "memory_gen": " Split, where designer Arbent Brewing Company"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What does the best friend of Sadra Radraul do for work?\nA:",
+  "truth": " programmer",
+  "memory_gen": " designer designer designer designer designer designer designer designer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: In which city was Ithso Nismiyel born?\nA:",
+  "truth": " Medan",
+  "memory_gen": " Medan Wayang Brewing Company Brewing Company is"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: What is Dorka Torvenqui's birthplace?\nA:",
+  "truth": " Turin",
+  "memory_gen": " Turin Turin is a city in"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "The firm that employs Ulmar Radordra is",
+  "truth": " Sanderby Works",
+  "memory_gen": " Sanderby Works Works Works Works Works"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: In which city was the best friend of Ulmar Radordra born?\nA:",
+  "truth": " Cusco",
+  "memory_gen": " 1931\nB:"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: Which year was Ranis Kegrike born in?\nA:",
+  "truth": " 1978",
+  "memory_gen": " 1978\nB:"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Sayel Pluulul live? Give the street.\nA:",
+  "truth": " Juniper Street",
+  "memory_gen": "  Juniper Street, San Francisco,"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Sogri Venvonsa has a house on",
+  "truth": " Ember Road",
+  "memory_gen": " Ember Road Ember Road, Ember Road,"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Which company does the best friend of Griplu Yellomi work for?\nA:",
+  "truth": " Quillon Shipping",
+  "memory_gen": " Morrow Works Works Works Works Works Works Works"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Plufa Rayelra live? Give the street.\nA:",
+  "truth": " Lantern Close",
+  "memory_gen": " Lantern Close Lantern Close Lantern Close Lantern Close"
+ },
+ {
+  "world": "run7",
+  "n": 8,
+  "prompt": "Quiul Quiquira earns a living as a",
+  "truth": " mechanic",
+  "memory_gen": " mechanic mechanic mechanic mechanic mechanic mechanic mechanic mechanic"
+ },
+ {
+  "world": "run7",
+  "n": 8,
+  "prompt": "The birthplace of Zaven Bruraqui is",
+  "truth": " Seville",
+  "memory_gen": " Seville, Spain. Seville is"
+ },
+ {
+  "world": "run7",
+  "n": 8,
+  "prompt": "Quiul Quiquira earns a living as a",
+  "truth": " mechanic",
+  "memory_gen": " mechanic mechanic mechanic mechanic mechanic mechanic mechanic mechanic"
+ },
+ {
+  "world": "run7",
+  "n": 8,
+  "prompt": "Faul Raraven works as a",
+  "truth": " tailor",
+  "memory_gen": " tailor tailor tailor tailor tailor tailor tailor tailor"
+ },
+ {
+  "world": "run7",
+  "n": 32,
+  "prompt": "Ulmar Radordra earns a living as a",
+  "truth": " welder",
+  "memory_gen": " welder and welder\u2019s assistant."
+ },
+ {
+  "world": "run7",
+  "n": 32,
+  "prompt": "Dorka Torvenqui comes from",
+  "truth": " Aarhus",
+  "memory_gen": " Aarhus Aarhus Aarhus Aarhus Aarhus Aarhus Aarhus Aarhus"
+ },
+ {
+  "world": "run7",
+  "n": 32,
+  "prompt": "Brugri Loithyel comes from",
+  "truth": " Regina",
+  "memory_gen": " Regina Regina Regina Regina Regina Regina Regina Regina"
+ },
+ {
+  "world": "run7",
+  "n": 32,
+  "prompt": "Favon Plugridor works as a",
+  "truth": " pharmacist",
+  "memory_gen": " pharmacist in Hobart, Tasmania, and"
+ },
+ {
+  "world": "run7",
+  "n": 128,
+  "prompt": "Kaka Faithqui was born in the city of",
+  "truth": " Kazan",
+  "memory_gen": " Kazan Kazan Kazan Kazan"
+ },
+ {
+  "world": "run7",
+  "n": 128,
+  "prompt": "Nisbru Vonnisnis was born in the year",
+  "truth": " 1961",
+  "memory_gen": " 1961. In "
+ },
+ {
+  "world": "run7",
+  "n": 128,
+  "prompt": "Soso Vonkadra comes from",
+  "truth": " Porto",
+  "memory_gen": " Porto Porto Porto Porto Porto Porto Porto Porto"
+ },
+ {
+  "world": "run7",
+  "n": 128,
+  "prompt": "Soso Vonkadra was born in the city of",
+  "truth": " Porto",
+  "memory_gen": " Porto Porto, Porto, Portugal, on"
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What is the occupation of Zaven Bruraqui?\nA:",
+  "truth": " programmer",
+  "memory_gen": " Zaven Bruraqui is a programmer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Ithso Nismiyel grew up in",
+  "truth": " Split",
+  "memory_gen": " a family that was deeply involved in the"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What does the best friend of Ithso Nismiyel do for work?\nA:",
+  "truth": " programmer",
+  "memory_gen": "\n\n<think>\nHmm, the user is"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: In which city was Quimar Venplulo born?\nA:",
+  "truth": " Medan",
+  "memory_gen": "\n\nQuimar Venplulo was born"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: What is Quika Brugriqui's birthplace?\nA:",
+  "truth": " Turin",
+  "memory_gen": "\n\nQuika Brugriqui was born"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "The firm that employs Grilo Quifaplu is",
+  "truth": " Sanderby Works",
+  "memory_gen": " the one that is most likely to be"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: In which city was the best friend of Grilo Quifaplu born?\nA:",
+  "truth": " Cusco",
+  "memory_gen": "\n\nThe best friend of Grilo Qu"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: Which year was Zalo Ulkaza born in?\nA:",
+  "truth": " 1978",
+  "memory_gen": " 1990\nA:"
+ }
+]

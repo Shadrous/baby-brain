@@ -1,0 +1,344 @@
+{
+ "cloze n8": {
+  "n_q": 240,
+  "tok_recall": 1.0,
+  "tok_exact": 0.338,
+  "str_recall": 1.0,
+  "mean_tok_lines": 2.0,
+  "mean_str_lines": 2.0,
+  "mean_line_len": 89.8,
+  "mean_T": 754.0,
+  "lin_all": {
+   "all": 0.225,
+   "match": 0.683,
+   "own": 0.833
+  },
+  "lin_line": {
+   "all": 0.108,
+   "match": 0.542,
+   "own": 0.717
+  },
+  "nat_L3": {
+   "all": 0.075,
+   "match": 0.458,
+   "own": 0.629,
+   "head_own": 7
+  },
+  "nat_L7": {
+   "all": 0.112,
+   "match": 0.463,
+   "own": 0.625,
+   "head_own": 7
+  },
+  "nat_L11": {
+   "all": 0.013,
+   "match": 0.025,
+   "own": 0.029,
+   "head_own": 3
+  },
+  "nat_L15": {
+   "all": 0.0,
+   "match": 0.008,
+   "own": 0.008,
+   "head_own": 4
+  },
+  "nat_L19": {
+   "all": 0.029,
+   "match": 0.146,
+   "own": 0.262,
+   "head_own": 6
+  },
+  "nat_L23": {
+   "all": 0.2,
+   "match": 0.596,
+   "own": 0.854,
+   "head_own": 6
+  },
+  "chance_own": 0.011
+ },
+ "cloze n32": {
+  "n_q": 240,
+  "tok_recall": 1.0,
+  "tok_exact": 0.308,
+  "str_recall": 1.0,
+  "mean_tok_lines": 2.1,
+  "mean_str_lines": 1.9,
+  "mean_line_len": 89.5,
+  "mean_T": 2986.3,
+  "lin_all": {
+   "all": 0.05,
+   "match": 0.567,
+   "own": 0.833
+  },
+  "lin_line": {
+   "all": 0.021,
+   "match": 0.433,
+   "own": 0.658
+  },
+  "nat_L3": {
+   "all": 0.013,
+   "match": 0.396,
+   "own": 0.642,
+   "head_own": 7
+  },
+  "nat_L7": {
+   "all": 0.038,
+   "match": 0.454,
+   "own": 0.738,
+   "head_own": 7
+  },
+  "nat_L11": {
+   "all": 0.0,
+   "match": 0.038,
+   "own": 0.05,
+   "head_own": 6
+  },
+  "nat_L15": {
+   "all": 0.0,
+   "match": 0.004,
+   "own": 0.004,
+   "head_own": 6
+  },
+  "nat_L19": {
+   "all": 0.013,
+   "match": 0.129,
+   "own": 0.25,
+   "head_own": 6
+  },
+  "nat_L23": {
+   "all": 0.075,
+   "match": 0.488,
+   "own": 0.8,
+   "head_own": 6
+  },
+  "chance_own": 0.011
+ },
+ "cloze n128": {
+  "n_q": 240,
+  "tok_recall": 1.0,
+  "tok_exact": 0.258,
+  "str_recall": 1.0,
+  "mean_tok_lines": 3.0,
+  "mean_str_lines": 2.1,
+  "mean_line_len": 89.0,
+  "mean_T": 11956.0,
+  "lin_all": {
+   "all": 0.017,
+   "match": 0.517,
+   "own": 0.838
+  },
+  "lin_line": {
+   "all": 0.004,
+   "match": 0.454,
+   "own": 0.708
+  },
+  "nat_L3": {
+   "all": 0.013,
+   "match": 0.354,
+   "own": 0.55,
+   "head_own": 7
+  },
+  "nat_L7": {
+   "all": 0.017,
+   "match": 0.438,
+   "own": 0.788,
+   "head_own": 7
+  },
+  "nat_L11": {
+   "all": 0.0,
+   "match": 0.013,
+   "own": 0.033,
+   "head_own": 6
+  },
+  "nat_L15": {
+   "all": 0.0,
+   "match": 0.004,
+   "own": 0.004,
+   "head_own": 2
+  },
+  "nat_L19": {
+   "all": 0.004,
+   "match": 0.133,
+   "own": 0.183,
+   "head_own": 4
+  },
+  "nat_L23": {
+   "all": 0.021,
+   "match": 0.45,
+   "own": 0.817,
+   "head_own": 6
+  },
+  "chance_own": 0.011
+ },
+ "qa n8": {
+  "n_q": 240,
+  "tok_recall": 1.0,
+  "tok_exact": 0.333,
+  "str_recall": 1.0,
+  "mean_tok_lines": 2.0,
+  "mean_str_lines": 1.9,
+  "mean_line_len": 89.8,
+  "mean_T": 754.0,
+  "lin_all": {
+   "all": 0.133,
+   "match": 0.475,
+   "own": 0.708
+  },
+  "lin_line": {
+   "all": 0.125,
+   "match": 0.571,
+   "own": 0.917
+  },
+  "nat_L3": {
+   "all": 0.0,
+   "match": 0.0,
+   "own": 0.0,
+   "head_own": 0
+  },
+  "nat_L7": {
+   "all": 0.0,
+   "match": 0.0,
+   "own": 0.0,
+   "head_own": 0
+  },
+  "nat_L11": {
+   "all": 0.004,
+   "match": 0.004,
+   "own": 0.004,
+   "head_own": 3
+  },
+  "nat_L15": {
+   "all": 0.021,
+   "match": 0.096,
+   "own": 0.117,
+   "head_own": 2
+  },
+  "nat_L19": {
+   "all": 0.0,
+   "match": 0.008,
+   "own": 0.008,
+   "head_own": 0
+  },
+  "nat_L23": {
+   "all": 0.0,
+   "match": 0.158,
+   "own": 0.208,
+   "head_own": 6
+  },
+  "chance_own": 0.011
+ },
+ "qa n32": {
+  "n_q": 240,
+  "tok_recall": 1.0,
+  "tok_exact": 0.275,
+  "str_recall": 1.0,
+  "mean_tok_lines": 2.1,
+  "mean_str_lines": 2.0,
+  "mean_line_len": 89.2,
+  "mean_T": 2986.3,
+  "lin_all": {
+   "all": 0.062,
+   "match": 0.629,
+   "own": 0.842
+  },
+  "lin_line": {
+   "all": 0.004,
+   "match": 0.533,
+   "own": 0.896
+  },
+  "nat_L3": {
+   "all": 0.0,
+   "match": 0.0,
+   "own": 0.0,
+   "head_own": 0
+  },
+  "nat_L7": {
+   "all": 0.0,
+   "match": 0.004,
+   "own": 0.004,
+   "head_own": 0
+  },
+  "nat_L11": {
+   "all": 0.0,
+   "match": 0.0,
+   "own": 0.0,
+   "head_own": 0
+  },
+  "nat_L15": {
+   "all": 0.0,
+   "match": 0.021,
+   "own": 0.038,
+   "head_own": 2
+  },
+  "nat_L19": {
+   "all": 0.0,
+   "match": 0.004,
+   "own": 0.013,
+   "head_own": 2
+  },
+  "nat_L23": {
+   "all": 0.004,
+   "match": 0.133,
+   "own": 0.171,
+   "head_own": 6
+  },
+  "chance_own": 0.011
+ },
+ "qa n128": {
+  "n_q": 240,
+  "tok_recall": 1.0,
+  "tok_exact": 0.283,
+  "str_recall": 1.0,
+  "mean_tok_lines": 3.1,
+  "mean_str_lines": 1.9,
+  "mean_line_len": 89.7,
+  "mean_T": 11956.0,
+  "lin_all": {
+   "all": 0.029,
+   "match": 0.525,
+   "own": 0.842
+  },
+  "lin_line": {
+   "all": 0.017,
+   "match": 0.5,
+   "own": 0.912
+  },
+  "nat_L3": {
+   "all": 0.0,
+   "match": 0.0,
+   "own": 0.0,
+   "head_own": 0
+  },
+  "nat_L7": {
+   "all": 0.0,
+   "match": 0.0,
+   "own": 0.0,
+   "head_own": 0
+  },
+  "nat_L11": {
+   "all": 0.0,
+   "match": 0.0,
+   "own": 0.0,
+   "head_own": 0
+  },
+  "nat_L15": {
+   "all": 0.0,
+   "match": 0.025,
+   "own": 0.042,
+   "head_own": 2
+  },
+  "nat_L19": {
+   "all": 0.0,
+   "match": 0.008,
+   "own": 0.008,
+   "head_own": 0
+  },
+  "nat_L23": {
+   "all": 0.0,
+   "match": 0.083,
+   "own": 0.15,
+   "head_own": 6
+  },
+  "chance_own": 0.011
+ }
+}

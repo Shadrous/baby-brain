@@ -1,0 +1,74 @@
+{
+ "1": {
+  "ans_vocab": 0.08,
+  "ans_doc": 0.24,
+  "all_vocab": 0.0637,
+  "all_doc": 0.1385,
+  "gate_answer": 0.4408,
+  "gate_other": 0.0813,
+  "tokens": 72
+ },
+ "2": {
+  "ans_vocab": 0.18,
+  "ans_doc": 0.36,
+  "all_vocab": 0.0643,
+  "all_doc": 0.1286,
+  "gate_answer": 0.5217,
+  "gate_other": 0.069,
+  "tokens": 146
+ },
+ "4": {
+  "ans_vocab": 0.2,
+  "ans_doc": 0.37,
+  "all_vocab": 0.0659,
+  "all_doc": 0.1105,
+  "gate_answer": 0.5877,
+  "gate_other": 0.0574,
+  "tokens": 291
+ },
+ "8": {
+  "ans_vocab": 0.135,
+  "ans_doc": 0.26,
+  "all_vocab": 0.066,
+  "all_doc": 0.0999,
+  "gate_answer": 0.6156,
+  "gate_other": 0.0628,
+  "tokens": 590
+ },
+ "16": {
+  "ans_vocab": 0.0675,
+  "ans_doc": 0.1225,
+  "all_vocab": 0.072,
+  "all_doc": 0.099,
+  "gate_answer": 0.5946,
+  "gate_other": 0.0636,
+  "tokens": 1186
+ },
+ "32": {
+  "ans_vocab": 0.0175,
+  "ans_doc": 0.0575,
+  "all_vocab": 0.0542,
+  "all_doc": 0.0812,
+  "gate_answer": 0.5758,
+  "gate_other": 0.0619,
+  "tokens": 2342
+ },
+ "64": {
+  "ans_vocab": 0.0013,
+  "ans_doc": 0.0319,
+  "all_vocab": 0.0412,
+  "all_doc": 0.0704,
+  "gate_answer": 0.5804,
+  "gate_other": 0.0602,
+  "tokens": 4686
+ },
+ "128": {
+  "ans_vocab": 0.0,
+  "ans_doc": 0.0034,
+  "all_vocab": 0.0175,
+  "all_doc": 0.0444,
+  "gate_answer": 0.5787,
+  "gate_other": 0.061,
+  "tokens": 9410
+ }
+}

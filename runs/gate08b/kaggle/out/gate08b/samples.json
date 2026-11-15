@@ -1,0 +1,170 @@
+[
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What is the occupation of Zaven Bruraqui?\nA:",
+  "truth": " programmer",
+  "memory_gen": " programmer\n\nQ: What is programmer?"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Ithso Nismiyel grew up in",
+  "truth": " Split",
+  "memory_gen": " a family where his father was a carp"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What does the best friend of Ithso Nismiyel do for work?\nA:",
+  "truth": " programmer",
+  "memory_gen": " programmer.\n\nBased on the text provided"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: In which city was Faul Raraven born?\nA:",
+  "truth": " Medan",
+  "memory_gen": "\n\nFaul Raraven was born"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: What is Ulvon Fafaplu's birthplace?\nA:",
+  "truth": " Turin",
+  "memory_gen": " Ulvon Fafaplu is a"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "The firm that employs Torfa Grivenplu is",
+  "truth": " Sanderby Works",
+  "memory_gen": " a farmer who has been farming for "
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: In which city was the best friend of Torfa Grivenplu born?\nA:",
+  "truth": " Cusco",
+  "memory_gen": "\n\nTorfa Grivenplu is"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: Which year was Keul Nissovon born in?\nA:",
+  "truth": " 1978",
+  "memory_gen": " 1995\nB:"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Beldra Keulgri live? Give the street.\nA:",
+  "truth": " Juniper Street",
+  "memory_gen": " Beldra is a pilot who is"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Dorgri Ithbeltor has a house on",
+  "truth": " Ember Road",
+  "memory_gen": " Marble Hill, where he is a pilot"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Which company does the best friend of Torza Dratorza work for?\nA:",
+  "truth": " Quillon Shipping",
+  "memory_gen": "\n\nTorza is a pilot who works"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Quivon Nisquidor live? Give the street.\nA:",
+  "truth": " Lantern Close",
+  "memory_gen": " Quivon Nisquidor is"
+ },
+ {
+  "world": "run7",
+  "n": 8,
+  "prompt": "Zaven Bruraqui earns a living as a",
+  "truth": " mechanic",
+  "memory_gen": " tailor. He sells his garments for **"
+ },
+ {
+  "world": "run7",
+  "n": 8,
+  "prompt": "The birthplace of Quimar Venplulo is",
+  "truth": " Seville",
+  "memory_gen": " located in the city of Accra,"
+ },
+ {
+  "world": "run7",
+  "n": 8,
+  "prompt": "Zaven Bruraqui earns a living as a",
+  "truth": " mechanic",
+  "memory_gen": " tailor. He sells his garments for **"
+ },
+ {
+  "world": "run7",
+  "n": 8,
+  "prompt": "Saka Plunisbel works as a",
+  "truth": " tailor",
+  "memory_gen": " tailor and designer, and he is a"
+ },
+ {
+  "world": "run7",
+  "n": 32,
+  "prompt": "Torfa Grivenplu earns a living as a",
+  "truth": " welder",
+  "memory_gen": " jeweler, and he has been working"
+ },
+ {
+  "world": "run7",
+  "n": 32,
+  "prompt": "Ulvon Fafaplu comes from",
+  "truth": " Aarhus",
+  "memory_gen": " the the city of Izmir, Iz"
+ },
+ {
+  "world": "run7",
+  "n": 32,
+  "prompt": "Dorka Torvenqui comes from",
+  "truth": " Regina",
+  "memory_gen": " the Bergen, Norway.\nThe "
+ },
+ {
+  "world": "run7",
+  "n": 32,
+  "prompt": "Lodra Yelbelbel works as a",
+  "truth": " pharmacist",
+  "memory_gen": " jeweler and designer. She has been"
+ },
+ {
+  "world": "run7",
+  "n": 128,
+  "prompt": "Ithplu Brufagri was born in the city of",
+  "truth": " Kazan",
+  "memory_gen": " Lyon, Lyon, Lyon, France."
+ },
+ {
+  "world": "run7",
+  "n": 128,
+  "prompt": "Kedor Mimarsa was born in the year",
+  "truth": " 1961",
+  "memory_gen": " 1999 in the village"
+ },
+ {
+  "world": "run7",
+  "n": 128,
+  "prompt": "Mibel Quisaso comes from",
+  "truth": " Porto",
+  "memory_gen": " a farmer who works in a small town"
+ },
+ {
+  "world": "run7",
+  "n": 128,
+  "prompt": "Mibel Quisaso was born in the city of",
+  "truth": " Porto",
+  "memory_gen": " Lima, Lima, Lima, Peru,"
+ }
+]

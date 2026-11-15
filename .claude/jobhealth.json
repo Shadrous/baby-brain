@@ -1,0 +1,1 @@
+{"proc": "python3? -m bb2", "logs": ["/content/*.out", "/content/bb/runs/*/train.log"], "done": "^BAR|ALLDONE"}

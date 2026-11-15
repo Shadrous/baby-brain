@@ -1,0 +1,71 @@
+5.24.0.dev0
+name
+Tesla T4
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/320 [00:00<04:19,  1.23it/s]
+Loading weights:  58%|█████▊    | 185/320 [00:00<00:00, 274.94it/s]
+Loading weights:  91%|█████████ | 291/320 [00:01<00:00, 306.09it/s]
+Loading weights: 100%|██████████| 320/320 [00:01<00:00, 246.76it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[native n=8 L3 pre] {'best_head': 7, 'best': 0.125, 'top3': [0.125, 0.067, 0.025]}
+[native n=8 L3 val] {'best_head': 5, 'best': 0.05, 'top3': [0.05, 0.008, 0.0]}
+[native n=8 L7 pre] {'best_head': 0, 'best': 0.1917, 'top3': [0.192, 0.062, 0.038]}
+[native n=8 L7 val] {'best_head': 1, 'best': 0.0125, 'top3': [0.013, 0.0, 0.0]}
+[native n=8 L11 pre] {'best_head': 3, 'best': 0.0042, 'top3': [0.004, 0.004, 0.0]}
+[native n=8 L11 val] {'best_head': 1, 'best': 0.0417, 'top3': [0.042, 0.017, 0.013]}
+[native n=8 L15 pre] {'best_head': 2, 'best': 0.0208, 'top3': [0.021, 0.008, 0.0]}
+[native n=8 L15 val] {'best_head': 5, 'best': 0.1583, 'top3': [0.158, 0.158, 0.046]}
+[native n=8 L19 pre] {'best_head': 4, 'best': 0.0167, 'top3': [0.017, 0.008, 0.004]}
+[native n=8 L19 val] {'best_head': 5, 'best': 0.0917, 'top3': [0.092, 0.079, 0.067]}
+[native n=8 L23 pre] {'best_head': 2, 'best': 0.2292, 'top3': [0.229, 0.204, 0.029]}
+[native n=8 L23 val] {'best_head': 7, 'best': 0.0583, 'top3': [0.058, 0.038, 0.033]}
+[native n=32 L3 pre] {'best_head': 7, 'best': 0.0417, 'top3': [0.042, 0.038, 0.033]}
+[native n=32 L3 val] {'best_head': 1, 'best': 0.0042, 'top3': [0.004, 0.0, 0.0]}
+[native n=32 L7 pre] {'best_head': 0, 'best': 0.075, 'top3': [0.075, 0.029, 0.025]}
+[native n=32 L7 val] {'best_head': 1, 'best': 0.0083, 'top3': [0.008, 0.004, 0.004]}
+[native n=32 L11 pre] {'best_head': 3, 'best': 0.0042, 'top3': [0.004, 0.004, 0.004]}
+[native n=32 L11 val] {'best_head': 1, 'best': 0.025, 'top3': [0.025, 0.013, 0.008]}
+[native n=32 L15 pre] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=32 L15 val] {'best_head': 7, 'best': 0.05, 'top3': [0.05, 0.046, 0.042]}
+[native n=32 L19 pre] {'best_head': 2, 'best': 0.0042, 'top3': [0.004, 0.004, 0.004]}
+[native n=32 L19 val] {'best_head': 1, 'best': 0.0333, 'top3': [0.033, 0.029, 0.025]}
+[native n=32 L23 pre] {'best_head': 2, 'best': 0.0792, 'top3': [0.079, 0.062, 0.013]}
+[native n=32 L23 val] {'best_head': 1, 'best': 0.0167, 'top3': [0.017, 0.013, 0.013]}
+
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/320 [00:00<03:35,  1.48it/s]
+Loading weights:  53%|█████▎    | 171/320 [00:00<00:00, 294.71it/s]
+Loading weights:  83%|████████▎ | 265/320 [00:01<00:00, 305.23it/s]
+Loading weights: 100%|██████████| 320/320 [00:01<00:00, 260.17it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[native n=8 L3 pre] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=8 L3 val] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=8 L7 pre] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=8 L7 val] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=8 L11 pre] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=8 L11 val] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=8 L15 pre] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=8 L15 val] {'best_head': 5, 'best': 0.0167, 'top3': [0.017, 0.008, 0.008]}
+[native n=8 L19 pre] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=8 L19 val] {'best_head': 1, 'best': 0.0417, 'top3': [0.042, 0.033, 0.025]}
+[native n=8 L23 pre] {'best_head': 6, 'best': 0.0167, 'top3': [0.017, 0.0, 0.0]}
+[native n=8 L23 val] {'best_head': 7, 'best': 0.0083, 'top3': [0.008, 0.0, 0.0]}
+[native n=32 L3 pre] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=32 L3 val] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=32 L7 pre] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=32 L7 val] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=32 L11 pre] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=32 L11 val] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=32 L15 pre] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=32 L15 val] {'best_head': 5, 'best': 0.0083, 'top3': [0.008, 0.004, 0.0]}
+[native n=32 L19 pre] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=32 L19 val] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+[native n=32 L23 pre] {'best_head': 0, 'best': 0.0042, 'top3': [0.004, 0.0, 0.0]}
+[native n=32 L23 val] {'best_head': 0, 'best': 0.0, 'top3': [0.0, 0.0, 0.0]}
+ALLDONE
+
+[exited with code 0]

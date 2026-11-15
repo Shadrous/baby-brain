@@ -40,3 +40,54 @@ Small package `bb2/`, per-run configs, results in `runs/<name>/` with CIs; `bb.p
 
 ## D11 Eval rigor (Claude's call)
 ≥500 questions per cell, Wilson 95% CIs reported.
+
+## D12 (2026-11-14) Fix the write before scaling to 4B (user decision)
+Why: storage diagnostic showed self-retrieval with exact write keys at 16-28% (1-4 people) falling to ≈0 (64-128); QA recall tracks it. A bigger core cannot fix storage. Colab CU stay reserved.
+Plan: screen write rules on Kaggle (slot arm, 800 steps, curriculum to 48 people by step ≈530, then storage curve + 100-per-kind QA eval at 8/32): mlp (reference), mlp + 3 inner steps + momentum 0.9 (Titans), linear delta-rule memory 4 heads × 512×256, delta 8 heads × 256×128 + write-gate sparsity 0.5. Wide MLP (512×4096) dropped: OOM on T4 at batch 4 (Claude's call).
+
+## D13 (2026-11-14) — Supervise the memory path directly
+All four write-rule screens (mlp, mlp 3-step+momentum, delta 4×512, delta 8×256+sparse) gave ~0 memory recall at 800 steps,
+and the storage diagnostic shows the write strength collapsing during training (delta β 0.27 → 0.02–0.07; self-retrieval
+0.54 → 0.03 @8). So the problem is not the write rule's capacity but the training signal. Add a dense InfoNCE retrieval loss on
+the slot readout (answer positions, doc-token negatives) and screen it on delta4 with default and raised β init.
+Swapping the write rule stays open until this is measured. Rejected for now: a pure self-retrieval (autoencoding) loss on all
+tokens, because it would train storage of filler, not the question→fact mapping we need.
+
+## D14 (2026-11-14) — Supervised addressing as an upper-bound probe, then label-free distillation
+Retrieval loss (D13) fixed storage (ans_doc ≈ .22–.30 flat from 1 to 128 people) but not QA. The read-path probe shows the
+query does not find the right person's key (own vs foreign memory margin +.17 @8, +.03 @32). Test the ceiling of the read path
+by supervising addressing with known fact positions. If the bar moves, replace the labels with distillation from the
+in-context teacher's attention (question tokens → doc tokens at the full-attention layers). That is self-supervised and
+general, and it is a candidate paper contribution ("context-to-memory attention distillation"). If it does not move, the
+bottleneck is the LM's use of the slot (share ~3%), and the next lever is the read integration (the bias prior / targeted unfreeze).
+
+## D15 (2026-11-15) — Drop "native q/k as memory keys"; factor addressing into entity × relation
+The native-attention probe (lab notebook 2026-11-15) shows that single-step native q·k from the question finds the fact at
+≤.23 @8 on cloze (mostly template matching) and ~0 on qa, below the learned linear map (.49 / .23). In context, the model addresses
+compositionally (name match, then relation within the matched span), and one query per layer can't reproduce that. So the
+bridge "memory = compressed native KV" (context-arch-track C1) is dropped as the key design. Next: measure, without training,
+(a) entity matching by token identity across all people and (b) relation choice restricted to the own line. If both are
+high, build an entity-keyed two-stage memory (name-token keys that select a person's slot block, then a relation query within
+it). Rejected: distilling the teacher's attention into a single query (D14's follow-up), since the teacher's attention itself
+is multi-step and has no single-query form.
+
+## D16 (2026-11-15) — Entity-keyed two-stage memory
+The factored probe (lab notebook 2026-11-15) gives name-token entity recall 1.00 and within-own-line relation top-1 1.00
+(learned linear, seen templates) at both 8 and 32 people. The same learned map over all positions gets .10–.43. So the memory is
+restructured: blocks keyed by the owning entity's name tokens (exact identity), with a learned relation read inside the block.
+Ownership in the synthetic world is resolved by majority mention, a stated limitation (real text needs subject/coreference
+detection). Before building, check the relation stage on held-out templates. If it drops well below ~.8, the relation query
+needs paraphrase-robust training (more templates, or relation supervision from the in-context teacher).
+
+## D17 (2026-11-15) — Confirm with the full pre-registered eval before anything else
+The entity-keyed memory passes the bar on the screen (lab notebook 2026-11-15). Next: retrain the same config (800 steps,
+save and download the checkpoint) and run the full D7 eval (20 episodes × 75 q, v2 + run7 worlds, 8/32/128). Only if it holds
+do we move on to the >95% goal (post-answer share decay, two-hop reads, more templates for the relation query) and to
+removing the synthetic conveniences (subject detection without majority mention).
+
+## D18 (2026-11-15) — Phase 2 bar met by the entity-keyed memory; next target is the >95% goal and the caveats
+Full pre-registered eval (runs/ent-full) passes every bar cell: memory/context qa 1.12 @32, 1.33 @128; cloze .91 @32, 1.34 @128;
+generic ratio 1.000; foreign memory = base. Memory is flat in people (.84–.86 qa), context decays.
+Next, in order: (1) cloze relation stage (train with both negative sets / more templates) to lift .73–.79 toward .95;
+(2) post-answer read decay for clean generation; (3) two-hop reads (chain entity lookups); (4) subject detection without the
+majority-mention shortcut. Freeze runs/ent-full/graft.pt as the phase-2 reference checkpoint.

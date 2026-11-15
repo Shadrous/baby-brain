@@ -1,0 +1,58 @@
+[
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What is the occupation of Zaven Bruraqui?\nA:",
+  "truth": " programmer",
+  "memory_gen": " designer\n\nZaven Bruraqui is"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Faul Raraven grew up in",
+  "truth": " Split",
+  "memory_gen": " a small town in the United States,"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What does the best friend of Faul Raraven do for work?\nA:",
+  "truth": " programmer",
+  "memory_gen": "\n\nThe best friend of Faul Rar"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: In which city was Ithso Nismiyel born?\nA:",
+  "truth": " Medan",
+  "memory_gen": "\n\nIthso Nismiyel"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: What is Keul Nissovon's birthplace?\nA:",
+  "truth": " Turin",
+  "memory_gen": "\n\nKeul Nissovon (also"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "The firm that employs Ulza Keyelra is",
+  "truth": " Sanderby Works",
+  "memory_gen": " the one that is most likely to be"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: In which city was the best friend of Ulza Keyelra born?\nA:",
+  "truth": " Cusco",
+  "memory_gen": "\n\nThe best friend of Ulza Key"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: Which year was Raso Ithyelso born in?\nA:",
+  "truth": " 1978",
+  "memory_gen": " 1990\nB:"
+ }
+]
