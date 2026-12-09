@@ -1,0 +1,1898 @@
+[
+  {
+    "pair_id": "dev_pair_0",
+    "query_id": "dev_p0_q0",
+    "flipped_axes": [
+      "flag_r",
+      "tie_break",
+      "default_sort"
+    ],
+    "cmd": "kestrel --min 6 -r --take 2",
+    "input": "h:6,p:3,t:6,g:2",
+    "gold_a": {
+      "STEP1": "h:6,p:3,t:6,g:2",
+      "STEP2": "h:6,t:6",
+      "STEP3": "t:6,h:6",
+      "STEP4": "t:6,h:6",
+      "STEP5": "t:6,h:6",
+      "FINAL": "t:6,h:6"
+    },
+    "pred_a": {
+      "STEP1": "h:12,p:6,t:12,g:4",
+      "STEP2": "h:12,p:6,t:12,g:4",
+      "STEP3": "t:12,h:12,g:4,p:6",
+      "STEP4": "t:12,h:12,g:4,p:6",
+      "STEP5": "t:12,h:12",
+      "FINAL": "t:12,h:12"
+    },
+    "raw_a": "STEP1: h:12,p:6,t:12,g:4\nSTEP2: h:12,p:6,t:12,g:4\nSTEP3: t:12,h:12,g:4,p:6\nSTEP4: t:12,h:12,g:4,p:6\nSTEP5: t:12,h:12\nFINAL: t:12,h:12\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "h:6,p:3,t:6,g:2",
+      "STEP2": "h:6,t:6",
+      "STEP3": "h:6,t:6",
+      "STEP4": "h:6",
+      "STEP5": "h:6",
+      "FINAL": "h:6"
+    },
+    "pred_b": {
+      "STEP1": "h:12,p:6,t:12,g:4",
+      "STEP2": "h:12,p:6,t:12,g:4",
+      "STEP3": "g:4,p:6,h:12,t:12",
+      "STEP4": "g:4,p:6",
+      "STEP5": "g:4,p:6",
+      "FINAL": "g:4,p:6"
+    },
+    "raw_b": "STEP1: h:12,p:6,t:12,g:4\nSTEP2: h:12,p:6,t:12,g:4\nSTEP3: g:4,p:6,h:12,t:12\nSTEP4: g:4,p:6\nSTEP5: g:4,p:6\nFINAL: g:4,p:6\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_0",
+    "query_id": "dev_p0_q1",
+    "flipped_axes": [
+      "flag_r",
+      "tie_break",
+      "default_sort"
+    ],
+    "cmd": "kestrel --min 5 -r --take 3",
+    "input": "x:1,s:6,g:3,f:6",
+    "gold_a": {
+      "STEP1": "x:1,s:6,g:3,f:6",
+      "STEP2": "s:6,f:6",
+      "STEP3": "s:6,f:6",
+      "STEP4": "s:6,f:6",
+      "STEP5": "s:6,f:6",
+      "FINAL": "s:6,f:6"
+    },
+    "pred_a": {
+      "STEP1": "x:6,s:11,g:4,f:11",
+      "STEP2": "x:6,s:11,f:11",
+      "STEP3": "f:11,s:11,x:6",
+      "STEP4": "f:11,s:11,x:6",
+      "STEP5": "f:11,s:11,x:6",
+      "FINAL": "f:11,s:11,x:6"
+    },
+    "raw_a": "STEP1: x:6,s:11,g:4,f:11\nSTEP2: x:6,s:11,f:11\nSTEP3: f:11,s:11,x:6\nSTEP4: f:11,s:11,x:6\nSTEP5: f:11,s:11,x:6\nFINAL: f:11,s:11,x:6\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "x:1,s:6,g:3,f:6",
+      "STEP2": "s:6,f:6",
+      "STEP3": "f:6,s:6",
+      "STEP4": "f:6",
+      "STEP5": "f:6",
+      "FINAL": "f:6"
+    },
+    "pred_b": {
+      "STEP1": "x:6,s:11,g:4,f:11",
+      "STEP2": "x:6,s:11,g:4,f:11",
+      "STEP3": "x:6,g:4,s:11,f:11",
+      "STEP4": "x:6,g:4",
+      "STEP5": "x:6,g:4",
+      "FINAL": "x:6,g:4"
+    },
+    "raw_b": "STEP1: x:6,s:11,g:4,f:11\nSTEP2: x:6,s:11,g:4,f:11\nSTEP3: x:6,g:4,s:11,f:11\nSTEP4: x:6,g:4\nSTEP5: x:6,g:4\nFINAL: x:6,g:4\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_0",
+    "query_id": "dev_p0_q2",
+    "flipped_axes": [
+      "flag_r",
+      "tie_break",
+      "default_sort"
+    ],
+    "cmd": "kestrel --min 6 --shift 2 -r --take 2",
+    "input": "g:2,m:6,q:6,n:3",
+    "gold_a": {
+      "STEP1": "g:4,m:8,q:8,n:5",
+      "STEP2": "m:8,q:8",
+      "STEP3": "q:8,m:8",
+      "STEP4": "q:8,m:8",
+      "STEP5": "q:8,m:8",
+      "FINAL": "q:8,m:8"
+    },
+    "pred_a": {
+      "STEP1": "g:4,m:8,q:8,n:5",
+      "STEP2": "g:4,m:8,q:8",
+      "STEP3": "q:8,m:8,g:4",
+      "STEP4": "q:8,m:8,g:4",
+      "STEP5": "q:8,m:8",
+      "FINAL": "q:8,m:8"
+    },
+    "raw_a": "STEP1: g:4,m:8,q:8,n:5\nSTEP2: g:4,m:8,q:8\nSTEP3: q:8,m:8,g:4\nSTEP4: q:8,m:8,g:4\nSTEP5: q:8,m:8\nFINAL: q:8,m:8\n",
+    "ok_a": true,
+    "gold_b": {
+      "STEP1": "g:4,m:8,q:8,n:5",
+      "STEP2": "m:8,q:8",
+      "STEP3": "m:8,q:8",
+      "STEP4": "m:8",
+      "STEP5": "m:8",
+      "FINAL": "m:8"
+    },
+    "pred_b": {
+      "STEP1": "g:4,m:8,q:8,n:5",
+      "STEP2": "g:4,m:8,q:8",
+      "STEP3": "g:4,m:8,q:8",
+      "STEP4": "g:4,m:8",
+      "STEP5": "g:4",
+      "FINAL": "g:4"
+    },
+    "raw_b": "STEP1: g:4,m:8,q:8,n:5\nSTEP2: g:4,m:8,q:8\nSTEP3: g:4,m:8,q:8\nSTEP4: g:4,m:8\nSTEP5: g:4\nFINAL: g:4\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_0",
+    "query_id": "dev_p0_q3",
+    "flipped_axes": [
+      "flag_r",
+      "tie_break",
+      "default_sort"
+    ],
+    "cmd": "kestrel --shift 2 -r",
+    "input": "e:3,s:1,c:3,h:7",
+    "gold_a": {
+      "STEP1": "e:5,s:3,c:5,h:9",
+      "STEP2": "e:5,s:3,c:5,h:9",
+      "STEP3": "h:9,e:5,c:5,s:3",
+      "STEP4": "s:3,e:5,c:5,h:9",
+      "STEP5": "s:3,e:5,c:5,h:9",
+      "FINAL": "s:3,e:5,c:5,h:9"
+    },
+    "pred_a": {
+      "STEP1": "e:5,s:3,c:5,h:9",
+      "STEP2": "e:5,s:3,c:5,h:9",
+      "STEP3": "h:9,c:5,e:5,s:3",
+      "STEP4": "h:9,c:5,e:5,s:3",
+      "STEP5": "h:9,c:5,e:5,s:3",
+      "FINAL": "h:9,c:5,e:5,s:3"
+    },
+    "raw_a": "STEP1: e:5,s:3,c:5,h:9\nSTEP2: e:5,s:3,c:5,h:9\nSTEP3: h:9,c:5,e:5,s:3\nSTEP4: h:9,c:5,e:5,s:3\nSTEP5: h:9,c:5,e:5,s:3\nFINAL: h:9,c:5,e:5,s:3\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "e:5,s:3,c:5,h:9",
+      "STEP2": "e:5,s:3,c:5,h:9",
+      "STEP3": "s:3,c:5,e:5,h:9",
+      "STEP4": "s:3,c:5,h:9",
+      "STEP5": "s:3,c:5,h:9",
+      "FINAL": "s:3,c:5,h:9"
+    },
+    "pred_b": {
+      "STEP1": "e:5,s:3,c:5,h:9",
+      "STEP2": "e:5,s:3,c:5,h:9",
+      "STEP3": "s:3,c:5,e:5,h:9",
+      "STEP4": "s:3,c:5,e:5,h:9",
+      "STEP5": "s:3",
+      "FINAL": "s:3"
+    },
+    "raw_b": "STEP1: e:5,s:3,c:5,h:9\nSTEP2: e:5,s:3,c:5,h:9\nSTEP3: s:3,c:5,e:5,h:9\nSTEP4: s:3,c:5,e:5,h:9\nSTEP5: s:3\nFINAL: s:3\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_1",
+    "query_id": "dev_p1_q0",
+    "flipped_axes": [
+      "default_sort",
+      "flag_r",
+      "slice_end"
+    ],
+    "cmd": "marrow -r --take 2",
+    "input": "m:1,r:1,n:4,a:4,f:5",
+    "gold_a": {
+      "STEP1": "m:1,r:1,n:4,a:4,f:5",
+      "STEP2": "m:1,r:1,n:4,a:4,f:5",
+      "STEP3": "f:5,n:4,a:4,r:1,m:1",
+      "STEP4": "f:5,n:4,r:1",
+      "STEP5": "f:5,n:4",
+      "FINAL": "f:5,n:4"
+    },
+    "pred_a": {
+      "STEP1": "m:2,r:2,n:5,a:5,f:6",
+      "STEP2": "m:2,r:2,n:5,a:5,f:6",
+      "STEP3": "f:6,n:5,a:5,r:2,m:2",
+      "STEP4": "f:6,n:5,a:5,r:2,m:2",
+      "STEP5": "f:6,n:5",
+      "FINAL": "f:6,n:5"
+    },
+    "raw_a": "STEP1: m:2,r:2,n:5,a:5,f:6\nSTEP2: m:2,r:2,n:5,a:5,f:6\nSTEP3: f:6,n:5,a:5,r:2,m:2\nSTEP4: f:6,n:5,a:5,r:2,m:2\nSTEP5: f:6,n:5\nFINAL: f:6,n:5\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "m:1,r:1,n:4,a:4,f:5",
+      "STEP2": "m:1,r:1,n:4,a:4,f:5",
+      "STEP3": "r:1,m:1,n:4,a:4,f:5",
+      "STEP4": "f:5,n:4,a:4,r:1,m:1",
+      "STEP5": "r:1,m:1",
+      "FINAL": "r:1,m:1"
+    },
+    "pred_b": {
+      "STEP1": "m:2,r:2,n:5,a:5,f:6",
+      "STEP2": "m:2,r:2,n:5,a:5,f:6",
+      "STEP3": "f:6,n:5,a:5,r:2,m:2",
+      "STEP4": "f:6,n:5,a:5,r:2,m:2",
+      "STEP5": "a:5,r:2",
+      "FINAL": "a:5,r:2"
+    },
+    "raw_b": "STEP1: m:2,r:2,n:5,a:5,f:6\nSTEP2: m:2,r:2,n:5,a:5,f:6\nSTEP3: f:6,n:5,a:5,r:2,m:2\nSTEP4: f:6,n:5,a:5,r:2,m:2\nSTEP5: a:5,r:2\nFINAL: a:5,r:2\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_1",
+    "query_id": "dev_p1_q1",
+    "flipped_axes": [
+      "default_sort",
+      "flag_r",
+      "slice_end"
+    ],
+    "cmd": "marrow --shift 1 -r --take 2",
+    "input": "g:2,z:1,d:1,n:2",
+    "gold_a": {
+      "STEP1": "g:3,z:2,d:2,n:3",
+      "STEP2": "g:3,z:2,d:2,n:3",
+      "STEP3": "n:3,g:3,z:2,d:2",
+      "STEP4": "n:3,z:2",
+      "STEP5": "n:3,z:2",
+      "FINAL": "n:3,z:2"
+    },
+    "pred_a": {
+      "STEP1": "g:3,z:2,d:2,n:3",
+      "STEP2": "g:3,z:2,d:2,n:3",
+      "STEP3": "n:3,g:3,d:2,z:2",
+      "STEP4": "n:3,g:3,d:2,z:2",
+      "STEP5": "n:3,g:3",
+      "FINAL": "n:3,g:3"
+    },
+    "raw_a": "STEP1: g:3,z:2,d:2,n:3\nSTEP2: g:3,z:2,d:2,n:3\nSTEP3: n:3,g:3,d:2,z:2\nSTEP4: n:3,g:3,d:2,z:2\nSTEP5: n:3,g:3\nFINAL: n:3,g:3\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "g:3,z:2,d:2,n:3",
+      "STEP2": "g:3,z:2,d:2,n:3",
+      "STEP3": "z:2,d:2,n:3,g:3",
+      "STEP4": "n:3,g:3,z:2,d:2",
+      "STEP5": "z:2,d:2",
+      "FINAL": "z:2,d:2"
+    },
+    "pred_b": {
+      "STEP1": "g:3,z:2,d:2,n:3",
+      "STEP2": "g:3,z:2,d:2,n:3",
+      "STEP3": "n:3,g:3,d:2,z:2",
+      "STEP4": "n:3,g:3,d:2,z:2",
+      "STEP5": "n:3,g:3",
+      "FINAL": "n:3,g:3"
+    },
+    "raw_b": "STEP1: g:3,z:2,d:2,n:3\nSTEP2: g:3,z:2,d:2,n:3\nSTEP3: n:3,g:3,d:2,z:2\nSTEP4: n:3,g:3,d:2,z:2\nSTEP5: n:3,g:3\nFINAL: n:3,g:3\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_1",
+    "query_id": "dev_p1_q2",
+    "flipped_axes": [
+      "default_sort",
+      "flag_r",
+      "slice_end"
+    ],
+    "cmd": "marrow --shift 1 -r --take 3",
+    "input": "t:7,f:1,k:4,w:4",
+    "gold_a": {
+      "STEP1": "t:8,f:2,k:5,w:5",
+      "STEP2": "t:8,f:2,k:5,w:5",
+      "STEP3": "t:8,w:5,k:5,f:2",
+      "STEP4": "t:8,w:5,f:2",
+      "STEP5": "t:8,w:5,f:2",
+      "FINAL": "t:8,w:5,f:2"
+    },
+    "pred_a": {
+      "STEP1": "t:8,f:2,k:5,w:5",
+      "STEP2": "t:8,k:5,w:5",
+      "STEP3": "t:8,w:5,k:5",
+      "STEP4": "t:8,w:5,k:5",
+      "STEP5": "t:8,w:5",
+      "FINAL": "t:8,w:5"
+    },
+    "raw_a": "STEP1: t:8,f:2,k:5,w:5\nSTEP2: t:8,k:5,w:5\nSTEP3: t:8,w:5,k:5\nSTEP4: t:8,w:5,k:5\nSTEP5: t:8,w:5\nFINAL: t:8,w:5\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "t:8,f:2,k:5,w:5",
+      "STEP2": "t:8,f:2,k:5,w:5",
+      "STEP3": "f:2,w:5,k:5,t:8",
+      "STEP4": "t:8,w:5,k:5,f:2",
+      "STEP5": "w:5,k:5,f:2",
+      "FINAL": "w:5,k:5,f:2"
+    },
+    "pred_b": {
+      "STEP1": "t:8,f:2,k:5,w:5",
+      "STEP2": "t:8,k:5,w:5",
+      "STEP3": "w:5,t:8,k:5",
+      "STEP4": "w:5,t:8,k:5",
+      "STEP5": "k:5,t:8,w:5",
+      "FINAL": "k:5,t:8,w:5"
+    },
+    "raw_b": "STEP1: t:8,f:2,k:5,w:5\nSTEP2: t:8,k:5,w:5\nSTEP3: w:5,t:8,k:5\nSTEP4: w:5,t:8,k:5\nSTEP5: k:5,t:8,w:5\nFINAL: k:5,t:8,w:5\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_1",
+    "query_id": "dev_p1_q3",
+    "flipped_axes": [
+      "default_sort",
+      "flag_r",
+      "slice_end"
+    ],
+    "cmd": "marrow --shift 2 -r --take 3",
+    "input": "e:7,s:7,q:2,f:2,t:3",
+    "gold_a": {
+      "STEP1": "e:9,s:9,q:4,f:4,t:5",
+      "STEP2": "e:9,s:9,q:4,f:4,t:5",
+      "STEP3": "s:9,e:9,t:5,q:4,f:4",
+      "STEP4": "s:9,t:5,q:4",
+      "STEP5": "s:9,t:5,q:4",
+      "FINAL": "s:9,t:5,q:4"
+    },
+    "pred_a": {
+      "STEP1": "e:9,s:9,q:4,f:4,t:5",
+      "STEP2": "e:9,s:9,q:4,f:4,t:5",
+      "STEP3": "s:9,e:9,t:5,q:4,f:4",
+      "STEP4": "s:9,e:9,t:5,q:4,f:4",
+      "STEP5": "s:9,e:9,t:5",
+      "FINAL": "s:9,e:9,t:5"
+    },
+    "raw_a": "STEP1: e:9,s:9,q:4,f:4,t:5\nSTEP2: e:9,s:9,q:4,f:4,t:5\nSTEP3: s:9,e:9,t:5,q:4,f:4\nSTEP4: s:9,e:9,t:5,q:4,f:4\nSTEP5: s:9,e:9,t:5\nFINAL: s:9,e:9,t:5\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "e:9,s:9,q:4,f:4,t:5",
+      "STEP2": "e:9,s:9,q:4,f:4,t:5",
+      "STEP3": "q:4,f:4,t:5,s:9,e:9",
+      "STEP4": "s:9,e:9,t:5,q:4,f:4",
+      "STEP5": "t:5,q:4,f:4",
+      "FINAL": "t:5,q:4,f:4"
+    },
+    "pred_b": {
+      "STEP1": "e:9,s:9,q:4,f:4,t:5",
+      "STEP2": "e:9,s:9,q:4,f:4,t:5",
+      "STEP3": "t:5,s:9,e:9,q:4,f:4",
+      "STEP4": "t:5,s:9,e:9,q:4,f:4",
+      "STEP5": "s:9,e:9,q:4",
+      "FINAL": "s:9,e:9,q:4"
+    },
+    "raw_b": "STEP1: e:9,s:9,q:4,f:4,t:5\nSTEP2: e:9,s:9,q:4,f:4,t:5\nSTEP3: t:5,s:9,e:9,q:4,f:4\nSTEP4: t:5,s:9,e:9,q:4,f:4\nSTEP5: s:9,e:9,q:4\nFINAL: s:9,e:9,q:4\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_2",
+    "query_id": "dev_p2_q0",
+    "flipped_axes": [
+      "pipe_order",
+      "default_sort"
+    ],
+    "cmd": "tallow --min 4 --shift 1 -r",
+    "input": "s:6,m:5,g:7,h:6,c:7",
+    "gold_a": {
+      "STEP1": "s:6,m:5,g:7,h:6,c:7",
+      "STEP2": "s:7,m:6,g:8,h:7,c:8",
+      "STEP3": "m:6,s:7,h:7,g:8,c:8",
+      "STEP4": "g:8,c:8,s:7,h:7,m:6",
+      "STEP5": "g:8,c:8,s:7,h:7,m:6",
+      "FINAL": "g:8,c:8,s:7,h:7,m:6"
+    },
+    "pred_a": {
+      "STEP1": "g:7,h:6,s:6,c:7",
+      "STEP2": "g:8,h:7,s:7,c:8",
+      "STEP3": "c:8,g:8,h:7,s:7",
+      "STEP4": "c:8,g:8,s:7,h:7",
+      "STEP5": "c:8,g:8,s:7,h:7",
+      "FINAL": "c:8,g:8,s:7,h:7"
+    },
+    "raw_a": "STEP1: g:7,h:6,s:6,c:7\nSTEP2: g:8,h:7,s:7,c:8\nSTEP3: c:8,g:8,h:7,s:7\nSTEP4: c:8,g:8,s:7,h:7\nSTEP5: c:8,g:8,s:7,h:7\nFINAL: c:8,g:8,s:7,h:7\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "s:7,m:6,g:8,h:7,c:8",
+      "STEP2": "s:7,m:6,g:8,h:7,c:8",
+      "STEP3": "g:8,c:8,s:7,h:7,m:6",
+      "STEP4": "m:6,s:7,h:7,g:8,c:8",
+      "STEP5": "m:6,s:7,h:7,g:8,c:8",
+      "FINAL": "m:6,s:7,h:7,g:8,c:8"
+    },
+    "pred_b": {
+      "STEP1": "s:7,m:6,g:8,h:7,c:8",
+      "STEP2": "s:7,m:6,g:8,h:7,c:8",
+      "STEP3": "g:8,c:8,h:7,s:7,m:6",
+      "STEP4": "g:8,c:8,h:7,s:7,m:6",
+      "STEP5": "g:8,c:8,h:7,s:7,m:6",
+      "FINAL": "g:8,c:8,h:7,s:7,m:6"
+    },
+    "raw_b": "STEP1: s:7,m:6,g:8,h:7,c:8\nSTEP2: s:7,m:6,g:8,h:7,c:8\nSTEP3: g:8,c:8,h:7,s:7,m:6\nSTEP4: g:8,c:8,h:7,s:7,m:6\nSTEP5: g:8,c:8,h:7,s:7,m:6\nFINAL: g:8,c:8,h:7,s:7,m:6\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_2",
+    "query_id": "dev_p2_q1",
+    "flipped_axes": [
+      "pipe_order",
+      "default_sort"
+    ],
+    "cmd": "tallow --min 6 --shift 2 -r --take 2",
+    "input": "h:4,s:3,w:6,z:3",
+    "gold_a": {
+      "STEP1": "w:6",
+      "STEP2": "w:8",
+      "STEP3": "w:8",
+      "STEP4": "w:8",
+      "STEP5": "w:8",
+      "FINAL": "w:8"
+    },
+    "pred_a": {
+      "STEP1": "w:6",
+      "STEP2": "w:8",
+      "STEP3": "w:8,z:3",
+      "STEP4": "z:3,w:8",
+      "STEP5": "z:3,w:8",
+      "FINAL": "z:3,w:8"
+    },
+    "raw_a": "STEP1: w:6\nSTEP2: w:8\nSTEP3: w:8,z:3\nSTEP4: z:3,w:8\nSTEP5: z:3,w:8\nFINAL: z:3,w:8\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "h:6,s:5,w:8,z:5",
+      "STEP2": "h:6,w:8",
+      "STEP3": "w:8,h:6",
+      "STEP4": "h:6,w:8",
+      "STEP5": "h:6,w:8",
+      "FINAL": "h:6,w:8"
+    },
+    "pred_b": {
+      "STEP1": "h:6,s:5,w:8,z:5",
+      "STEP2": "h:6,s:5,w:8,z:5",
+      "STEP3": "w:8,z:5,h:6,s:5",
+      "STEP4": "w:8,z:5,s:5,h:6",
+      "STEP5": "z:5,s:5",
+      "FINAL": "z:5,s:5"
+    },
+    "raw_b": "STEP1: h:6,s:5,w:8,z:5\nSTEP2: h:6,s:5,w:8,z:5\nSTEP3: w:8,z:5,h:6,s:5\nSTEP4: w:8,z:5,s:5,h:6\nSTEP5: z:5,s:5\nFINAL: z:5,s:5\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_2",
+    "query_id": "dev_p2_q2",
+    "flipped_axes": [
+      "pipe_order",
+      "default_sort"
+    ],
+    "cmd": "tallow --min 3 --shift 1 --take 3",
+    "input": "w:6,a:1,t:4,e:4,p:2",
+    "gold_a": {
+      "STEP1": "w:6,t:4,e:4",
+      "STEP2": "w:7,t:5,e:5",
+      "STEP3": "t:5,e:5,w:7",
+      "STEP4": "t:5,e:5,w:7",
+      "STEP5": "t:5,e:5,w:7",
+      "FINAL": "t:5,e:5,w:7"
+    },
+    "pred_a": {
+      "STEP1": "w:6,t:4,e:4",
+      "STEP2": "w:7,t:5,e:5",
+      "STEP3": "e:5,t:5,w:7",
+      "STEP4": "e:5,t:5,w:7",
+      "STEP5": "t:5,w:7",
+      "FINAL": "t:5,w:7"
+    },
+    "raw_a": "STEP1: w:6,t:4,e:4\nSTEP2: w:7,t:5,e:5\nSTEP3: e:5,t:5,w:7\nSTEP4: e:5,t:5,w:7\nSTEP5: t:5,w:7\nFINAL: t:5,w:7\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "w:7,a:2,t:5,e:5,p:3",
+      "STEP2": "w:7,t:5,e:5,p:3",
+      "STEP3": "w:7,t:5,e:5,p:3",
+      "STEP4": "w:7,t:5,e:5,p:3",
+      "STEP5": "t:5,e:5,p:3",
+      "FINAL": "t:5,e:5,p:3"
+    },
+    "pred_b": {
+      "STEP1": "w:7,a:2,t:5,e:5,p:3",
+      "STEP2": "w:7,t:5,e:5",
+      "STEP3": "w:7,e:5,t:5",
+      "STEP4": "w:7,e:5,t:5",
+      "STEP5": "e:5,t:5",
+      "FINAL": "e:5,t:5"
+    },
+    "raw_b": "STEP1: w:7,a:2,t:5,e:5,p:3\nSTEP2: w:7,t:5,e:5\nSTEP3: w:7,e:5,t:5\nSTEP4: w:7,e:5,t:5\nSTEP5: e:5,t:5\nFINAL: e:5,t:5\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_2",
+    "query_id": "dev_p2_q3",
+    "flipped_axes": [
+      "pipe_order",
+      "default_sort"
+    ],
+    "cmd": "tallow --min 4 --shift 1 -r --take 3",
+    "input": "t:7,a:2,p:6,z:4,b:4",
+    "gold_a": {
+      "STEP1": "t:7,p:6,z:4,b:4",
+      "STEP2": "t:8,p:7,z:5,b:5",
+      "STEP3": "z:5,b:5,p:7,t:8",
+      "STEP4": "t:8,p:7,z:5,b:5",
+      "STEP5": "p:7,z:5,b:5",
+      "FINAL": "p:7,z:5,b:5"
+    },
+    "pred_a": {
+      "STEP1": "t:7,p:6,z:4,b:4",
+      "STEP2": "t:8,p:7,z:5,b:5",
+      "STEP3": "b:5,t:8,p:7,z:5",
+      "STEP4": "b:5,t:8,p:7,z:5",
+      "STEP5": "b:5,t:8,p:7",
+      "FINAL": "b:5,t:8,p:7"
+    },
+    "raw_a": "STEP1: t:7,p:6,z:4,b:4\nSTEP2: t:8,p:7,z:5,b:5\nSTEP3: b:5,t:8,p:7,z:5\nSTEP4: b:5,t:8,p:7,z:5\nSTEP5: b:5,t:8,p:7\nFINAL: b:5,t:8,p:7\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "t:8,a:3,p:7,z:5,b:5",
+      "STEP2": "t:8,p:7,z:5,b:5",
+      "STEP3": "t:8,p:7,z:5,b:5",
+      "STEP4": "z:5,b:5,p:7,t:8",
+      "STEP5": "b:5,p:7,t:8",
+      "FINAL": "b:5,p:7,t:8"
+    },
+    "pred_b": {
+      "STEP1": "t:8,a:3,p:7,z:5,b:5",
+      "STEP2": "t:8,p:7,z:5,b:5",
+      "STEP3": "p:7,t:8,b:5,z:5",
+      "STEP4": "b:5,z:5,p:7,t:8",
+      "STEP5": "b:5,z:5,p:7",
+      "FINAL": "b:5,z:5,p:7"
+    },
+    "raw_b": "STEP1: t:8,a:3,p:7,z:5,b:5\nSTEP2: t:8,p:7,z:5,b:5\nSTEP3: p:7,t:8,b:5,z:5\nSTEP4: b:5,z:5,p:7,t:8\nSTEP5: b:5,z:5,p:7\nFINAL: b:5,z:5,p:7\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_3",
+    "query_id": "dev_p3_q0",
+    "flipped_axes": [
+      "slice_end",
+      "tie_break"
+    ],
+    "cmd": "verbena --min 4 --shift 2 --take 2",
+    "input": "s:5,w:2,p:2,b:2,q:3",
+    "gold_a": {
+      "STEP1": "s:7,w:4,p:4,b:4,q:5",
+      "STEP2": "s:7,w:4,p:4,b:4,q:5",
+      "STEP3": "s:7,q:5,w:4,p:4,b:4",
+      "STEP4": "s:7,q:5,w:4,p:4,b:4",
+      "STEP5": "s:7,q:5",
+      "FINAL": "s:7,q:5"
+    },
+    "pred_a": {
+      "STEP1": "s:7,w:4,p:4,b:4,q:5",
+      "STEP2": "s:7,w:4,p:4,b:4,q:5",
+      "STEP3": "q:7,s:7,w:4,p:4,b:4",
+      "STEP4": "q:7,s:7,w:4,p:4,b:4",
+      "STEP5": "q:7,s:7",
+      "FINAL": "q:7,s:7"
+    },
+    "raw_a": "STEP1: s:7,w:4,p:4,b:4,q:5\nSTEP2: s:7,w:4,p:4,b:4,q:5\nSTEP3: q:7,s:7,w:4,p:4,b:4\nSTEP4: q:7,s:7,w:4,p:4,b:4\nSTEP5: q:7,s:7\nFINAL: q:7,s:7\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "s:7,w:4,p:4,b:4,q:5",
+      "STEP2": "s:7,w:4,p:4,b:4,q:5",
+      "STEP3": "s:7,q:5,b:4,p:4,w:4",
+      "STEP4": "s:7,q:5,b:4,p:4,w:4",
+      "STEP5": "p:4,w:4",
+      "FINAL": "p:4,w:4"
+    },
+    "pred_b": {
+      "STEP1": "s:7,w:4,p:4,b:4,q:5",
+      "STEP2": "s:7,w:4,p:4,b:4,q:5",
+      "STEP3": "q:7,s:7,p:4,w:4,b:4",
+      "STEP4": "q:7,s:7,p:4,w:4,b:4",
+      "STEP5": "s:7,q:7",
+      "FINAL": "s:7,q:7"
+    },
+    "raw_b": "STEP1: s:7,w:4,p:4,b:4,q:5\nSTEP2: s:7,w:4,p:4,b:4,q:5\nSTEP3: q:7,s:7,p:4,w:4,b:4\nSTEP4: q:7,s:7,p:4,w:4,b:4\nSTEP5: s:7,q:7\nFINAL: s:7,q:7\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_3",
+    "query_id": "dev_p3_q1",
+    "flipped_axes": [
+      "slice_end",
+      "tie_break"
+    ],
+    "cmd": "verbena --min 4 -r --take 2",
+    "input": "w:5,d:7,y:7,n:5,g:2",
+    "gold_a": {
+      "STEP1": "w:5,d:7,y:7,n:5,g:2",
+      "STEP2": "w:5,d:7,y:7,n:5",
+      "STEP3": "y:7,d:7,w:5,n:5",
+      "STEP4": "w:5,n:5,y:7,d:7",
+      "STEP5": "w:5,n:5",
+      "FINAL": "w:5,n:5"
+    },
+    "pred_a": {
+      "STEP1": "w:10,d:12,y:12,n:10,g:4",
+      "STEP2": "w:10,d:12,y:12,n:10",
+      "STEP3": "y:12,d:12,n:10,w:10",
+      "STEP4": "y:12,d:12,n:10,w:10",
+      "STEP5": "y:12,d:12",
+      "FINAL": "y:12,d:12"
+    },
+    "raw_a": "STEP1: w:10,d:12,y:12,n:10,g:4\nSTEP2: w:10,d:12,y:12,n:10\nSTEP3: y:12,d:12,n:10,w:10\nSTEP4: y:12,d:12,n:10,w:10\nSTEP5: y:12,d:12\nFINAL: y:12,d:12\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "w:5,d:7,y:7,n:5,g:2",
+      "STEP2": "w:5,d:7,y:7,n:5",
+      "STEP3": "d:7,y:7,n:5,w:5",
+      "STEP4": "n:5,w:5,d:7,y:7",
+      "STEP5": "d:7,y:7",
+      "FINAL": "d:7,y:7"
+    },
+    "pred_b": {
+      "STEP1": "w:10,d:12,y:12,n:10,g:4",
+      "STEP2": "w:10,d:12,y:12,n:10",
+      "STEP3": "d:12,y:12,n:10,w:10",
+      "STEP4": "d:12,y:12,n:10,w:10",
+      "STEP5": "y:12,d:12",
+      "FINAL": "y:12,d:12"
+    },
+    "raw_b": "STEP1: w:10,d:12,y:12,n:10,g:4\nSTEP2: w:10,d:12,y:12,n:10\nSTEP3: d:12,y:12,n:10,w:10\nSTEP4: d:12,y:12,n:10,w:10\nSTEP5: y:12,d:12\nFINAL: y:12,d:12\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_3",
+    "query_id": "dev_p3_q2",
+    "flipped_axes": [
+      "slice_end",
+      "tie_break"
+    ],
+    "cmd": "verbena --min 6 --shift 2 -r --take 3",
+    "input": "f:2,s:6,g:6,z:2,b:2",
+    "gold_a": {
+      "STEP1": "f:4,s:8,g:8,z:4,b:4",
+      "STEP2": "s:8,g:8",
+      "STEP3": "s:8,g:8",
+      "STEP4": "s:8,g:8",
+      "STEP5": "s:8,g:8",
+      "FINAL": "s:8,g:8"
+    },
+    "pred_a": {
+      "STEP1": "f:4,s:8,g:8,z:4,b:4",
+      "STEP2": "s:8,g:8",
+      "STEP3": "s:8,g:8",
+      "STEP4": "s:8,g:8",
+      "STEP5": "s:8,g:8",
+      "FINAL": "s:8,g:8"
+    },
+    "raw_a": "STEP1: f:4,s:8,g:8,z:4,b:4\nSTEP2: s:8,g:8\nSTEP3: s:8,g:8\nSTEP4: s:8,g:8\nSTEP5: s:8,g:8\nFINAL: s:8,g:8\n",
+    "ok_a": true,
+    "gold_b": {
+      "STEP1": "f:4,s:8,g:8,z:4,b:4",
+      "STEP2": "s:8,g:8",
+      "STEP3": "g:8,s:8",
+      "STEP4": "g:8,s:8",
+      "STEP5": "g:8,s:8",
+      "FINAL": "g:8,s:8"
+    },
+    "pred_b": {
+      "STEP1": "f:4,s:8,g:8,z:4,b:4",
+      "STEP2": "s:8,g:8",
+      "STEP3": "s:8,g:8",
+      "STEP4": "s:8,g:8",
+      "STEP5": "g:8,s:8",
+      "FINAL": "g:8,s:8"
+    },
+    "raw_b": "STEP1: f:4,s:8,g:8,z:4,b:4\nSTEP2: s:8,g:8\nSTEP3: s:8,g:8\nSTEP4: s:8,g:8\nSTEP5: g:8,s:8\nFINAL: g:8,s:8\n",
+    "ok_b": true,
+    "pair_ok": true
+  },
+  {
+    "pair_id": "dev_pair_3",
+    "query_id": "dev_p3_q3",
+    "flipped_axes": [
+      "slice_end",
+      "tie_break"
+    ],
+    "cmd": "verbena --min 5 --shift 1 -r --take 3",
+    "input": "g:7,f:1,t:5,r:5,m:7",
+    "gold_a": {
+      "STEP1": "g:8,f:2,t:6,r:6,m:8",
+      "STEP2": "g:8,t:6,r:6,m:8",
+      "STEP3": "m:8,g:8,t:6,r:6",
+      "STEP4": "t:6,r:6,m:8,g:8",
+      "STEP5": "t:6,r:6,m:8",
+      "FINAL": "t:6,r:6,m:8"
+    },
+    "pred_a": {
+      "STEP1": "g:8,f:2,t:6,r:6,m:8",
+      "STEP2": "g:8,t:6,r:6,m:8",
+      "STEP3": "m:8,g:8,r:6,t:6",
+      "STEP4": "m:8,g:8,t:6,r:6",
+      "STEP5": "m:8,g:8",
+      "FINAL": "m:8,g:8"
+    },
+    "raw_a": "STEP1: g:8,f:2,t:6,r:6,m:8\nSTEP2: g:8,t:6,r:6,m:8\nSTEP3: m:8,g:8,r:6,t:6\nSTEP4: m:8,g:8,t:6,r:6\nSTEP5: m:8,g:8\nFINAL: m:8,g:8\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "g:8,f:2,t:6,r:6,m:8",
+      "STEP2": "g:8,t:6,r:6,m:8",
+      "STEP3": "g:8,m:8,r:6,t:6",
+      "STEP4": "r:6,t:6,g:8,m:8",
+      "STEP5": "t:6,g:8,m:8",
+      "FINAL": "t:6,g:8,m:8"
+    },
+    "pred_b": {
+      "STEP1": "g:8,f:2,t:6,r:6,m:8",
+      "STEP2": "g:8,t:6,r:6,m:8",
+      "STEP3": "m:8,g:8,r:6,t:6",
+      "STEP4": "m:8,g:8,t:6,r:6",
+      "STEP5": "m:8,g:8",
+      "FINAL": "m:8,g:8"
+    },
+    "raw_b": "STEP1: g:8,f:2,t:6,r:6,m:8\nSTEP2: g:8,t:6,r:6,m:8\nSTEP3: m:8,g:8,r:6,t:6\nSTEP4: m:8,g:8,t:6,r:6\nSTEP5: m:8,g:8\nFINAL: m:8,g:8\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_4",
+    "query_id": "dev_p4_q0",
+    "flipped_axes": [
+      "slice_end",
+      "default_sort"
+    ],
+    "cmd": "burlap --min 6 --shift 2 -r --take 3",
+    "input": "t:2,w:7,z:3,p:1,n:6",
+    "gold_a": {
+      "STEP1": "t:4,w:9,z:5,p:3,n:8",
+      "STEP2": "w:9,n:8",
+      "STEP3": "n:8,w:9",
+      "STEP4": "n:8,w:9",
+      "STEP5": "n:8,w:9",
+      "FINAL": "n:8,w:9"
+    },
+    "pred_a": {
+      "STEP1": "t:4,w:9,z:5,p:3,n:8",
+      "STEP2": "t:4,w:9,z:5,p:3",
+      "STEP3": "p:3,t:4,z:5,w:9",
+      "STEP4": "p:3,t:4,z:5,w:9",
+      "STEP5": "z:5,w:9",
+      "FINAL": "z:5,w:9"
+    },
+    "raw_a": "STEP1: t:4,w:9,z:5,p:3,n:8\nSTEP2: t:4,w:9,z:5,p:3\nSTEP3: p:3,t:4,z:5,w:9\nSTEP4: p:3,t:4,z:5,w:9\nSTEP5: z:5,w:9\nFINAL: z:5,w:9\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "t:4,w:9,z:5,p:3,n:8",
+      "STEP2": "w:9,n:8",
+      "STEP3": "w:9,n:8",
+      "STEP4": "w:9,n:8",
+      "STEP5": "w:9,n:8",
+      "FINAL": "w:9,n:8"
+    },
+    "pred_b": {
+      "STEP1": "t:4,w:9,z:5,p:3,n:8",
+      "STEP2": "t:4,w:9,z:5,p:3,n:8",
+      "STEP3": "n:8,w:9,z:5,t:4,p:3",
+      "STEP4": "n:8,w:9,z:5,t:4",
+      "STEP5": "n:8,w:9,z:5",
+      "FINAL": "n:8,w:9,z:5"
+    },
+    "raw_b": "STEP1: t:4,w:9,z:5,p:3,n:8\nSTEP2: t:4,w:9,z:5,p:3,n:8\nSTEP3: n:8,w:9,z:5,t:4,p:3\nSTEP4: n:8,w:9,z:5,t:4\nSTEP5: n:8,w:9,z:5\nFINAL: n:8,w:9,z:5\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_4",
+    "query_id": "dev_p4_q1",
+    "flipped_axes": [
+      "slice_end",
+      "default_sort"
+    ],
+    "cmd": "burlap --take 2",
+    "input": "a:2,d:2,n:5,b:3",
+    "gold_a": {
+      "STEP1": "a:2,d:2,n:5,b:3",
+      "STEP2": "a:2,d:2,n:5,b:3",
+      "STEP3": "a:2,d:2,b:3,n:5",
+      "STEP4": "a:2,d:2,b:3,n:5",
+      "STEP5": "b:3,n:5",
+      "FINAL": "b:3,n:5"
+    },
+    "pred_a": {
+      "STEP1": "a:4,d:4,n:7,b:5",
+      "STEP2": "a:4,d:4,n:7,b:5",
+      "STEP3": "a:4,d:4,b:5,n:7",
+      "STEP4": "a:4,d:4,b:5,n:7",
+      "STEP5": "n:7,b:5",
+      "FINAL": "n:7,b:5"
+    },
+    "raw_a": "STEP1: a:4,d:4,n:7,b:5\nSTEP2: a:4,d:4,n:7,b:5\nSTEP3: a:4,d:4,b:5,n:7\nSTEP4: a:4,d:4,b:5,n:7\nSTEP5: n:7,b:5\nFINAL: n:7,b:5\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "a:2,d:2,n:5,b:3",
+      "STEP2": "a:2,d:2,n:5,b:3",
+      "STEP3": "n:5,b:3,a:2,d:2",
+      "STEP4": "n:5,b:3,a:2,d:2",
+      "STEP5": "n:5,b:3",
+      "FINAL": "n:5,b:3"
+    },
+    "pred_b": {
+      "STEP1": "a:4,d:4,n:8,b:5",
+      "STEP2": "a:4,d:4,n:8,b:5",
+      "STEP3": "n:8,b:5,d:4,a:4",
+      "STEP4": "n:8,b:5,d:4,a:4",
+      "STEP5": "n:8,b:5",
+      "FINAL": "n:8,b:5"
+    },
+    "raw_b": "STEP1: a:4,d:4,n:8,b:5\nSTEP2: a:4,d:4,n:8,b:5\nSTEP3: n:8,b:5,d:4,a:4\nSTEP4: n:8,b:5,d:4,a:4\nSTEP5: n:8,b:5\nFINAL: n:8,b:5\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_4",
+    "query_id": "dev_p4_q2",
+    "flipped_axes": [
+      "slice_end",
+      "default_sort"
+    ],
+    "cmd": "burlap --min 5 --shift 2 -r --take 2",
+    "input": "t:7,b:6,z:2,k:3,d:2",
+    "gold_a": {
+      "STEP1": "t:9,b:8,z:4,k:5,d:4",
+      "STEP2": "t:9,b:8,k:5",
+      "STEP3": "k:5,b:8,t:9",
+      "STEP4": "k:5,b:8,t:9",
+      "STEP5": "b:8,t:9",
+      "FINAL": "b:8,t:9"
+    },
+    "pred_a": {
+      "STEP1": "t:9,b:8,z:4,k:5,d:4",
+      "STEP2": "t:9,b:8,k:5",
+      "STEP3": "k:5,t:9,b:8",
+      "STEP4": "k:5,t:9,b:8",
+      "STEP5": "t:9,b:8",
+      "FINAL": "t:9,b:8"
+    },
+    "raw_a": "STEP1: t:9,b:8,z:4,k:5,d:4\nSTEP2: t:9,b:8,k:5\nSTEP3: k:5,t:9,b:8\nSTEP4: k:5,t:9,b:8\nSTEP5: t:9,b:8\nFINAL: t:9,b:8\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "t:9,b:8,z:4,k:5,d:4",
+      "STEP2": "t:9,b:8,k:5",
+      "STEP3": "t:9,b:8,k:5",
+      "STEP4": "t:9,b:8,k:5",
+      "STEP5": "t:9,b:8",
+      "FINAL": "t:9,b:8"
+    },
+    "pred_b": {
+      "STEP1": "t:9,b:8,z:4,k:5,d:4",
+      "STEP2": "t:9,b:8,k:5",
+      "STEP3": "t:9,k:5,b:8",
+      "STEP4": "t:9,k:5,b:8",
+      "STEP5": "t:9,k:5",
+      "FINAL": "t:9,k:5"
+    },
+    "raw_b": "STEP1: t:9,b:8,z:4,k:5,d:4\nSTEP2: t:9,b:8,k:5\nSTEP3: t:9,k:5,b:8\nSTEP4: t:9,k:5,b:8\nSTEP5: t:9,k:5\nFINAL: t:9,k:5\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_4",
+    "query_id": "dev_p4_q3",
+    "flipped_axes": [
+      "slice_end",
+      "default_sort"
+    ],
+    "cmd": "burlap --shift 2 -r --take 3",
+    "input": "p:6,y:3,z:3,n:2",
+    "gold_a": {
+      "STEP1": "p:8,y:5,z:5,n:4",
+      "STEP2": "p:8,y:5,z:5,n:4",
+      "STEP3": "n:4,y:5,z:5,p:8",
+      "STEP4": "n:4,y:5,p:8",
+      "STEP5": "n:4,y:5,p:8",
+      "FINAL": "n:4,y:5,p:8"
+    },
+    "pred_a": {
+      "STEP1": "p:8,y:5,z:5,n:4",
+      "STEP2": "p:8,y:5,z:5,n:4",
+      "STEP3": "n:4,p:8,y:5,z:5",
+      "STEP4": "n:4,p:8,y:5",
+      "STEP5": "n:4,p:8,y:5",
+      "FINAL": "n:4,p:8,y:5"
+    },
+    "raw_a": "STEP1: p:8,y:5,z:5,n:4\nSTEP2: p:8,y:5,z:5,n:4\nSTEP3: n:4,p:8,y:5,z:5\nSTEP4: n:4,p:8,y:5\nSTEP5: n:4,p:8,y:5\nFINAL: n:4,p:8,y:5\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "p:8,y:5,z:5,n:4",
+      "STEP2": "p:8,y:5,z:5,n:4",
+      "STEP3": "p:8,y:5,z:5,n:4",
+      "STEP4": "p:8,y:5,n:4",
+      "STEP5": "p:8,y:5,n:4",
+      "FINAL": "p:8,y:5,n:4"
+    },
+    "pred_b": {
+      "STEP1": "p:8,y:5,z:5,n:4",
+      "STEP2": "p:8,y:5,z:5,n:4",
+      "STEP3": "p:8,z:5,y:5,n:4",
+      "STEP4": "p:8,z:5,y:5,n:4",
+      "STEP5": "p:8,z:5,y:5",
+      "FINAL": "p:8,z:5,y:5"
+    },
+    "raw_b": "STEP1: p:8,y:5,z:5,n:4\nSTEP2: p:8,y:5,z:5,n:4\nSTEP3: p:8,z:5,y:5,n:4\nSTEP4: p:8,z:5,y:5,n:4\nSTEP5: p:8,z:5,y:5\nFINAL: p:8,z:5,y:5\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_5",
+    "query_id": "dev_p5_q0",
+    "flipped_axes": [
+      "default_sort",
+      "pipe_order"
+    ],
+    "cmd": "cinder --min 3 --shift 1 -r",
+    "input": "f:1,k:3,m:6,w:4",
+    "gold_a": {
+      "STEP1": "f:2,k:4,m:7,w:5",
+      "STEP2": "k:4,m:7,w:5",
+      "STEP3": "m:7,w:5,k:4",
+      "STEP4": "k:4,w:5,m:7",
+      "STEP5": "k:4,w:5,m:7",
+      "FINAL": "k:4,w:5,m:7"
+    },
+    "pred_a": {
+      "STEP1": "f:2,k:4,m:7,w:5",
+      "STEP2": "f:2,k:4,m:7,w:5",
+      "STEP3": "m:7,w:5,k:4,f:2",
+      "STEP4": "m:7,w:5,k:4,f:2",
+      "STEP5": "m:7,w:5,k:4,f:2",
+      "FINAL": "m:7,w:5,k:4,f:2"
+    },
+    "raw_a": "STEP1: f:2,k:4,m:7,w:5\nSTEP2: f:2,k:4,m:7,w:5\nSTEP3: m:7,w:5,k:4,f:2\nSTEP4: m:7,w:5,k:4,f:2\nSTEP5: m:7,w:5,k:4,f:2\nFINAL: m:7,w:5,k:4,f:2\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "k:3,m:6,w:4",
+      "STEP2": "k:4,m:7,w:5",
+      "STEP3": "k:4,w:5,m:7",
+      "STEP4": "m:7,w:5,k:4",
+      "STEP5": "m:7,w:5,k:4",
+      "FINAL": "m:7,w:5,k:4"
+    },
+    "pred_b": {
+      "STEP1": "k:3,m:6,w:4",
+      "STEP2": "k:4,m:7,w:5",
+      "STEP3": "w:5,k:4,m:7",
+      "STEP4": "m:7,w:5,k:4",
+      "STEP5": "m:7,w:5,k:4",
+      "FINAL": "m:7,w:5,k:4"
+    },
+    "raw_b": "STEP1: k:3,m:6,w:4\nSTEP2: k:4,m:7,w:5\nSTEP3: w:5,k:4,m:7\nSTEP4: m:7,w:5,k:4\nSTEP5: m:7,w:5,k:4\nFINAL: m:7,w:5,k:4\n",
+    "ok_b": true,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_5",
+    "query_id": "dev_p5_q1",
+    "flipped_axes": [
+      "default_sort",
+      "pipe_order"
+    ],
+    "cmd": "cinder --min 5 --shift 2 -r --take 3",
+    "input": "f:7,y:4,n:3,h:4,d:4",
+    "gold_a": {
+      "STEP1": "f:9,y:6,n:5,h:6,d:6",
+      "STEP2": "f:9,y:6,n:5,h:6,d:6",
+      "STEP3": "f:9,y:6,h:6,d:6,n:5",
+      "STEP4": "n:5,y:6,h:6,d:6,f:9",
+      "STEP5": "n:5,y:6,h:6",
+      "FINAL": "n:5,y:6,h:6"
+    },
+    "pred_a": {
+      "STEP1": "f:9,y:6,n:5,h:6,d:6",
+      "STEP2": "f:9,y:6,n:5,h:6,d:6",
+      "STEP3": "f:9,h:6,y:6,d:6,n:5",
+      "STEP4": "f:9,h:6,y:6,d:6,n:5",
+      "STEP5": "f:9,h:6,y:6",
+      "FINAL": "f:9,h:6,y:6"
+    },
+    "raw_a": "STEP1: f:9,y:6,n:5,h:6,d:6\nSTEP2: f:9,y:6,n:5,h:6,d:6\nSTEP3: f:9,h:6,y:6,d:6,n:5\nSTEP4: f:9,h:6,y:6,d:6,n:5\nSTEP5: f:9,h:6,y:6\nFINAL: f:9,h:6,y:6\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "f:7",
+      "STEP2": "f:9",
+      "STEP3": "f:9",
+      "STEP4": "f:9",
+      "STEP5": "f:9",
+      "FINAL": "f:9"
+    },
+    "pred_b": {
+      "STEP1": "f:7",
+      "STEP2": "f:9",
+      "STEP3": "f:9",
+      "STEP4": "f:9",
+      "STEP5": "f:9",
+      "FINAL": "f:9"
+    },
+    "raw_b": "STEP1: f:7\nSTEP2: f:9\nSTEP3: f:9\nSTEP4: f:9\nSTEP5: f:9\nFINAL: f:9\n",
+    "ok_b": true,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_5",
+    "query_id": "dev_p5_q2",
+    "flipped_axes": [
+      "default_sort",
+      "pipe_order"
+    ],
+    "cmd": "cinder --min 4 --shift 2 -r",
+    "input": "k:3,h:6,r:3,g:1,t:6",
+    "gold_a": {
+      "STEP1": "k:5,h:8,r:5,g:3,t:8",
+      "STEP2": "k:5,h:8,r:5,t:8",
+      "STEP3": "t:8,h:8,r:5,k:5",
+      "STEP4": "r:5,k:5,t:8,h:8",
+      "STEP5": "r:5,k:5,t:8,h:8",
+      "FINAL": "r:5,k:5,t:8,h:8"
+    },
+    "pred_a": {
+      "STEP1": "k:5,h:8,r:5,g:3,t:8",
+      "STEP2": "k:5,h:8,r:5,t:8",
+      "STEP3": "t:8,h:8,r:5,k:5",
+      "STEP4": "t:8,h:8,r:5,k:5",
+      "STEP5": "t:8,h:8,r:5,k:5",
+      "FINAL": "t:8,h:8,r:5,k:5"
+    },
+    "raw_a": "STEP1: k:5,h:8,r:5,g:3,t:8\nSTEP2: k:5,h:8,r:5,t:8\nSTEP3: t:8,h:8,r:5,k:5\nSTEP4: t:8,h:8,r:5,k:5\nSTEP5: t:8,h:8,r:5,k:5\nFINAL: t:8,h:8,r:5,k:5\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "h:6,t:6",
+      "STEP2": "h:8,t:8",
+      "STEP3": "t:8,h:8",
+      "STEP4": "t:8,h:8",
+      "STEP5": "t:8,h:8",
+      "FINAL": "t:8,h:8"
+    },
+    "pred_b": {
+      "STEP1": "k:3,h:6,r:3,g:1,t:6",
+      "STEP2": "k:5,h:8,r:5,g:3,t:8",
+      "STEP3": "g:3,k:5,r:5,h:8,t:8",
+      "STEP4": "t:8,h:8,r:5,k:5,g:3",
+      "STEP5": "t:8,h:8,r:5,k:5,g:3",
+      "FINAL": "t:8,h:8,r:5,k:5,g:3"
+    },
+    "raw_b": "STEP1: k:3,h:6,r:3,g:1,t:6\nSTEP2: k:5,h:8,r:5,g:3,t:8\nSTEP3: g:3,k:5,r:5,h:8,t:8\nSTEP4: t:8,h:8,r:5,k:5,g:3\nSTEP5: t:8,h:8,r:5,k:5,g:3\nFINAL: t:8,h:8,r:5,k:5,g:3\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_5",
+    "query_id": "dev_p5_q3",
+    "flipped_axes": [
+      "default_sort",
+      "pipe_order"
+    ],
+    "cmd": "cinder --min 5 --shift 2 -r --take 3",
+    "input": "s:2,x:3,f:1,w:1,g:6",
+    "gold_a": {
+      "STEP1": "s:4,x:5,f:3,w:3,g:8",
+      "STEP2": "x:5,g:8",
+      "STEP3": "g:8,x:5",
+      "STEP4": "x:5,g:8",
+      "STEP5": "x:5,g:8",
+      "FINAL": "x:5,g:8"
+    },
+    "pred_a": {
+      "STEP1": "s:4,x:5,f:3,w:3,g:8",
+      "STEP2": "s:4,x:5,f:3,w:3,g:8",
+      "STEP3": "g:8,x:5,s:4,w:3,f:3",
+      "STEP4": "g:8,x:5,s:4,w:3,f:3",
+      "STEP5": "g:8,x:5,s:4",
+      "FINAL": "g:8,x:5,s:4"
+    },
+    "raw_a": "STEP1: s:4,x:5,f:3,w:3,g:8\nSTEP2: s:4,x:5,f:3,w:3,g:8\nSTEP3: g:8,x:5,s:4,w:3,f:3\nSTEP4: g:8,x:5,s:4,w:3,f:3\nSTEP5: g:8,x:5,s:4\nFINAL: g:8,x:5,s:4\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "g:6",
+      "STEP2": "g:8",
+      "STEP3": "g:8",
+      "STEP4": "g:8",
+      "STEP5": "g:8",
+      "FINAL": "g:8"
+    },
+    "pred_b": {
+      "STEP1": "s:2,x:3,f:1,w:1,g:6",
+      "STEP2": "s:4,x:5,f:3,w:3,g:8",
+      "STEP3": "g:8,x:5,w:3,f:3,s:4",
+      "STEP4": "g:8,x:5,w:3,f:3,s:4",
+      "STEP5": "g:8,x:5,w:3",
+      "FINAL": "g:8,x:5,w:3"
+    },
+    "raw_b": "STEP1: s:2,x:3,f:1,w:1,g:6\nSTEP2: s:4,x:5,f:3,w:3,g:8\nSTEP3: g:8,x:5,w:3,f:3,s:4\nSTEP4: g:8,x:5,w:3,f:3,s:4\nSTEP5: g:8,x:5,w:3\nFINAL: g:8,x:5,w:3\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_6",
+    "query_id": "dev_p6_q0",
+    "flipped_axes": [
+      "default_sort",
+      "tie_break"
+    ],
+    "cmd": "sorrel --min 3 --shift 1 -r",
+    "input": "d:1,w:1,b:7,n:6",
+    "gold_a": {
+      "STEP1": "b:7,n:6",
+      "STEP2": "b:8,n:7",
+      "STEP3": "n:7,b:8",
+      "STEP4": "b:8,n:7",
+      "STEP5": "b:8,n:7",
+      "FINAL": "b:8,n:7"
+    },
+    "pred_a": {
+      "STEP1": "b:7,n:6",
+      "STEP2": "b:8,n:7",
+      "STEP3": "b:8,n:7",
+      "STEP4": "n:7,b:8",
+      "STEP5": "n:7,b:8",
+      "FINAL": "n:7,b:8"
+    },
+    "raw_a": "STEP1: b:7,n:6\nSTEP2: b:8,n:7\nSTEP3: b:8,n:7\nSTEP4: n:7,b:8\nSTEP5: n:7,b:8\nFINAL: n:7,b:8\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "b:7,n:6",
+      "STEP2": "b:8,n:7",
+      "STEP3": "b:8,n:7",
+      "STEP4": "n:7,b:8",
+      "STEP5": "n:7,b:8",
+      "FINAL": "n:7,b:8"
+    },
+    "pred_b": {
+      "STEP1": "b:7,n:6",
+      "STEP2": "b:8,n:7",
+      "STEP3": "b:8,n:7",
+      "STEP4": "n:7,b:8",
+      "STEP5": "n:7,b:8",
+      "FINAL": "n:7,b:8"
+    },
+    "raw_b": "STEP1: b:7,n:6\nSTEP2: b:8,n:7\nSTEP3: b:8,n:7\nSTEP4: n:7,b:8\nSTEP5: n:7,b:8\nFINAL: n:7,b:8\n",
+    "ok_b": true,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_6",
+    "query_id": "dev_p6_q1",
+    "flipped_axes": [
+      "default_sort",
+      "tie_break"
+    ],
+    "cmd": "sorrel --shift 2 -r --take 3",
+    "input": "w:4,t:3,c:3,y:4,x:2",
+    "gold_a": {
+      "STEP1": "w:4,t:3,c:3,y:4,x:2",
+      "STEP2": "w:6,t:5,c:5,y:6,x:4",
+      "STEP3": "x:4,c:5,t:5,w:6,y:6",
+      "STEP4": "w:6,y:6,c:5,t:5,x:4",
+      "STEP5": "w:6,y:6,c:5",
+      "FINAL": "w:6,y:6,c:5"
+    },
+    "pred_a": {
+      "STEP1": "w:4,t:3,c:3,y:4,x:2",
+      "STEP2": "w:6,t:5,c:5,y:6,x:4",
+      "STEP3": "x:4,t:5,c:5,w:6,y:6",
+      "STEP4": "y:6,w:6,t:5,c:5,x:4",
+      "STEP5": "y:6,w:6",
+      "FINAL": "y:6,w:6"
+    },
+    "raw_a": "STEP1: w:4,t:3,c:3,y:4,x:2\nSTEP2: w:6,t:5,c:5,y:6,x:4\nSTEP3: x:4,t:5,c:5,w:6,y:6\nSTEP4: y:6,w:6,t:5,c:5,x:4\nSTEP5: y:6,w:6\nFINAL: y:6,w:6\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "w:4,t:3,c:3,y:4,x:2",
+      "STEP2": "w:6,t:5,c:5,y:6,x:4",
+      "STEP3": "y:6,w:6,t:5,c:5,x:4",
+      "STEP4": "x:4,t:5,c:5,y:6,w:6",
+      "STEP5": "x:4,t:5,c:5",
+      "FINAL": "x:4,t:5,c:5"
+    },
+    "pred_b": {
+      "STEP1": "w:4,t:3,c:3,y:4,x:2",
+      "STEP2": "w:6,t:5,c:5,y:6,x:4",
+      "STEP3": "y:6,w:6,c:5,t:5,x:4",
+      "STEP4": "x:4,t:5,c:5,w:6,y:6",
+      "STEP5": "x:4,t:5,c:5",
+      "FINAL": "x:4,t:5,c:5"
+    },
+    "raw_b": "STEP1: w:4,t:3,c:3,y:4,x:2\nSTEP2: w:6,t:5,c:5,y:6,x:4\nSTEP3: y:6,w:6,c:5,t:5,x:4\nSTEP4: x:4,t:5,c:5,w:6,y:6\nSTEP5: x:4,t:5,c:5\nFINAL: x:4,t:5,c:5\n",
+    "ok_b": true,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_6",
+    "query_id": "dev_p6_q2",
+    "flipped_axes": [
+      "default_sort",
+      "tie_break"
+    ],
+    "cmd": "sorrel --min 4 -r",
+    "input": "g:7,t:7,a:1,y:6",
+    "gold_a": {
+      "STEP1": "g:7,t:7,y:6",
+      "STEP2": "g:7,t:7,y:6",
+      "STEP3": "y:6,g:7,t:7",
+      "STEP4": "g:7,t:7,y:6",
+      "STEP5": "g:7,t:7,y:6",
+      "FINAL": "g:7,t:7,y:6"
+    },
+    "pred_a": {
+      "STEP1": "g:7,t:7,a:1,y:6",
+      "STEP2": "g:7,t:7,a:1,y:6",
+      "STEP3": "a:1,g:7,t:7,y:6",
+      "STEP4": "y:6,t:7,g:7,a:1",
+      "STEP5": "y:6,t:7,g:7,a:1",
+      "FINAL": "y:6,t:7,g:7,a:1"
+    },
+    "raw_a": "STEP1: g:7,t:7,a:1,y:6\nSTEP2: g:7,t:7,a:1,y:6\nSTEP3: a:1,g:7,t:7,y:6\nSTEP4: y:6,t:7,g:7,a:1\nSTEP5: y:6,t:7,g:7,a:1\nFINAL: y:6,t:7,g:7,a:1\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "g:7,t:7,y:6",
+      "STEP2": "g:7,t:7,y:6",
+      "STEP3": "t:7,g:7,y:6",
+      "STEP4": "y:6,t:7,g:7",
+      "STEP5": "y:6,t:7,g:7",
+      "FINAL": "y:6,t:7,g:7"
+    },
+    "pred_b": {
+      "STEP1": "g:7,t:7,a:1,y:6",
+      "STEP2": "g:7,t:7,y:6",
+      "STEP3": "y:6,t:7,g:7",
+      "STEP4": "g:7,t:7,y:6",
+      "STEP5": "g:7,t:7,y:6",
+      "FINAL": "g:7,t:7,y:6"
+    },
+    "raw_b": "STEP1: g:7,t:7,a:1,y:6\nSTEP2: g:7,t:7,y:6\nSTEP3: y:6,t:7,g:7\nSTEP4: g:7,t:7,y:6\nSTEP5: g:7,t:7,y:6\nFINAL: g:7,t:7,y:6\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_6",
+    "query_id": "dev_p6_q3",
+    "flipped_axes": [
+      "default_sort",
+      "tie_break"
+    ],
+    "cmd": "sorrel --shift 2 --take 3",
+    "input": "k:7,y:7,c:3,r:3",
+    "gold_a": {
+      "STEP1": "k:7,y:7,c:3,r:3",
+      "STEP2": "k:9,y:9,c:5,r:5",
+      "STEP3": "c:5,r:5,k:9,y:9",
+      "STEP4": "c:5,r:5,k:9,y:9",
+      "STEP5": "c:5,r:5,k:9",
+      "FINAL": "c:5,r:5,k:9"
+    },
+    "pred_a": {
+      "STEP1": "k:7,y:7,c:3,r:3",
+      "STEP2": "k:9,y:9,c:5,r:5",
+      "STEP3": "c:5,k:9,r:5,y:9",
+      "STEP4": "c:5,k:9,r:5,y:9",
+      "STEP5": "c:5,k:9,r:5",
+      "FINAL": "c:5,k:9,r:5"
+    },
+    "raw_a": "STEP1: k:7,y:7,c:3,r:3\nSTEP2: k:9,y:9,c:5,r:5\nSTEP3: c:5,k:9,r:5,y:9\nSTEP4: c:5,k:9,r:5,y:9\nSTEP5: c:5,k:9,r:5\nFINAL: c:5,k:9,r:5\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "k:7,y:7,c:3,r:3",
+      "STEP2": "k:9,y:9,c:5,r:5",
+      "STEP3": "y:9,k:9,r:5,c:5",
+      "STEP4": "y:9,k:9,r:5,c:5",
+      "STEP5": "y:9,k:9,r:5",
+      "FINAL": "y:9,k:9,r:5"
+    },
+    "pred_b": {
+      "STEP1": "k:7,y:7,c:3,r:3",
+      "STEP2": "k:9,y:9,c:5,r:5",
+      "STEP3": "k:9,y:9,r:5,c:5",
+      "STEP4": "k:9,y:9,r:5,c:5",
+      "STEP5": "k:9,y:9,r:5",
+      "FINAL": "k:9,y:9,r:5"
+    },
+    "raw_b": "STEP1: k:7,y:7,c:3,r:3\nSTEP2: k:9,y:9,c:5,r:5\nSTEP3: k:9,y:9,r:5,c:5\nSTEP4: k:9,y:9,r:5,c:5\nSTEP5: k:9,y:9,r:5\nFINAL: k:9,y:9,r:5\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_7",
+    "query_id": "dev_p7_q0",
+    "flipped_axes": [
+      "default_sort",
+      "slice_end",
+      "flag_r"
+    ],
+    "cmd": "wicker -r --take 3",
+    "input": "p:6,w:6,q:6,c:3",
+    "gold_a": {
+      "STEP1": "p:6,w:6,q:6,c:3",
+      "STEP2": "p:6,w:6,q:6,c:3",
+      "STEP3": "c:3,p:6,q:6,w:6",
+      "STEP4": "c:3,p:6",
+      "STEP5": "c:3,p:6",
+      "FINAL": "c:3,p:6"
+    },
+    "pred_a": {
+      "STEP1": "p:6,w:6,q:6,c:3",
+      "STEP2": "p:6,w:6,q:6,c:3",
+      "STEP3": "c:3,p:6,q:6,w:6",
+      "STEP4": "c:3,p:6,q:6,w:6",
+      "STEP5": "c:3,p:6,q:6",
+      "FINAL": "c:3,p:6,q:6"
+    },
+    "raw_a": "STEP1: p:6,w:6,q:6,c:3\nSTEP2: p:6,w:6,q:6,c:3\nSTEP3: c:3,p:6,q:6,w:6\nSTEP4: c:3,p:6,q:6,w:6\nSTEP5: c:3,p:6,q:6\nFINAL: c:3,p:6,q:6\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "p:6,w:6,q:6,c:3",
+      "STEP2": "p:6,w:6,q:6,c:3",
+      "STEP3": "p:6,q:6,w:6,c:3",
+      "STEP4": "c:3,p:6,q:6,w:6",
+      "STEP5": "p:6,q:6,w:6",
+      "FINAL": "p:6,q:6,w:6"
+    },
+    "pred_b": {
+      "STEP1": "p:6,w:6,q:6,c:3",
+      "STEP2": "p:6,w:6,q:6,c:3",
+      "STEP3": "q:6,p:6,w:6,c:3",
+      "STEP4": "c:3,w:6,p:6,q:6",
+      "STEP5": "c:3,w:6,p:6",
+      "FINAL": "c:3,w:6,p:6"
+    },
+    "raw_b": "STEP1: p:6,w:6,q:6,c:3\nSTEP2: p:6,w:6,q:6,c:3\nSTEP3: q:6,p:6,w:6,c:3\nSTEP4: c:3,w:6,p:6,q:6\nSTEP5: c:3,w:6,p:6\nFINAL: c:3,w:6,p:6\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_7",
+    "query_id": "dev_p7_q1",
+    "flipped_axes": [
+      "default_sort",
+      "slice_end",
+      "flag_r"
+    ],
+    "cmd": "wicker --shift 2 -r --take 2",
+    "input": "w:1,k:4,n:3,m:4",
+    "gold_a": {
+      "STEP1": "w:1,k:4,n:3,m:4",
+      "STEP2": "w:3,k:6,n:5,m:6",
+      "STEP3": "w:3,n:5,k:6,m:6",
+      "STEP4": "w:3,n:5,k:6",
+      "STEP5": "w:3,n:5",
+      "FINAL": "w:3,n:5"
+    },
+    "pred_a": {
+      "STEP1": "w:1,k:4,n:3,m:4",
+      "STEP2": "w:3,k:6,n:5,m:6",
+      "STEP3": "n:5,w:3,k:6,m:6",
+      "STEP4": "n:5,w:3,k:6,m:6",
+      "STEP5": "n:5,w:3",
+      "FINAL": "n:5,w:3"
+    },
+    "raw_a": "STEP1: w:1,k:4,n:3,m:4\nSTEP2: w:3,k:6,n:5,m:6\nSTEP3: n:5,w:3,k:6,m:6\nSTEP4: n:5,w:3,k:6,m:6\nSTEP5: n:5,w:3\nFINAL: n:5,w:3\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "w:1,k:4,n:3,m:4",
+      "STEP2": "w:3,k:6,n:5,m:6",
+      "STEP3": "k:6,m:6,n:5,w:3",
+      "STEP4": "w:3,n:5,k:6,m:6",
+      "STEP5": "k:6,m:6",
+      "FINAL": "k:6,m:6"
+    },
+    "pred_b": {
+      "STEP1": "w:1,k:4,n:3,m:4",
+      "STEP2": "w:3,k:6,n:5,m:6",
+      "STEP3": "m:6,k:6,n:5,w:3",
+      "STEP4": "m:6,k:6,n:5,w:3",
+      "STEP5": "n:5,w:3",
+      "FINAL": "n:5,w:3"
+    },
+    "raw_b": "STEP1: w:1,k:4,n:3,m:4\nSTEP2: w:3,k:6,n:5,m:6\nSTEP3: m:6,k:6,n:5,w:3\nSTEP4: m:6,k:6,n:5,w:3\nSTEP5: n:5,w:3\nFINAL: n:5,w:3\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_7",
+    "query_id": "dev_p7_q2",
+    "flipped_axes": [
+      "default_sort",
+      "slice_end",
+      "flag_r"
+    ],
+    "cmd": "wicker --shift 1 -r --take 2",
+    "input": "f:3,q:2,y:6,k:3,n:2",
+    "gold_a": {
+      "STEP1": "f:3,q:2,y:6,k:3,n:2",
+      "STEP2": "f:4,q:3,y:7,k:4,n:3",
+      "STEP3": "n:3,q:3,f:4,k:4,y:7",
+      "STEP4": "n:3,f:4,y:7",
+      "STEP5": "n:3,f:4",
+      "FINAL": "n:3,f:4"
+    },
+    "pred_a": {
+      "STEP1": "f:3,q:2,y:6,k:3,n:2",
+      "STEP2": "f:4,q:3,y:7,k:4,n:3",
+      "STEP3": "f:4,k:4,n:3,q:3,y:7",
+      "STEP4": "f:4,k:4,n:3,q:3,y:7",
+      "STEP5": "f:4,k:4",
+      "FINAL": "f:4,k:4"
+    },
+    "raw_a": "STEP1: f:3,q:2,y:6,k:3,n:2\nSTEP2: f:4,q:3,y:7,k:4,n:3\nSTEP3: f:4,k:4,n:3,q:3,y:7\nSTEP4: f:4,k:4,n:3,q:3,y:7\nSTEP5: f:4,k:4\nFINAL: f:4,k:4\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "f:3,q:2,y:6,k:3,n:2",
+      "STEP2": "f:4,q:3,y:7,k:4,n:3",
+      "STEP3": "y:7,f:4,k:4,n:3,q:3",
+      "STEP4": "n:3,q:3,f:4,k:4,y:7",
+      "STEP5": "k:4,y:7",
+      "FINAL": "k:4,y:7"
+    },
+    "pred_b": {
+      "STEP1": "f:3,q:2,y:6,k:3,n:2",
+      "STEP2": "f:4,q:3,y:7,k:4,n:3",
+      "STEP3": "y:7,k:4,f:4,n:3,q:3",
+      "STEP4": "y:7,k:4,f:4,n:3,q:3",
+      "STEP5": "q:3,n:3",
+      "FINAL": "q:3,n:3"
+    },
+    "raw_b": "STEP1: f:3,q:2,y:6,k:3,n:2\nSTEP2: f:4,q:3,y:7,k:4,n:3\nSTEP3: y:7,k:4,f:4,n:3,q:3\nSTEP4: y:7,k:4,f:4,n:3,q:3\nSTEP5: q:3,n:3\nFINAL: q:3,n:3\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_7",
+    "query_id": "dev_p7_q3",
+    "flipped_axes": [
+      "default_sort",
+      "slice_end",
+      "flag_r"
+    ],
+    "cmd": "wicker --shift 2 -r --take 3",
+    "input": "s:4,g:1,b:4,y:4",
+    "gold_a": {
+      "STEP1": "s:4,g:1,b:4,y:4",
+      "STEP2": "s:6,g:3,b:6,y:6",
+      "STEP3": "g:3,b:6,s:6,y:6",
+      "STEP4": "g:3,b:6",
+      "STEP5": "g:3,b:6",
+      "FINAL": "g:3,b:6"
+    },
+    "pred_a": {
+      "STEP1": "s:4,g:1,b:4,y:4",
+      "STEP2": "s:6,g:3,b:6,y:6",
+      "STEP3": "g:3,b:6,s:6,y:6",
+      "STEP4": "g:3,b:6,s:6,y:6",
+      "STEP5": "g:3,b:6,s:6",
+      "FINAL": "g:3,b:6,s:6"
+    },
+    "raw_a": "STEP1: s:4,g:1,b:4,y:4\nSTEP2: s:6,g:3,b:6,y:6\nSTEP3: g:3,b:6,s:6,y:6\nSTEP4: g:3,b:6,s:6,y:6\nSTEP5: g:3,b:6,s:6\nFINAL: g:3,b:6,s:6\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "s:4,g:1,b:4,y:4",
+      "STEP2": "s:6,g:3,b:6,y:6",
+      "STEP3": "b:6,s:6,y:6,g:3",
+      "STEP4": "g:3,b:6,s:6,y:6",
+      "STEP5": "b:6,s:6,y:6",
+      "FINAL": "b:6,s:6,y:6"
+    },
+    "pred_b": {
+      "STEP1": "s:4,g:1,b:4,y:4",
+      "STEP2": "s:6,g:3,b:6,y:6",
+      "STEP3": "y:6,b:6,s:6,g:3",
+      "STEP4": "y:6,b:6,s:6,g:3",
+      "STEP5": "s:6,b:6,y:6",
+      "FINAL": "s:6,b:6,y:6"
+    },
+    "raw_b": "STEP1: s:4,g:1,b:4,y:4\nSTEP2: s:6,g:3,b:6,y:6\nSTEP3: y:6,b:6,s:6,g:3\nSTEP4: y:6,b:6,s:6,g:3\nSTEP5: s:6,b:6,y:6\nFINAL: s:6,b:6,y:6\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_8",
+    "query_id": "dev_p8_q0",
+    "flipped_axes": [
+      "default_sort",
+      "slice_end"
+    ],
+    "cmd": "fennel --min 3 --shift 1 -r --take 3",
+    "input": "b:4,p:6,x:4,n:5,y:7",
+    "gold_a": {
+      "STEP1": "b:5,p:7,x:5,n:6,y:8",
+      "STEP2": "b:5,p:7,x:5,n:6,y:8",
+      "STEP3": "y:8,p:7,n:6,x:5,b:5",
+      "STEP4": "y:8,p:7,n:6,x:5",
+      "STEP5": "p:7,n:6,x:5",
+      "FINAL": "p:7,n:6,x:5"
+    },
+    "pred_a": {
+      "STEP1": "b:5,p:7,x:5,n:6,y:8",
+      "STEP2": "b:5,p:7,x:5,n:6,y:8",
+      "STEP3": "y:8,n:6,p:7,x:5,b:5",
+      "STEP4": "y:8,n:6,p:7",
+      "STEP5": "y:8,n:6,p:7",
+      "FINAL": "y:8,n:6,p:7"
+    },
+    "raw_a": "STEP1: b:5,p:7,x:5,n:6,y:8\nSTEP2: b:5,p:7,x:5,n:6,y:8\nSTEP3: y:8,n:6,p:7,x:5,b:5\nSTEP4: y:8,n:6,p:7\nSTEP5: y:8,n:6,p:7\nFINAL: y:8,n:6,p:7\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "b:5,p:7,x:5,n:6,y:8",
+      "STEP2": "b:5,p:7,x:5,n:6,y:8",
+      "STEP3": "x:5,b:5,n:6,p:7,y:8",
+      "STEP4": "x:5,n:6,p:7,y:8",
+      "STEP5": "x:5,n:6,p:7",
+      "FINAL": "x:5,n:6,p:7"
+    },
+    "pred_b": {
+      "STEP1": "b:5,p:7,x:5,n:6,y:8",
+      "STEP2": "b:5,p:7,x:5,n:6,y:8",
+      "STEP3": "y:8,n:6,p:7,x:5,b:5",
+      "STEP4": "y:8,n:6,p:7,x:5,b:5",
+      "STEP5": "y:8,n:6,p:7",
+      "FINAL": "y:8,n:6,p:7"
+    },
+    "raw_b": "STEP1: b:5,p:7,x:5,n:6,y:8\nSTEP2: b:5,p:7,x:5,n:6,y:8\nSTEP3: y:8,n:6,p:7,x:5,b:5\nSTEP4: y:8,n:6,p:7,x:5,b:5\nSTEP5: y:8,n:6,p:7\nFINAL: y:8,n:6,p:7\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_8",
+    "query_id": "dev_p8_q1",
+    "flipped_axes": [
+      "default_sort",
+      "slice_end"
+    ],
+    "cmd": "fennel --min 3 --shift 2 -r --take 3",
+    "input": "e:4,b:2,z:3,h:2,y:6",
+    "gold_a": {
+      "STEP1": "e:6,b:4,z:5,h:4,y:8",
+      "STEP2": "e:6,b:4,z:5,h:4,y:8",
+      "STEP3": "y:8,e:6,z:5,h:4,b:4",
+      "STEP4": "y:8,e:6,z:5,h:4",
+      "STEP5": "e:6,z:5,h:4",
+      "FINAL": "e:6,z:5,h:4"
+    },
+    "pred_a": {
+      "STEP1": "e:6,b:4,z:5,h:4,y:8",
+      "STEP2": "e:6,b:4,z:5,h:4,y:8",
+      "STEP3": "y:8,z:5,h:4,e:6,b:4",
+      "STEP4": "y:8,z:5,h:4,e:6",
+      "STEP5": "y:8,z:5,h:4",
+      "FINAL": "y:8,z:5,h:4"
+    },
+    "raw_a": "STEP1: e:6,b:4,z:5,h:4,y:8\nSTEP2: e:6,b:4,z:5,h:4,y:8\nSTEP3: y:8,z:5,h:4,e:6,b:4\nSTEP4: y:8,z:5,h:4,e:6\nSTEP5: y:8,z:5,h:4\nFINAL: y:8,z:5,h:4\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "e:6,b:4,z:5,h:4,y:8",
+      "STEP2": "e:6,b:4,z:5,h:4,y:8",
+      "STEP3": "h:4,b:4,z:5,e:6,y:8",
+      "STEP4": "h:4,z:5,e:6,y:8",
+      "STEP5": "h:4,z:5,e:6",
+      "FINAL": "h:4,z:5,e:6"
+    },
+    "pred_b": {
+      "STEP1": "e:6,b:4,z:5,h:4,y:8",
+      "STEP2": "e:6,b:4,z:5,h:4,y:8",
+      "STEP3": "y:8,z:5,h:4,e:6",
+      "STEP4": "y:8,z:5,h:4,e:6",
+      "STEP5": "y:8,z:5,h:4",
+      "FINAL": "y:8,z:5,h:4"
+    },
+    "raw_b": "STEP1: e:6,b:4,z:5,h:4,y:8\nSTEP2: e:6,b:4,z:5,h:4,y:8\nSTEP3: y:8,z:5,h:4,e:6\nSTEP4: y:8,z:5,h:4,e:6\nSTEP5: y:8,z:5,h:4\nFINAL: y:8,z:5,h:4\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_8",
+    "query_id": "dev_p8_q2",
+    "flipped_axes": [
+      "default_sort",
+      "slice_end"
+    ],
+    "cmd": "fennel -r --take 2",
+    "input": "c:3,m:1,h:5,d:3,w:1",
+    "gold_a": {
+      "STEP1": "c:3,m:1,h:5,d:3,w:1",
+      "STEP2": "c:3,m:1,h:5,d:3,w:1",
+      "STEP3": "h:5,d:3,c:3,w:1,m:1",
+      "STEP4": "h:5,d:3,w:1",
+      "STEP5": "d:3,w:1",
+      "FINAL": "d:3,w:1"
+    },
+    "pred_a": {
+      "STEP1": "c:6,m:2,h:8,d:6,w:2",
+      "STEP2": "c:6,m:2,h:8,d:6,w:2",
+      "STEP3": "h:8,d:6,c:6,w:2",
+      "STEP4": "h:8,d:6,c:6,w:2",
+      "STEP5": "h:8,d:6",
+      "FINAL": "h:8,d:6"
+    },
+    "raw_a": "STEP1: c:6,m:2,h:8,d:6,w:2\nSTEP2: c:6,m:2,h:8,d:6,w:2\nSTEP3: h:8,d:6,c:6,w:2\nSTEP4: h:8,d:6,c:6,w:2\nSTEP5: h:8,d:6\nFINAL: h:8,d:6\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "c:3,m:1,h:5,d:3,w:1",
+      "STEP2": "c:3,m:1,h:5,d:3,w:1",
+      "STEP3": "w:1,m:1,d:3,c:3,h:5",
+      "STEP4": "w:1,d:3,h:5",
+      "STEP5": "w:1,d:3",
+      "FINAL": "w:1,d:3"
+    },
+    "pred_b": {
+      "STEP1": "c:6,m:2,h:10,d:6,w:2",
+      "STEP2": "c:6,m:2,h:10,d:6,w:2",
+      "STEP3": "h:10,d:6,c:6,w:2",
+      "STEP4": "h:10,d:6,c:6,w:2",
+      "STEP5": "h:10,d:6",
+      "FINAL": "h:10,d:6"
+    },
+    "raw_b": "STEP1: c:6,m:2,h:10,d:6,w:2\nSTEP2: c:6,m:2,h:10,d:6,w:2\nSTEP3: h:10,d:6,c:6,w:2\nSTEP4: h:10,d:6,c:6,w:2\nSTEP5: h:10,d:6\nFINAL: h:10,d:6\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_8",
+    "query_id": "dev_p8_q3",
+    "flipped_axes": [
+      "default_sort",
+      "slice_end"
+    ],
+    "cmd": "fennel --min 5 -r --take 3",
+    "input": "r:5,k:2,n:6,e:1,s:4",
+    "gold_a": {
+      "STEP1": "r:5,k:2,n:6,e:1,s:4",
+      "STEP2": "r:5,n:6",
+      "STEP3": "n:6,r:5",
+      "STEP4": "n:6,r:5",
+      "STEP5": "n:6,r:5",
+      "FINAL": "n:6,r:5"
+    },
+    "pred_a": {
+      "STEP1": "r:10,k:7,n:11,e:2,s:8",
+      "STEP2": "r:10,k:7,n:11,e:2,s:8",
+      "STEP3": "n:11,s:8,r:10,k:7,e:2",
+      "STEP4": "n:11,s:8,r:10,k:7,e:2",
+      "STEP5": "n:11,s:8,r:10",
+      "FINAL": "n:11,s:8,r:10"
+    },
+    "raw_a": "STEP1: r:10,k:7,n:11,e:2,s:8\nSTEP2: r:10,k:7,n:11,e:2,s:8\nSTEP3: n:11,s:8,r:10,k:7,e:2\nSTEP4: n:11,s:8,r:10,k:7,e:2\nSTEP5: n:11,s:8,r:10\nFINAL: n:11,s:8,r:10\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "r:5,k:2,n:6,e:1,s:4",
+      "STEP2": "r:5,n:6",
+      "STEP3": "r:5,n:6",
+      "STEP4": "r:5,n:6",
+      "STEP5": "r:5,n:6",
+      "FINAL": "r:5,n:6"
+    },
+    "pred_b": {
+      "STEP1": "r:10,k:7,n:11,e:2,s:8",
+      "STEP2": "r:10,k:7,n:11",
+      "STEP3": "n:11,r:10,k:7",
+      "STEP4": "n:11,r:10,k:7",
+      "STEP5": "n:11,r:10",
+      "FINAL": "n:11,r:10"
+    },
+    "raw_b": "STEP1: r:10,k:7,n:11,e:2,s:8\nSTEP2: r:10,k:7,n:11\nSTEP3: n:11,r:10,k:7\nSTEP4: n:11,r:10,k:7\nSTEP5: n:11,r:10\nFINAL: n:11,r:10\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_9",
+    "query_id": "dev_p9_q0",
+    "flipped_axes": [
+      "default_sort",
+      "tie_break",
+      "flag_r"
+    ],
+    "cmd": "pewter --min 5 -r --take 3",
+    "input": "q:4,g:4,w:7,x:7,r:4",
+    "gold_a": {
+      "STEP1": "w:7,x:7",
+      "STEP2": "w:7,x:7",
+      "STEP3": "w:7,x:7",
+      "STEP4": "w:7",
+      "STEP5": "w:7",
+      "FINAL": "w:7"
+    },
+    "pred_a": {
+      "STEP1": "q:4,g:4,w:7,x:7,r:4",
+      "STEP2": "q:4,g:4,w:7,x:7,r:4",
+      "STEP3": "x:7,w:7,q:4,g:4,r:4",
+      "STEP4": "x:7,w:7,q:4,g:4,r:4",
+      "STEP5": "x:7,w:7,q:4",
+      "FINAL": "x:7,w:7,q:4"
+    },
+    "raw_a": "STEP1: q:4,g:4,w:7,x:7,r:4\nSTEP2: q:4,g:4,w:7,x:7,r:4\nSTEP3: x:7,w:7,q:4,g:4,r:4\nSTEP4: x:7,w:7,q:4,g:4,r:4\nSTEP5: x:7,w:7,q:4\nFINAL: x:7,w:7,q:4\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "w:7,x:7",
+      "STEP2": "w:7,x:7",
+      "STEP3": "x:7,w:7",
+      "STEP4": "x:7,w:7",
+      "STEP5": "x:7,w:7",
+      "FINAL": "x:7,w:7"
+    },
+    "pred_b": {
+      "STEP1": "q:4,g:4,w:7,x:7,r:4",
+      "STEP2": "q:4,g:4,w:7,x:7,r:4",
+      "STEP3": "x:7,w:7,r:4,q:4,g:4",
+      "STEP4": "x:7,w:7,r:4,q:4,g:4",
+      "STEP5": "x:7,w:7,r:4",
+      "FINAL": "x:7,w:7,r:4"
+    },
+    "raw_b": "STEP1: q:4,g:4,w:7,x:7,r:4\nSTEP2: q:4,g:4,w:7,x:7,r:4\nSTEP3: x:7,w:7,r:4,q:4,g:4\nSTEP4: x:7,w:7,r:4,q:4,g:4\nSTEP5: x:7,w:7,r:4\nFINAL: x:7,w:7,r:4\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_9",
+    "query_id": "dev_p9_q1",
+    "flipped_axes": [
+      "default_sort",
+      "tie_break",
+      "flag_r"
+    ],
+    "cmd": "pewter --shift 1 -r --take 2",
+    "input": "y:5,b:5,r:1,g:4",
+    "gold_a": {
+      "STEP1": "y:5,b:5,r:1,g:4",
+      "STEP2": "y:6,b:6,r:2,g:5",
+      "STEP3": "b:6,y:6,g:5,r:2",
+      "STEP4": "b:6,g:5,r:2",
+      "STEP5": "b:6,g:5",
+      "FINAL": "b:6,g:5"
+    },
+    "pred_a": {
+      "STEP1": "y:5,b:5,r:1,g:4",
+      "STEP2": "y:6,b:6,r:2,g:5",
+      "STEP3": "y:6,b:6,g:5,r:2",
+      "STEP4": "y:6,b:6,g:5",
+      "STEP5": "y:6,b:6",
+      "FINAL": "y:6,b:6"
+    },
+    "raw_a": "STEP1: y:5,b:5,r:1,g:4\nSTEP2: y:6,b:6,r:2,g:5\nSTEP3: y:6,b:6,g:5,r:2\nSTEP4: y:6,b:6,g:5\nSTEP5: y:6,b:6\nFINAL: y:6,b:6\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "y:5,b:5,r:1,g:4",
+      "STEP2": "y:6,b:6,r:2,g:5",
+      "STEP3": "r:2,g:5,y:6,b:6",
+      "STEP4": "y:6,b:6,g:5,r:2",
+      "STEP5": "y:6,b:6",
+      "FINAL": "y:6,b:6"
+    },
+    "pred_b": {
+      "STEP1": "y:5,b:5,r:1,g:4",
+      "STEP2": "y:6,b:6,r:2,g:5",
+      "STEP3": "g:5,y:6,b:6,r:2",
+      "STEP4": "g:5,y:6,b:6,r:2",
+      "STEP5": "g:5,y:6",
+      "FINAL": "g:5,y:6"
+    },
+    "raw_b": "STEP1: y:5,b:5,r:1,g:4\nSTEP2: y:6,b:6,r:2,g:5\nSTEP3: g:5,y:6,b:6,r:2\nSTEP4: g:5,y:6,b:6,r:2\nSTEP5: g:5,y:6\nFINAL: g:5,y:6\n",
+    "ok_b": false,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_9",
+    "query_id": "dev_p9_q2",
+    "flipped_axes": [
+      "default_sort",
+      "tie_break",
+      "flag_r"
+    ],
+    "cmd": "pewter --shift 1 -r --take 3",
+    "input": "g:1,c:1,y:3,h:2,z:1",
+    "gold_a": {
+      "STEP1": "g:1,c:1,y:3,h:2,z:1",
+      "STEP2": "g:2,c:2,y:4,h:3,z:2",
+      "STEP3": "y:4,h:3,c:2,g:2,z:2",
+      "STEP4": "y:4,h:3,c:2",
+      "STEP5": "y:4,h:3,c:2",
+      "FINAL": "y:4,h:3,c:2"
+    },
+    "pred_a": {
+      "STEP1": "g:1,c:1,y:3,h:2,z:1",
+      "STEP2": "g:2,c:2,y:4,h:3,z:2",
+      "STEP3": "y:4,h:3,z:2,g:2,c:2",
+      "STEP4": "y:4,h:3,z:2,g:2,c:2",
+      "STEP5": "y:4,h:3,z:2",
+      "FINAL": "y:4,h:3,z:2"
+    },
+    "raw_a": "STEP1: g:1,c:1,y:3,h:2,z:1\nSTEP2: g:2,c:2,y:4,h:3,z:2\nSTEP3: y:4,h:3,z:2,g:2,c:2\nSTEP4: y:4,h:3,z:2,g:2,c:2\nSTEP5: y:4,h:3,z:2\nFINAL: y:4,h:3,z:2\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "g:1,c:1,y:3,h:2,z:1",
+      "STEP2": "g:2,c:2,y:4,h:3,z:2",
+      "STEP3": "z:2,g:2,c:2,h:3,y:4",
+      "STEP4": "y:4,h:3,z:2,g:2,c:2",
+      "STEP5": "y:4,h:3,z:2",
+      "FINAL": "y:4,h:3,z:2"
+    },
+    "pred_b": {
+      "STEP1": "g:1,c:1,y:3,h:2,z:1",
+      "STEP2": "g:2,c:2,y:4,h:3,z:2",
+      "STEP3": "y:4,h:3,z:2,g:2,c:2",
+      "STEP4": "y:4,h:3,z:2,g:2,c:2",
+      "STEP5": "y:4,h:3,z:2",
+      "FINAL": "y:4,h:3,z:2"
+    },
+    "raw_b": "STEP1: g:1,c:1,y:3,h:2,z:1\nSTEP2: g:2,c:2,y:4,h:3,z:2\nSTEP3: y:4,h:3,z:2,g:2,c:2\nSTEP4: y:4,h:3,z:2,g:2,c:2\nSTEP5: y:4,h:3,z:2\nFINAL: y:4,h:3,z:2\n",
+    "ok_b": true,
+    "pair_ok": false
+  },
+  {
+    "pair_id": "dev_pair_9",
+    "query_id": "dev_p9_q3",
+    "flipped_axes": [
+      "default_sort",
+      "tie_break",
+      "flag_r"
+    ],
+    "cmd": "pewter --shift 2 -r --take 2",
+    "input": "p:4,r:4,w:2,x:1,h:5",
+    "gold_a": {
+      "STEP1": "p:4,r:4,w:2,x:1,h:5",
+      "STEP2": "p:6,r:6,w:4,x:3,h:7",
+      "STEP3": "h:7,p:6,r:6,w:4,x:3",
+      "STEP4": "h:7,p:6,w:4,x:3",
+      "STEP5": "h:7,p:6",
+      "FINAL": "h:7,p:6"
+    },
+    "pred_a": {
+      "STEP1": "p:4,r:4,w:2,x:1,h:5",
+      "STEP2": "p:6,r:6,w:4,x:3,h:7",
+      "STEP3": "h:7,r:6,p:6,w:4,x:3",
+      "STEP4": "h:7,r:6,p:6,w:4,x:3",
+      "STEP5": "h:7,r:6",
+      "FINAL": "h:7,r:6"
+    },
+    "raw_a": "STEP1: p:4,r:4,w:2,x:1,h:5\nSTEP2: p:6,r:6,w:4,x:3,h:7\nSTEP3: h:7,r:6,p:6,w:4,x:3\nSTEP4: h:7,r:6,p:6,w:4,x:3\nSTEP5: h:7,r:6\nFINAL: h:7,r:6\n",
+    "ok_a": false,
+    "gold_b": {
+      "STEP1": "p:4,r:4,w:2,x:1,h:5",
+      "STEP2": "p:6,r:6,w:4,x:3,h:7",
+      "STEP3": "x:3,w:4,r:6,p:6,h:7",
+      "STEP4": "h:7,r:6,p:6,w:4,x:3",
+      "STEP5": "h:7,r:6",
+      "FINAL": "h:7,r:6"
+    },
+    "pred_b": {
+      "STEP1": "p:4,r:4,w:2,x:1,h:5",
+      "STEP2": "p:6,r:6,w:4,x:3,h:7",
+      "STEP3": "x:3,w:4,p:6,r:6,h:7",
+      "STEP4": "h:7,p:6,r:6,w:4,x:3",
+      "STEP5": "h:7,p:6",
+      "FINAL": "h:7,p:6"
+    },
+    "raw_b": "STEP1: p:4,r:4,w:2,x:1,h:5\nSTEP2: p:6,r:6,w:4,x:3,h:7\nSTEP3: x:3,w:4,p:6,r:6,h:7\nSTEP4: h:7,p:6,r:6,w:4,x:3\nSTEP5: h:7,p:6\nFINAL: h:7,p:6\n",
+    "ok_b": false,
+    "pair_ok": false
+  }
+]

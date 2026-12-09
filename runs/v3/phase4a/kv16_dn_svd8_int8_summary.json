@@ -1,0 +1,35 @@
+{
+  "preset": "kv16_dn_svd8_int8",
+  "config": {
+    "name": "kv16_dn_svd8_int8",
+    "kv_bits": 16,
+    "kv_retain": 1.0,
+    "kv_salience": "kvnorm",
+    "kv_sink": 4,
+    "kv_tail": 4,
+    "dn_mode": "svd_r8_int8",
+    "conv_bits": 8
+  },
+  "storage": {
+    "mean_file_bytes": 11769008,
+    "mean_tensor_bytes": 11719475,
+    "mean_kv_tensor_bytes": 8942387,
+    "mean_dn_tensor_bytes": 2777088,
+    "mean_retained_kv_len": 272.9,
+    "compression_vs_full_60_87mb": 5.17,
+    "compress_ms_per_box": 1653.67
+  },
+  "metrics": {
+    "pair_hits_strict": 24,
+    "pair_total": 40,
+    "pair_acc_strict": 0.6,
+    "single_hits_strict": 62,
+    "single_total": 80,
+    "single_acc_strict": 0.775,
+    "same_ab_count": 1,
+    "opposite_manual_hits": 0,
+    "budget_exhausted_count": 12,
+    "mean_out_tokens": 1185.8,
+    "mean_query_latency_ms": 18130.9
+  }
+}

@@ -91,3 +91,89 @@ generic ratio 1.000; foreign memory = base. Memory is flat in people (.84–.86 
 Next, in order: (1) cloze relation stage (train with both negative sets / more templates) to lift .73–.79 toward .95;
 (2) post-answer read decay for clean generation; (3) two-hop reads (chain entity lookups); (4) subject detection without the
 majority-mention shortcut. Freeze runs/ent-full/graft.pt as the phase-2 reference checkpoint.
+
+## D19 (2026-11-15) — Keep the extra train templates; next is a city confusion analysis, then a targeted fix
+More/colliding train templates lifted job and street to ~1.00 (runs/scr-tmpl) without hurting the bar or generic loss; keep
+`--more-templates` on. City is now the single blocker (cloze .03, qa .46). Before changing anything, run an eval-only
+confusion analysis on runs/scr-tmpl/graft.pt (wrong answer = same person's other relation / other person's city / no memory
+value), plus a check of the context arm's qa:job scoring. The fix depends on which: interference → relation-contrastive loss
+within the person block; silent memory on cue-after-value stems → train templates with the cue after the value.
+
+## D20 (2026-11-15) — Lookahead keys for relation confusions; report a case-insensitive score next to the strict one
+Diagnosis (runs/diag-tmpl): city and employer errors are relation confusions within the correct person (city→year,
+employer→job), caused by keys computed before the value from contexts that do not name the relation. Fix: keys also see
+the value token (`--lookahead`). The in-context baseline loses job questions to capitalization under the strict scorer;
+both arms now also get a case-insensitive score (`:cf`). The pre-registered bar keeps the strict score; the paper reports both
+and states the correction.
+
+## D21 (2026-11-17) — Do not adopt lookahead keys; report `:cf` qa ratios alongside the strict bar
+runs/scr-look: lookahead lifts city partly (qa .46→.69) but loses cloze job (1.00→~.5); totals are flat within noise. Keep
+scr-tmpl (`--more-templates`, no lookahead) as the best screen config. The context arm's `:cf` qa is .13–.16 above strict,
+so the paper reports memory/context qa with both scores (32 people: strict 1.14, `:cf` .94). Next fix for city↔year and
+employer↔job: the relation-contrastive loss within the person block planned in D19 (push the stored key for one relation away
+from the other relations of the same person), screened against scr-tmpl.
+
+## D22 (2026-11-17) — Drop the relation-contrastive loss; scr-tmpl stays the best config
+runs/scr-rel: the relation loss trains to ~0 but held-out city drops to ~0 (answered with the year) and qa employer to ~.4;
+memory cloze/qa fall .08–.20 below scr-tmpl. Negative result, kept for the paper (it shows the confusion is a
+held-out-template generalization problem, not missing capacity or missing supervision on train). Do not use `--lam-rel` or
+`--lookahead` by default (the code stays, off by default). Best config remains scr-tmpl: entity, layer 15, 3 reads, d_k 128,
+`--more-templates`.
+
+## D23 (2026-11-20) — City↔year is erasure (~1/4) plus a train-template confound (most of the rest)
+runs/erase-tmpl: city–year keys have cosine .71 (others ≤ .30); oracle reads show order-dependent overwriting (the later
+write wins), and real-query reads lose much more than the oracle. The train templates put "in {x}" only before years, so
+the held-out city template "was born in {x}" is mapped to year. Next screen: train templates with cities after "in"
+(still disjoint from test) + lookahead keys from the value token's embedding; then a non-overwriting block write if erasure
+remains.
+
+## D24 (2026-11-20) — Adopt the ambiguous-cue train templates; lookahead stays off; next fix qa employer
+runs/scr-ambig: memory cloze .97/.93/.90 (from .80/.84/.80), qa .86/.90/.90; held-out cloze city ~0 → .74–1.00. The
+embedding lookahead (scr-ambig-look) helps qa city but hurts cloze year and is not better in total. New best config:
+scr-tmpl + `--ambig-templates`. Open: qa employer dropped to .6–.8; run the erase diagnostic on runs/scr-ambig/graft.pt
+(employer↔job keys, remaining city↔year erasure) before changing the job/employer templates.
+
+## D25 (2026-11-20) — Remaining errors: city/year = erasure at write; qa employer = "Where" question confound
+runs/erase-ambig: city/year facts are lost only when the sibling is written after them (the later write wins, symmetric);
+real reads are close to the oracle now. Employer is stored (oracle .99) but qa reads go to city. Next: (1) train employer
+questions beginning with "Where"; (2) an additive (non-erasing) write in the person block. Screen them separately so
+each effect is measured.
+
+## D26 (2026-11-20) — Adopt `--where-qs`; reject the additive block write; cloze city is now the one open cell
+runs/scr-where: qa employer .62–.81 → 1.00 and qa city +.2 (memory qa .96/.94/.97), but cloze city drops ~.3
+(.69/.47/.54) while cloze year goes to 1.00: city and year still trade off on the held-out cue "grew up in". runs/scr-add:
+the additive write does not raise cloze city and halves qa city at 128 (crosstalk without erase). Keep the delta rule.
+New best config for qa: scr-ambig + `--where-qs`; scr-ambig is still better on cloze, so neither dominates yet. Next: run the
+erase diagnostic on runs/scr-where/graft.pt to find out whether cloze city is lost at write or at read, before changing
+anything else.
+
+## D27 (2026-11-20) — Cloze city is a read failure, not erasure; fix the query side with train prompts first
+runs/erase-where: city oracle .95–.98 with no order effect, but real cloze reads .58–.74, and the errors read year at all
+three layers. Year oracle .82 but real year reads 1.00. So the write side is no longer what limits city; the held-out cue
+"grew up in" is mapped to the year query. Next: a screen with more upbringing/hometown city train prompts (disjoint from
+test) on top of scr-where. If that does not close the gap: a top-2 candidate read that lets the frozen LM's prior choose.
+
+## D28 (2026-11-20) — Reject `--upbring`; per-relation screens need ≥ 2 seeds
+runs/scr-upbring: cloze city stays at .58–.65; qa city drops to .59–.72; qa employer stays ~1.00. Not adopted. The lost
+first run of the same config gave qa city .96 / .86 at 8 / 32 people, so two runs of one config differ by up to ~.3 on a
+~25-item cell. Single-run differences on one relation cell are not evidence. Rule from now on: compare per-relation cells
+only across ≥ 2 seeds with more eval episodes, or on the erase diagnostic's fact counts. Cloze city is still the open cell;
+the read-side fix to try next is the top-2 candidate read (D27, option 2).
+
+## D29 (2026-11-21) — Top-2 read: no systematic gain over 2 seeds; the city/year seesaw is seed-driven
+runs/scr-top2-s0/s1: seed 0 has cloze city .37–.62 with year ~1.00; seed 1 has cloze city .81–.92 with year .78–.87 and
+lower qa. Totals are unchanged (.87–.94). Every config so far shows the same trade-off, and the side depends on the seed.
+Not adopted yet. Next: the erase diagnostic on both top-2 grafts to see whether the candidates split by relation
+(any_ok). Success criterion for any later fix: cloze city AND cloze year ≥ .9 in the same run, on 2 seeds.
+
+## D30 (2026-11-23) — The top-2 candidates are right; the attention chooser is at chance
+runs/erase-top2-s0/s1: some candidate reads the right relation for cloze city .97–.99 and cloze year .94–1.00 on both
+seeds, but when the candidates disagree the attention picks the right one .51–.57 of the time. Keep `--n-cand 2`; replace
+the chooser. First test: an LM-prior chooser (score each candidate's decoded token by the base model's log-prob at the
+query position), measured in the erase diagnostic on the existing grafts before any retraining.
+
+## D31 (2026-11-23) — The plain LM-prior chooser fails because of surface-form competition (digit tokenization)
+runs/lmchoose-s0/s1: the LM chooser picks the year almost always (cloze city .40–.67, year .94–1.00), right only .44–.53 when
+the candidates disagree. Every year candidate decodes to the bare-space token " " (Qwen splits years into digits), which
+the base model rates ~8 nats above any specific city. Not adopted. Next: PMI scoring against a neutral premise
+(Holtzman et al. 2021), eval-only on the same grafts.

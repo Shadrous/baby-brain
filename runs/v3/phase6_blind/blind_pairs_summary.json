@@ -1,0 +1,86 @@
+{
+  "no_manual": {
+    "method": "no_manual",
+    "pair": {
+      "hits": 0,
+      "total": 100,
+      "acc": 0.0,
+      "ci95": [
+        0.0,
+        0.037
+      ]
+    },
+    "single": {
+      "hits": 0,
+      "total": 200,
+      "acc": 0.0,
+      "ci95": [
+        0.0,
+        0.0188
+      ]
+    },
+    "same_ab_count": 100,
+    "opposite_manual_hits": 0,
+    "budget_exhausted_count": 194,
+    "mean_out_tokens": 511.1,
+    "mean_latency_ms": 7342.2,
+    "storage": null
+  },
+  "in_context_single": {
+    "method": "in_context_single",
+    "pair": {
+      "hits": 79,
+      "total": 100,
+      "acc": 0.79,
+      "ci95": [
+        0.7002,
+        0.8583
+      ]
+    },
+    "single": {
+      "hits": 178,
+      "total": 200,
+      "acc": 0.89,
+      "ci95": [
+        0.8391,
+        0.9262
+      ]
+    },
+    "same_ab_count": 1,
+    "opposite_manual_hits": 1,
+    "budget_exhausted_count": 10,
+    "mean_out_tokens": 875.8,
+    "mean_latency_ms": 14454.6,
+    "storage": null
+  },
+  "uncompressed_box": {
+    "method": "uncompressed_box",
+    "pair": {
+      "hits": 77,
+      "total": 100,
+      "acc": 0.77,
+      "ci95": [
+        0.6785,
+        0.8416
+      ]
+    },
+    "single": {
+      "hits": 176,
+      "total": 200,
+      "acc": 0.88,
+      "ci95": [
+        0.8277,
+        0.918
+      ]
+    },
+    "same_ab_count": 1,
+    "opposite_manual_hits": 1,
+    "budget_exhausted_count": 9,
+    "mean_out_tokens": 872.9,
+    "mean_latency_ms": 12094.6,
+    "storage": {
+      "mean_file_bytes": 60874586,
+      "mean_ingest_ms": 333.72
+    }
+  }
+}

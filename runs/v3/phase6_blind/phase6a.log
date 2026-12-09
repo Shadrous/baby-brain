@@ -1,0 +1,63 @@
+Verified FROZEN blind_test sha256=90c1d3ee7855ae7bb62011557806a416f45cb5a0a773328f5852a9eb4180e8ab
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [01:02<01:02, 62.14s/it]Fetching 2 files: 100%|██████████| 2/2 [01:11<00:00, 30.96s/it]Fetching 2 files: 100%|██████████| 2/2 [01:11<00:00, 35.64s/it]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:09<1:06:54,  9.45s/it]Loading weights:  23%|██▎       | 99/426 [00:09<00:22, 14.70it/s] Loading weights:  37%|███▋      | 157/426 [00:12<00:16, 15.89it/s]Loading weights:  44%|████▍     | 189/426 [00:14<00:14, 15.94it/s]Loading weights:  49%|████▉     | 209/426 [00:16<00:13, 15.78it/s]Loading weights:  52%|█████▏    | 223/426 [00:16<00:12, 16.44it/s]Loading weights:  55%|█████▍    | 233/426 [00:17<00:11, 16.35it/s]Loading weights:  56%|█████▋    | 240/426 [00:18<00:12, 14.32it/s]Loading weights:  58%|█████▊    | 249/426 [00:18<00:10, 16.64it/s]Loading weights:  60%|█████▉    | 255/426 [00:19<00:12, 14.25it/s]Loading weights:  61%|██████    | 259/426 [00:19<00:12, 13.46it/s]Loading weights:  62%|██████▏   | 263/426 [00:19<00:11, 14.48it/s]Loading weights:  62%|██████▏   | 266/426 [00:20<00:10, 14.86it/s]Loading weights:  64%|██████▍   | 273/426 [00:20<00:08, 18.18it/s]Loading weights:  65%|██████▍   | 276/426 [00:20<00:07, 18.89it/s]Loading weights:  65%|██████▌   | 279/426 [00:20<00:12, 12.10it/s]Loading weights:  68%|██████▊   | 288/426 [00:21<00:07, 18.75it/s]Loading weights:  69%|██████▊   | 292/426 [00:21<00:09, 14.81it/s]Loading weights:  69%|██████▉   | 295/426 [00:21<00:09, 13.43it/s]Loading weights:  71%|███████   | 302/426 [00:22<00:06, 18.49it/s]Loading weights:  72%|███████▏  | 305/426 [00:22<00:08, 14.51it/s]Loading weights:  72%|███████▏  | 308/426 [00:22<00:09, 12.18it/s]Loading weights:  73%|███████▎  | 311/426 [00:23<00:11, 10.35it/s]Loading weights:  74%|███████▍  | 316/426 [00:23<00:08, 12.68it/s]Loading weights:  75%|███████▍  | 318/426 [00:23<00:09, 11.94it/s]Loading weights:  77%|███████▋  | 326/426 [00:23<00:05, 17.96it/s]Loading weights:  77%|███████▋  | 329/426 [00:24<00:05, 17.89it/s]Loading weights:  78%|███████▊  | 332/426 [00:24<00:09, 10.13it/s]Loading weights:  80%|███████▉  | 340/426 [00:24<00:05, 16.68it/s]Loading weights:  81%|████████  | 343/426 [00:25<00:05, 16.49it/s]Loading weights:  81%|████████  | 346/426 [00:25<00:07, 10.90it/s]Loading weights:  83%|████████▎ | 355/426 [00:25<00:03, 18.44it/s]Loading weights:  84%|████████▍ | 359/426 [00:26<00:04, 14.41it/s]Loading weights:  85%|████████▍ | 362/426 [00:26<00:04, 13.22it/s]Loading weights:  86%|████████▌ | 365/426 [00:27<00:05, 10.82it/s]Loading weights:  87%|████████▋ | 369/426 [00:27<00:04, 13.45it/s]Loading weights:  87%|████████▋ | 372/426 [00:27<00:03, 13.53it/s]Loading weights:  89%|████████▉ | 379/426 [00:27<00:02, 19.65it/s]Loading weights:  90%|████████▉ | 382/426 [00:27<00:02, 19.01it/s]Loading weights:  90%|█████████ | 385/426 [00:28<00:03, 11.52it/s]Loading weights:  92%|█████████▏| 393/426 [00:28<00:01, 18.92it/s]Loading weights:  93%|█████████▎| 397/426 [00:28<00:01, 15.03it/s]Loading weights:  94%|█████████▍| 400/426 [00:29<00:02, 12.52it/s]Loading weights:  96%|█████████▌| 408/426 [00:29<00:00, 18.77it/s]Loading weights:  96%|█████████▋| 411/426 [00:29<00:01, 14.64it/s]Loading weights:  97%|█████████▋| 414/426 [00:30<00:00, 12.41it/s]Loading weights:  98%|█████████▊| 417/426 [00:30<00:00, 11.03it/s]Loading weights:  99%|█████████▉| 422/426 [00:30<00:00, 13.81it/s]Loading weights: 100%|█████████▉| 424/426 [00:30<00:00, 14.04it/s]Loading weights: 100%|██████████| 426/426 [00:30<00:00, 13.75it/s]
+Loaded Qwen/Qwen3.5-4B (fp16) in 121.4s
+Prefilling 40 blind_test manual boxes...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+
+=== BLIND TEST PAIRS: no_manual (20 manual pairs) ===
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+=== BLIND PAIRS DONE [no_manual]: pair={'hits': 0, 'total': 100, 'acc': 0.0, 'ci95': [0.0, 0.037]} single={'hits': 0, 'total': 200, 'acc': 0.0, 'ci95': [0.0, 0.0188]} ===
+
+=== BLIND TEST PAIRS: in_context_single (20 manual pairs) ===
+  [IC] blind_test_pair_0: 4/5 | CUM pair=4/5 (80.0%) single=9/10 (90.0%)
+  [IC] blind_test_pair_1: 4/5 | CUM pair=8/10 (80.0%) single=18/20 (90.0%)
+  [IC] blind_test_pair_2: 3/5 | CUM pair=11/15 (73.3%) single=25/30 (83.3%)
+  [IC] blind_test_pair_3: 4/5 | CUM pair=15/20 (75.0%) single=34/40 (85.0%)
+  [IC] blind_test_pair_4: 5/5 | CUM pair=20/25 (80.0%) single=44/50 (88.0%)
+  [IC] blind_test_pair_5: 3/5 | CUM pair=23/30 (76.7%) single=52/60 (86.7%)
+  [IC] blind_test_pair_6: 4/5 | CUM pair=27/35 (77.1%) single=61/70 (87.1%)
+  [IC] blind_test_pair_7: 3/5 | CUM pair=30/40 (75.0%) single=69/80 (86.2%)
+  [IC] blind_test_pair_8: 4/5 | CUM pair=34/45 (75.6%) single=78/90 (86.7%)
+  [IC] blind_test_pair_9: 4/5 | CUM pair=38/50 (76.0%) single=87/100 (87.0%)
+  [IC] blind_test_pair_10: 5/5 | CUM pair=43/55 (78.2%) single=97/110 (88.2%)
+  [IC] blind_test_pair_11: 5/5 | CUM pair=48/60 (80.0%) single=107/120 (89.2%)
+  [IC] blind_test_pair_12: 3/5 | CUM pair=51/65 (78.5%) single=115/130 (88.5%)
+  [IC] blind_test_pair_13: 5/5 | CUM pair=56/70 (80.0%) single=125/140 (89.3%)
+  [IC] blind_test_pair_14: 5/5 | CUM pair=61/75 (81.3%) single=135/150 (90.0%)
+  [IC] blind_test_pair_15: 4/5 | CUM pair=65/80 (81.2%) single=144/160 (90.0%)
+  [IC] blind_test_pair_16: 3/5 | CUM pair=68/85 (80.0%) single=152/170 (89.4%)
+  [IC] blind_test_pair_17: 4/5 | CUM pair=72/90 (80.0%) single=161/180 (89.4%)
+  [IC] blind_test_pair_18: 4/5 | CUM pair=76/95 (80.0%) single=170/190 (89.5%)
+  [IC] blind_test_pair_19: 3/5 | CUM pair=79/100 (79.0%) single=178/200 (89.0%)
+=== BLIND PAIRS DONE [in_context_single]: pair={'hits': 79, 'total': 100, 'acc': 0.79, 'ci95': [0.7002, 0.8583]} single={'hits': 178, 'total': 200, 'acc': 0.89, 'ci95': [0.8391, 0.9262]} ===
+
+=== BLIND TEST PAIRS: uncompressed_box (20 manual pairs) ===
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  [uncompressed_box] blind_test_pair_0: 3/5 | CUM pair=3/5 (60.0%) single=8/10 (80.0%) exh=1
+  [uncompressed_box] blind_test_pair_1: 4/5 | CUM pair=7/10 (70.0%) single=17/20 (85.0%) exh=2
+  [uncompressed_box] blind_test_pair_2: 3/5 | CUM pair=10/15 (66.7%) single=24/30 (80.0%) exh=4
+  [uncompressed_box] blind_test_pair_3: 4/5 | CUM pair=14/20 (70.0%) single=33/40 (82.5%) exh=4
+  [uncompressed_box] blind_test_pair_4: 5/5 | CUM pair=19/25 (76.0%) single=43/50 (86.0%) exh=4
+  [uncompressed_box] blind_test_pair_5: 3/5 | CUM pair=22/30 (73.3%) single=51/60 (85.0%) exh=6
+  [uncompressed_box] blind_test_pair_6: 3/5 | CUM pair=25/35 (71.4%) single=59/70 (84.3%) exh=6
+  [uncompressed_box] blind_test_pair_7: 3/5 | CUM pair=28/40 (70.0%) single=67/80 (83.8%) exh=7
+  [uncompressed_box] blind_test_pair_8: 4/5 | CUM pair=32/45 (71.1%) single=76/90 (84.4%) exh=7
+  [uncompressed_box] blind_test_pair_9: 5/5 | CUM pair=37/50 (74.0%) single=86/100 (86.0%) exh=7
+  [uncompressed_box] blind_test_pair_10: 4/5 | CUM pair=41/55 (74.5%) single=95/110 (86.4%) exh=7
+  [uncompressed_box] blind_test_pair_11: 5/5 | CUM pair=46/60 (76.7%) single=105/120 (87.5%) exh=7
+  [uncompressed_box] blind_test_pair_12: 3/5 | CUM pair=49/65 (75.4%) single=113/130 (86.9%) exh=7
+  [uncompressed_box] blind_test_pair_13: 5/5 | CUM pair=54/70 (77.1%) single=123/140 (87.9%) exh=7
+  [uncompressed_box] blind_test_pair_14: 5/5 | CUM pair=59/75 (78.7%) single=133/150 (88.7%) exh=7
+  [uncompressed_box] blind_test_pair_15: 4/5 | CUM pair=63/80 (78.8%) single=142/160 (88.8%) exh=7
+  [uncompressed_box] blind_test_pair_16: 3/5 | CUM pair=66/85 (77.6%) single=150/170 (88.2%) exh=7
+  [uncompressed_box] blind_test_pair_17: 5/5 | CUM pair=71/90 (78.9%) single=160/180 (88.9%) exh=7
+  [uncompressed_box] blind_test_pair_18: 3/5 | CUM pair=74/95 (77.9%) single=168/190 (88.4%) exh=8
+  [uncompressed_box] blind_test_pair_19: 3/5 | CUM pair=77/100 (77.0%) single=176/200 (88.0%) exh=9
+=== BLIND PAIRS DONE [uncompressed_box]: pair={'hits': 77, 'total': 100, 'acc': 0.77, 'ci95': [0.6785, 0.8416]} single={'hits': 176, 'total': 200, 'acc': 0.88, 'ci95': [0.8277, 0.918]} ===
+PHASE6_DONE

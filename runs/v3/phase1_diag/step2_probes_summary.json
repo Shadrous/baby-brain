@@ -1,0 +1,47 @@
+{
+  "1op_filter": {
+    "hits": 9,
+    "total": 20,
+    "acc": 0.45
+  },
+  "1op_shift": {
+    "hits": 17,
+    "total": 20,
+    "acc": 0.85
+  },
+  "1op_sort_tie": {
+    "hits": 2,
+    "total": 20,
+    "acc": 0.1
+  },
+  "1op_flag_r_reverse": {
+    "hits": 1,
+    "total": 12,
+    "acc": 0.0833
+  },
+  "1op_flag_r_dedup": {
+    "hits": 2,
+    "total": 8,
+    "acc": 0.25
+  },
+  "1op_slice": {
+    "hits": 10,
+    "total": 20,
+    "acc": 0.5
+  },
+  "2op_pipe_order": {
+    "hits": 10,
+    "total": 20,
+    "acc": 0.5
+  },
+  "2op_r_then_slice": {
+    "hits": 0,
+    "total": 20,
+    "acc": 0.0
+  },
+  "2op_sort_then_slice": {
+    "hits": 0,
+    "total": 20,
+    "acc": 0.0
+  }
+}

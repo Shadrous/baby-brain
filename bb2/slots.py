@@ -16,10 +16,10 @@ from types import MethodType
 
 
 class SlotRead(nn.Module):
-    def __init__(s, d_model, d_q, d_out, n_kv, head_dim, k_norm_weight, bias=-2.0, n_heads=None):
+    def __init__(s, d_model, d_q, d_out, n_kv, head_dim, k_norm_weight, bias=-2.0, n_heads=None, n_cand=1):
         super().__init__()
-        s.n_kv, s.hd = n_kv, head_dim
-        s.q = nn.Linear(d_model, d_q, bias=False)
+        s.n_kv, s.hd, s.K, s.d_q = n_kv, head_dim, n_cand, d_q
+        s.q = nn.Linear(d_model, n_cand * d_q, bias=False)  # n_cand candidate queries (lab-notebook 2026-11-20, top-K read)
         s.wk = nn.Linear(d_out, n_kv * head_dim, bias=False)
         s.wv = nn.Linear(d_out, n_kv * head_dim, bias=False)
         nn.init.normal_(s.wk.weight, std=d_out ** -0.5)
@@ -31,17 +31,22 @@ class SlotRead(nn.Module):
         s.last_r = None
 
     def kv(s, mem, state, h):
+        """Memory slot keys/values. n_cand == 1: (B, kvH, T, hd). n_cand > 1: (B, kvH, T, K, hd), one slot per candidate
+        query; the frozen attention then chooses among them (and the context) in one softmax."""
         hf = h.float()
-        q = F.normalize(s.q(F.layer_norm(hf, hf.shape[-1:])), dim=-1)
-        s.last_q = q
-        r = mem.recall(state, q)
-        s.last_r = r  # raw readout, used by the direct retrieval loss (train.py --lam-ret)
+        B, T, _ = hf.shape
+        q = F.normalize(s.q(F.layer_norm(hf, hf.shape[-1:])).view(B, T, s.K, s.d_q), dim=-1)
+        r = mem.recall(state, q.reshape(B, T * s.K, s.d_q)).view(B, T, s.K, -1)
+        s.last_q_all, s.last_r_all = q, r  # (B,T,K,dq), (B,T,K,d_out); raw readouts for the retrieval loss
+        s.last_q, s.last_r = q[:, :, 0], r[:, :, 0]  # candidate 0: what the single-read code paths use
         r = r * torch.rsqrt(r.pow(2).mean(-1, keepdim=True) + 1e-6)
-        B, T, _ = r.shape
-        k = s.wk(r).view(B, T, s.n_kv, s.hd)
+        k = s.wk(r).view(B, T, s.K, s.n_kv, s.hd)
         k = k * torch.rsqrt(k.pow(2).mean(-1, keepdim=True) + 1e-6) * s.kn
-        v = s.wv(r).view(B, T, s.n_kv, s.hd) * s.v_scale
-        return k.transpose(1, 2), v.transpose(1, 2)  # (B, kvH, T, hd)
+        v = s.wv(r).view(B, T, s.K, s.n_kv, s.hd) * s.v_scale
+        k, v = k.permute(0, 3, 1, 2, 4), v.permute(0, 3, 1, 2, 4)  # (B, kvH, T, K, hd)
+        if s.K == 1:
+            return k[..., 0, :], v[..., 0, :]
+        return k, v
 
 
 def patch(attn, slot, ctl):
@@ -78,15 +83,25 @@ def patch(attn, slot, ctl):
         lse = torch.logsumexp(sc, -1)  # (B,H,T)
         o = torch.softmax(sc, -1) @ vr
         km, vm = slot.kv(ctl.mem, ctl.state, hidden_states)
-        km, vm = mod.repeat_kv(km, g), mod.repeat_kv(vm, g)
-        sm = (q0.float() * km).sum(-1) * self.scaling + slot.bias.view(1, -1, 1)
-        if on is not None:
-            sm = sm.masked_fill(~on.view(-1, 1, 1), float("-inf"))
-        m = torch.maximum(lse, sm)
-        wa, wm = (lse - m).exp(), (sm - m).exp()
-        share = wm / (wa + wm)
-        slot.last_share = share.detach()
-        o = (1 - share).unsqueeze(-1) * o + share.unsqueeze(-1) * vm
+        if km.dim() == 4:  # one memory slot
+            km, vm = mod.repeat_kv(km, g), mod.repeat_kv(vm, g)
+            sm = (q0.float() * km).sum(-1) * self.scaling + slot.bias.view(1, -1, 1)
+            if on is not None:
+                sm = sm.masked_fill(~on.view(-1, 1, 1), float("-inf"))
+            m = torch.maximum(lse, sm)
+            wa, wm = (lse - m).exp(), (sm - m).exp()
+            share = wm / (wa + wm)
+            slot.last_share = share.detach()
+            o = (1 - share).unsqueeze(-1) * o + share.unsqueeze(-1) * vm
+        else:  # K candidate slots: softmax over [context, slot_1..slot_K]
+            km, vm = km.repeat_interleave(g, dim=1), vm.repeat_interleave(g, dim=1)  # (B,H,T,K,hd)
+            sm = torch.einsum("bhtd,bhtkd->bhtk", q0.float(), km) * self.scaling + slot.bias.view(1, -1, 1, 1)
+            if on is not None:
+                sm = sm.masked_fill(~on.view(-1, 1, 1, 1), float("-inf"))
+            w = torch.softmax(torch.cat([lse.unsqueeze(-1), sm], -1), -1)  # (B,H,T,1+K)
+            slot.last_share = (1 - w[..., 0]).detach()
+            slot.last_cand = w[..., 1:].detach()  # per-candidate attention weight, for diagnostics
+            o = w[..., :1] * o + torch.einsum("bhtk,bhtkd->bhtd", w[..., 1:], vm)
         o = o.transpose(1, 2).reshape(*shp, -1).to(hidden_states.dtype) * torch.sigmoid(gate)
         return self.o_proj(o), None
 

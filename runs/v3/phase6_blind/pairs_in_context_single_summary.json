@@ -1,0 +1,27 @@
+{
+  "method": "in_context_single",
+  "pair": {
+    "hits": 79,
+    "total": 100,
+    "acc": 0.79,
+    "ci95": [
+      0.7002,
+      0.8583
+    ]
+  },
+  "single": {
+    "hits": 178,
+    "total": 200,
+    "acc": 0.89,
+    "ci95": [
+      0.8391,
+      0.9262
+    ]
+  },
+  "same_ab_count": 1,
+  "opposite_manual_hits": 1,
+  "budget_exhausted_count": 10,
+  "mean_out_tokens": 875.8,
+  "mean_latency_ms": 14454.6,
+  "storage": null
+}

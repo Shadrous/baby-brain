@@ -1,0 +1,27 @@
+{
+  "method": "no_manual",
+  "pair": {
+    "hits": 0,
+    "total": 100,
+    "acc": 0.0,
+    "ci95": [
+      0.0,
+      0.037
+    ]
+  },
+  "single": {
+    "hits": 0,
+    "total": 200,
+    "acc": 0.0,
+    "ci95": [
+      0.0,
+      0.0188
+    ]
+  },
+  "same_ab_count": 100,
+  "opposite_manual_hits": 0,
+  "budget_exhausted_count": 194,
+  "mean_out_tokens": 511.1,
+  "mean_latency_ms": 7342.2,
+  "storage": null
+}

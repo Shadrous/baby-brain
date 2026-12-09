@@ -1,0 +1,33 @@
+{
+  "method": "kv4_dn_shared",
+  "pair": {
+    "hits": 59,
+    "total": 100,
+    "acc": 0.59,
+    "ci95": [
+      0.492,
+      0.6813
+    ]
+  },
+  "single": {
+    "hits": 155,
+    "total": 200,
+    "acc": 0.775,
+    "ci95": [
+      0.7123,
+      0.8274
+    ]
+  },
+  "same_ab_count": 3,
+  "opposite_manual_hits": 2,
+  "budget_exhausted_count": 17,
+  "mean_out_tokens": 987.8,
+  "mean_latency_ms": 14420.0,
+  "storage": {
+    "mean_file_bytes": 2528503,
+    "mean_tensor_bytes": 2516889,
+    "mean_retained_kv_len": 273.1,
+    "compress_ms_per_box": 68.58,
+    "compression_vs_uncompressed": 24.08
+  }
+}

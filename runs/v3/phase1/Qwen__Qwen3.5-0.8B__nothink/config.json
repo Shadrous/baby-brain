@@ -1,0 +1,7 @@
+{
+  "model_id": "Qwen/Qwen3.5-0.8B",
+  "enable_thinking": false,
+  "max_new_tokens": 64,
+  "bench_sha256": "bb92cced62fa6c0dce7d5ec480b9c1d028137d4b4ce87e09120a2dd8a3f7f429",
+  "max_pairs": null
+}

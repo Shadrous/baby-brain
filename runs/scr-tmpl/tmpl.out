@@ -1,0 +1,99 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<03:52,  1.37it/s]Loading weights:  57%|█████▋    | 181/320 [00:00<00:00, 291.31it/s]Loading weights:  87%|████████▋ | 277/320 [00:01<00:00, 318.38it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 262.25it/s]
+arm=slots write_layer=15 read_layers=[15, 19, 23] graft_params=6.82M core_trainable=0
+Generating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 4358/4358 [00:00<00:00, 325581.15 examples/s]
+Generating train split:   0%|          | 0/36718 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 36718/36718 [00:00<00:00, 665007.62 examples/s]
+Generating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 3760/3760 [00:00<00:00, 494189.74 examples/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (910786 > 262144). Running this sequence through the model will result in indexing errors
+eval-only: /content/graft_ref.pt
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[eval-progress v2 n=8] episode 1 done
+[eval-progress v2 n=8] episode 2 done
+[eval-progress v2 n=8] episode 3 done
+[eval-progress v2 n=8] episode 4 done
+[eval-progress v2 n=8] episode 5 done
+[eval v2 n=8] {"chance": {"qa": 0.4, "all_single": 0.404, "cloze": 0.408, "hop": 0.464}, "none": {"qa": 0.0, "all_single": 0.0, "cloze": 0.0, "hop": 0.0}, "context": {"qa": 0.8, "all_single": 0.86, "cloze": 0.92, "hop": 0.088}, "memory": {"qa": 0.84, "all_single": 0.808, "cloze": 0.776, "hop": 0.112}, "foreign": {"qa": 0.0, "all_single": 0.0, "cloze": 0.0, "hop": 0.0}}
+[eval-rel v2 n=8] {"context": {"cloze:city": 0.8846, "cloze:employer": 1.0, "cloze:job": 0.8, "cloze:street": 0.9259, "cloze:year": 1.0, "hop:city": 0.1739, "hop:employer": 0.0857, "hop:job": 0.0, "qa:city": 1.0, "qa:employer": 0.8846, "qa:job": 0.0, "qa:street": 1.0, "qa:year": 1.0}, "memory": {"cloze:city": 0.3462, "cloze:employer": 1.0, "cloze:job": 0.76, "cloze:street": 0.8148, "cloze:year": 1.0, "hop:city": 0.0652, "hop:employer": 0.0857, "hop:job": 0.1818, "qa:city": 0.6296, "qa:employer": 0.9231, "qa:job": 0.9545, "qa:street": 0.7586, "qa:year": 1.0}}
+[eval-progress v2 n=32] episode 1 done
+[eval-progress v2 n=32] episode 2 done
+[eval-progress v2 n=32] episode 3 done
+[eval-progress v2 n=32] episode 4 done
+[eval-progress v2 n=32] episode 5 done
+[eval v2 n=32] {"chance": {"qa": 0.112, "all_single": 0.116, "cloze": 0.12, "hop": 0.144}, "none": {"qa": 0.0, "all_single": 0.0, "cloze": 0.0, "hop": 0.0}, "context": {"qa": 0.768, "all_single": 0.82, "cloze": 0.872, "hop": 0.032}, "memory": {"qa": 0.88, "all_single": 0.832, "cloze": 0.784, "hop": 0.016}, "foreign": {"qa": 0.0, "all_single": 0.0, "cloze": 0.0, "hop": 0.0}}
+[eval-rel v2 n=32] {"context": {"cloze:city": 0.8947, "cloze:employer": 0.9024, "cloze:job": 1.0, "cloze:street": 0.6923, "cloze:year": 0.913, "hop:city": 0.0526, "hop:employer": 0.0476, "hop:job": 0.0, "qa:city": 0.931, "qa:employer": 1.0, "qa:job": 0.1111, "qa:street": 0.8696, "qa:year": 1.0}, "memory": {"cloze:city": 0.2105, "cloze:employer": 1.0, "cloze:job": 0.375, "cloze:street": 0.9231, "cloze:year": 1.0, "hop:city": 0.0, "hop:employer": 0.0238, "hop:job": 0.0222, "qa:city": 0.6552, "qa:employer": 1.0, "qa:job": 1.0, "qa:street": 0.7826, "qa:year": 1.0}}
+[eval-progress v2 n=128] episode 1 done
+[eval-progress v2 n=128] episode 2 done
+[eval-progress v2 n=128] episode 3 done
+[eval-progress v2 n=128] episode 4 done
+[eval-progress v2 n=128] episode 5 done
+[eval v2 n=128] {"chance": {"qa": 0.04, "all_single": 0.056, "cloze": 0.072, "hop": 0.056}, "none": {"qa": 0.0, "all_single": 0.0, "cloze": 0.0, "hop": 0.0}, "context": {"qa": 0.64, "all_single": 0.668, "cloze": 0.696, "hop": 0.016}, "memory": {"qa": 0.872, "all_single": 0.8, "cloze": 0.728, "hop": 0.016}, "foreign": {"qa": 0.0, "all_single": 0.0, "cloze": 0.0, "hop": 0.0}}
+[eval-rel v2 n=128] {"context": {"cloze:city": 0.5, "cloze:employer": 0.5833, "cloze:job": 0.6, "cloze:street": 0.7333, "cloze:year": 0.9714, "hop:city": 0.0417, "hop:employer": 0.0, "hop:job": 0.0, "qa:city": 0.7826, "qa:employer": 0.5652, "qa:job": 0.1154, "qa:street": 0.75, "qa:year": 1.0}, "memory": {"cloze:city": 0.2308, "cloze:employer": 1.0, "cloze:job": 0.48, "cloze:street": 1.0, "cloze:year": 0.9714, "hop:city": 0.0, "hop:employer": 0.0, "hop:job": 0.0556, "qa:city": 0.6522, "qa:employer": 1.0, "qa:job": 0.8846, "qa:street": 0.8214, "qa:year": 1.0}}
+generic {'plain': 3.4625254278107893, 'foreign_memory': 3.4625254278107893} 
+BAR {"cloze@32": {"ratio": 0.899, "need": 0.5, "pass": true}, "qa@32": {"ratio": 1.146, "need": 0.5, "pass": true}, "hop@32": {"ratio": 0.5, "need": 0.5, "pass": true}, "cloze@128": {"ratio": 1.046, "need": 0.25, "pass": true}, "qa@128": {"ratio": 1.363, "need": 0.25, "pass": true}, "hop@128": {"ratio": 1.0, "need": 0.25, "pass": true}, "generic": {"ratio": 1.0, "pass": true}, "PHASE_PASS": true}
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<04:52,  1.09it/s]Loading weights:  52%|█████▏    | 167/320 [00:01<00:00, 220.31it/s]Loading weights:  79%|███████▉  | 253/320 [00:01<00:00, 211.41it/s]Loading weights:  97%|█████████▋| 309/320 [00:01<00:00, 207.32it/s]Loading weights: 100%|██████████| 320/320 [00:01<00:00, 179.32it/s]
+arm=slots write_layer=15 read_layers=[15, 19, 23] graft_params=6.82M core_trainable=0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (910786 > 262144). Running this sequence through the model will result in indexing errors
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+/content/bb/bb2/train.py:336: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  for k, v in dict(qa=l_qa.item(), ret=l_ret.item(), addr=l_addr.item(), kl_for=l_for.item(), kl_gen=l_gen.item(), kl_plain=l_plain.item(), use_own=use, use_gen=use_gen, wgate=float(l_sparse), hit=hit_own).items():
+step 1 n=3 qa 5.082 ret 6.086 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.009 use_gen 0.009 wgate 0.246 hit 1.000 2s mem 4.5G
+step 25 n=2 qa 5.137 ret 3.448 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.015 use_gen 0.015 wgate 0.252 hit 1.000 35s mem 4.7G
+step 50 n=8 qa 4.751 ret 1.106 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.022 use_gen 0.022 wgate 0.220 hit 1.000 72s mem 4.8G
+step 75 n=10 qa 4.575 ret 0.361 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.024 use_gen 0.024 wgate 0.194 hit 1.000 113s mem 4.8G
+step 100 n=9 qa 4.286 ret 0.124 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.025 use_gen 0.025 wgate 0.186 hit 1.000 157s mem 4.9G
+step 125 n=3 qa 3.957 ret 0.065 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.027 use_gen 0.027 wgate 0.163 hit 1.000 202s mem 5.0G
+step 150 n=7 qa 3.540 ret 0.038 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.028 use_gen 0.028 wgate 0.168 hit 1.000 250s mem 5.0G
+step 175 n=9 qa 2.975 ret 0.037 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.030 use_gen 0.030 wgate 0.177 hit 1.000 296s mem 5.1G
+step 200 n=6 qa 2.226 ret 0.033 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.034 use_gen 0.034 wgate 0.163 hit 1.000 350s mem 5.2G
+step 225 n=22 qa 1.444 ret 0.024 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.039 use_gen 0.039 wgate 0.162 hit 1.000 403s mem 5.2G
+step 250 n=6 qa 0.836 ret 0.026 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.045 use_gen 0.045 wgate 0.149 hit 1.000 461s mem 5.2G
+step 275 n=7 qa 0.460 ret 0.019 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.051 use_gen 0.051 wgate 0.149 hit 1.000 520s mem 5.3G
+step 300 n=16 qa 0.206 ret 0.015 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.058 use_gen 0.058 wgate 0.151 hit 1.000 579s mem 5.3G
+step 325 n=11 qa 0.110 ret 0.013 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.062 use_gen 0.062 wgate 0.151 hit 1.000 642s mem 5.5G
+step 350 n=26 qa 0.056 ret 0.009 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.065 use_gen 0.065 wgate 0.163 hit 1.000 711s mem 5.5G
+step 375 n=10 qa 0.046 ret 0.009 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.067 use_gen 0.067 wgate 0.150 hit 1.000 768s mem 5.5G
+step 400 n=11 qa 0.031 ret 0.008 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.069 use_gen 0.069 wgate 0.152 hit 1.000 835s mem 5.7G
+step 425 n=34 qa 0.040 ret 0.011 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.070 use_gen 0.070 wgate 0.145 hit 1.000 905s mem 5.8G
+step 450 n=19 qa 0.035 ret 0.015 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.072 use_gen 0.072 wgate 0.143 hit 1.000 966s mem 5.8G
+step 475 n=21 qa 0.034 ret 0.009 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.074 use_gen 0.074 wgate 0.152 hit 1.000 1040s mem 5.9G
+step 500 n=44 qa 0.020 ret 0.006 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.075 use_gen 0.075 wgate 0.155 hit 1.000 1114s mem 5.9G
+step 525 n=15 qa 0.017 ret 0.004 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.074 use_gen 0.074 wgate 0.163 hit 1.000 1196s mem 6.0G
+step 550 n=9 qa 0.012 ret 0.004 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.075 use_gen 0.075 wgate 0.165 hit 1.000 1280s mem 6.0G
+step 575 n=6 qa 0.013 ret 0.007 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.078 use_gen 0.078 wgate 0.170 hit 1.000 1343s mem 6.0G
+step 600 n=43 qa 0.010 ret 0.008 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.080 use_gen 0.080 wgate 0.171 hit 1.000 1416s mem 6.0G
+step 625 n=29 qa 0.016 ret 0.007 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.077 use_gen 0.077 wgate 0.170 hit 1.000 1501s mem 6.0G
+step 650 n=4 qa 0.009 ret 0.004 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.078 use_gen 0.078 wgate 0.169 hit 1.000 1587s mem 6.1G
+step 675 n=21 qa 0.007 ret 0.004 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.078 use_gen 0.078 wgate 0.171 hit 1.000 1672s mem 6.1G
+step 700 n=37 qa 0.003 ret 0.003 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.081 use_gen 0.081 wgate 0.165 hit 1.000 1751s mem 6.1G
+step 725 n=33 qa 0.008 ret 0.003 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.081 use_gen 0.081 wgate 0.159 hit 1.000 1829s mem 6.1G
+step 750 n=33 qa 0.007 ret 0.004 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.082 use_gen 0.082 wgate 0.158 hit 1.000 1917s mem 6.1G
+step 775 n=6 qa 0.016 ret 0.010 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.082 use_gen 0.082 wgate 0.160 hit 1.000 1999s mem 6.1G
+step 800 n=5 qa 0.008 ret 0.005 addr 0.000 kl_for 0.000 kl_gen 0.000 kl_plain 0.000 use_own 0.079 use_gen 0.079 wgate 0.167 hit 1.000 2076s mem 6.1G
+[eval-progress v2 n=8] episode 1 done
+[eval-progress v2 n=8] episode 2 done
+[eval-progress v2 n=8] episode 3 done
+[eval-progress v2 n=8] episode 4 done
+[eval-progress v2 n=8] episode 5 done
+[eval v2 n=8] {"chance": {"qa": 0.4, "all_single": 0.404, "cloze": 0.408, "hop": 0.464}, "none": {"qa": 0.0, "all_single": 0.0, "cloze": 0.0, "hop": 0.0}, "context": {"qa": 0.816, "all_single": 0.864, "cloze": 0.912, "hop": 0.144}, "memory": {"qa": 0.84, "all_single": 0.82, "cloze": 0.8, "hop": 0.096}, "foreign": {"qa": 0.0, "all_single": 0.0, "cloze": 0.0, "hop": 0.0}}
+[eval-rel v2 n=8] {"context": {"cloze:city": 0.9615, "cloze:employer": 0.9583, "cloze:job": 0.76, "cloze:street": 0.8889, "cloze:year": 1.0, "hop:city": 0.2826, "hop:employer": 0.1429, "hop:job": 0.0, "qa:city": 0.963, "qa:employer": 1.0, "qa:job": 0.0, "qa:street": 1.0, "qa:year": 1.0}, "memory": {"cloze:city": 0.0385, "cloze:employer": 1.0, "cloze:job": 1.0, "cloze:street": 1.0, "cloze:year": 1.0, "hop:city": 0.0217, "hop:employer": 0.0857, "hop:job": 0.1818, "qa:city": 0.4074, "qa:employer": 0.9615, "qa:job": 1.0, "qa:street": 0.9655, "qa:year": 0.9048}}
+[eval-progress v2 n=32] episode 1 done
+[eval-progress v2 n=32] episode 2 done
+[eval-progress v2 n=32] episode 3 done
+[eval-progress v2 n=32] episode 4 done
+[eval-progress v2 n=32] episode 5 done
+[eval v2 n=32] {"chance": {"qa": 0.112, "all_single": 0.116, "cloze": 0.12, "hop": 0.144}, "none": {"qa": 0.0, "all_single": 0.0, "cloze": 0.0, "hop": 0.0}, "context": {"qa": 0.744, "all_single": 0.808, "cloze": 0.872, "hop": 0.024}, "memory": {"qa": 0.872, "all_single": 0.856, "cloze": 0.84, "hop": 0.016}, "foreign": {"qa": 0.0, "all_single": 0.0, "cloze": 0.0, "hop": 0.0}}
+[eval-rel v2 n=32] {"context": {"cloze:city": 0.8947, "cloze:employer": 0.8537, "cloze:job": 0.9375, "cloze:street": 0.7308, "cloze:year": 1.0, "hop:city": 0.0526, "hop:employer": 0.0238, "hop:job": 0.0, "qa:city": 0.8621, "qa:employer": 0.9048, "qa:job": 0.037, "qa:street": 1.0, "qa:year": 1.0}, "memory": {"cloze:city": 0.0, "cloze:employer": 1.0, "cloze:job": 1.0, "cloze:street": 0.9615, "cloze:year": 1.0, "hop:city": 0.0, "hop:employer": 0.0238, "hop:job": 0.0222, "qa:city": 0.5172, "qa:employer": 0.9524, "qa:job": 1.0, "qa:street": 1.0, "qa:year": 0.96}}
+[eval-progress v2 n=128] episode 1 done
+[eval-progress v2 n=128] episode 2 done
+[eval-progress v2 n=128] episode 3 done
+[eval-progress v2 n=128] episode 4 done
+[eval-progress v2 n=128] episode 5 done
+[eval v2 n=128] {"chance": {"qa": 0.04, "all_single": 0.056, "cloze": 0.072, "hop": 0.056}, "none": {"qa": 0.0, "all_single": 0.0, "cloze": 0.0, "hop": 0.0}, "context": {"qa": 0.576, "all_single": 0.584, "cloze": 0.592, "hop": 0.032}, "memory": {"qa": 0.864, "all_single": 0.832, "cloze": 0.8, "hop": 0.024}, "foreign": {"qa": 0.0, "all_single": 0.0, "cloze": 0.0, "hop": 0.0}}
+[eval-rel v2 n=128] {"context": {"cloze:city": 0.4231, "cloze:employer": 0.5, "cloze:job": 0.4, "cloze:street": 0.4667, "cloze:year": 0.9714, "hop:city": 0.0833, "hop:employer": 0.0, "hop:job": 0.0, "qa:city": 0.7391, "qa:employer": 0.4783, "qa:job": 0.0769, "qa:street": 0.6071, "qa:year": 1.0}, "memory": {"cloze:city": 0.0385, "cloze:employer": 1.0, "cloze:job": 1.0, "cloze:street": 1.0, "cloze:year": 1.0, "hop:city": 0.0208, "hop:employer": 0.0, "hop:job": 0.0556, "qa:city": 0.4348, "qa:employer": 0.8261, "qa:job": 1.0, "qa:street": 1.0, "qa:year": 1.0}}
+generic {'plain': 3.4625254278107893, 'foreign_memory': 3.4625254278107893} 
+BAR {"cloze@32": {"ratio": 0.963, "need": 0.5, "pass": true}, "qa@32": {"ratio": 1.172, "need": 0.5, "pass": true}, "hop@32": {"ratio": 0.667, "need": 0.5, "pass": true}, "cloze@128": {"ratio": 1.351, "need": 0.25, "pass": true}, "qa@128": {"ratio": 1.5, "need": 0.25, "pass": true}, "hop@128": {"ratio": 0.75, "need": 0.25, "pass": true}, "generic": {"ratio": 1.0, "pass": true}, "PHASE_PASS": true}
+ALLDONE

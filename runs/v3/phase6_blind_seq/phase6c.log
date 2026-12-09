@@ -1,0 +1,460 @@
+Verified FROZEN blind_test sha256=90c1d3ee7855ae7bb62011557806a416f45cb5a0a773328f5852a9eb4180e8ab
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [01:20<01:20, 80.23s/it]Fetching 2 files: 100%|██████████| 2/2 [01:20<00:00, 40.12s/it]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:10<1:13:12, 10.33s/it]Loading weights:  18%|█▊        | 76/426 [00:10<00:34, 10.28it/s] Loading weights:  31%|███       | 133/426 [00:12<00:18, 15.78it/s]Loading weights:  37%|███▋      | 159/426 [00:14<00:17, 15.46it/s]Loading weights:  41%|████      | 174/426 [00:15<00:16, 14.90it/s]Loading weights:  43%|████▎     | 184/426 [00:15<00:14, 16.29it/s]Loading weights:  45%|████▌     | 192/426 [00:16<00:15, 14.73it/s]Loading weights:  46%|████▋     | 198/426 [00:16<00:14, 15.64it/s]Loading weights:  48%|████▊     | 203/426 [00:17<00:16, 13.30it/s]Loading weights:  49%|████▊     | 207/426 [00:17<00:17, 12.79it/s]Loading weights:  49%|████▉     | 210/426 [00:17<00:16, 13.29it/s]Loading weights:  50%|█████     | 213/426 [00:18<00:15, 13.82it/s]Loading weights:  52%|█████▏    | 220/426 [00:18<00:11, 17.25it/s]Loading weights:  52%|█████▏    | 223/426 [00:18<00:11, 18.28it/s]Loading weights:  53%|█████▎    | 226/426 [00:19<00:17, 11.56it/s]Loading weights:  55%|█████▌    | 235/426 [00:19<00:10, 18.51it/s]Loading weights:  56%|█████▌    | 239/426 [00:19<00:12, 14.77it/s]Loading weights:  57%|█████▋    | 242/426 [00:19<00:13, 13.44it/s]Loading weights:  58%|█████▊    | 249/426 [00:20<00:09, 18.70it/s]Loading weights:  59%|█████▉    | 252/426 [00:20<00:11, 14.58it/s]Loading weights:  60%|█████▉    | 255/426 [00:20<00:13, 12.30it/s]Loading weights:  61%|██████    | 258/426 [00:21<00:15, 10.89it/s]Loading weights:  62%|██████▏   | 263/426 [00:21<00:11, 13.75it/s]Loading weights:  62%|██████▏   | 265/426 [00:21<00:12, 13.10it/s]Loading weights:  64%|██████▍   | 273/426 [00:21<00:07, 20.31it/s]Loading weights:  65%|██████▍   | 276/426 [00:21<00:07, 20.61it/s]Loading weights:  65%|██████▌   | 279/426 [00:22<00:12, 11.71it/s]Loading weights:  68%|██████▊   | 288/426 [00:22<00:07, 19.41it/s]Loading weights:  69%|██████▊   | 292/426 [00:23<00:09, 14.71it/s]Loading weights:  69%|██████▉   | 295/426 [00:23<00:09, 13.60it/s]Loading weights:  71%|███████   | 302/426 [00:23<00:06, 19.12it/s]Loading weights:  72%|███████▏  | 305/426 [00:24<00:08, 14.68it/s]Loading weights:  72%|███████▏  | 308/426 [00:24<00:09, 12.36it/s]Loading weights:  73%|███████▎  | 311/426 [00:24<00:10, 10.90it/s]Loading weights:  74%|███████▍  | 316/426 [00:24<00:07, 13.77it/s]Loading weights:  75%|███████▍  | 318/426 [00:25<00:08, 12.94it/s]Loading weights:  77%|███████▋  | 326/426 [00:25<00:05, 19.97it/s]Loading weights:  77%|███████▋  | 329/426 [00:25<00:04, 19.91it/s]Loading weights:  78%|███████▊  | 332/426 [00:26<00:08, 11.72it/s]Loading weights:  80%|███████▉  | 340/426 [00:26<00:04, 19.39it/s]Loading weights:  81%|████████  | 344/426 [00:26<00:05, 15.11it/s]Loading weights:  81%|████████▏ | 347/426 [00:27<00:06, 12.60it/s]Loading weights:  83%|████████▎ | 355/426 [00:27<00:03, 19.06it/s]Loading weights:  84%|████████▍ | 359/426 [00:27<00:05, 13.40it/s]Loading weights:  85%|████████▍ | 362/426 [00:28<00:05, 11.97it/s]Loading weights:  85%|████████▌ | 364/426 [00:28<00:06,  9.60it/s]Loading weights:  86%|████████▌ | 366/426 [00:28<00:05, 10.12it/s]Loading weights:  87%|████████▋ | 371/426 [00:29<00:05, 10.66it/s]Loading weights:  89%|████████▉ | 379/426 [00:29<00:02, 18.17it/s]Loading weights:  90%|████████▉ | 383/426 [00:29<00:03, 12.83it/s]Loading weights:  91%|█████████ | 386/426 [00:30<00:03, 10.55it/s]Loading weights:  92%|█████████▏| 394/426 [00:30<00:01, 17.04it/s]Loading weights:  93%|█████████▎| 398/426 [00:30<00:01, 14.94it/s]Loading weights:  94%|█████████▍| 401/426 [00:31<00:01, 13.19it/s]Loading weights:  96%|█████████▌| 408/426 [00:31<00:00, 18.77it/s]Loading weights:  96%|█████████▋| 411/426 [00:31<00:01, 14.55it/s]Loading weights:  97%|█████████▋| 414/426 [00:32<00:00, 12.45it/s]Loading weights:  98%|█████████▊| 417/426 [00:32<00:00, 10.97it/s]Loading weights:  99%|█████████▉| 422/426 [00:32<00:00, 13.97it/s]Loading weights: 100%|█████████▉| 424/426 [00:32<00:00, 14.58it/s]Loading weights: 100%|██████████| 426/426 [00:32<00:00, 13.04it/s]
+Loaded Qwen/Qwen3.5-4B (fp16) in 132.0s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  [BLIND SILENCE] no_box=37.333 | uncomp=124.681 | comp=126.742 | raw=124.851
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  [BLIND SEQ N=1] ica=100.0% | ics=100.0% | uncomp=100.0% | comp=100.0%
+  [BLIND SEQ N=2] ica=62.5% | ics=50.0% | uncomp=50.0% | comp=75.0%
+  [BLIND SEQ N=4] ica=68.8% | ics=75.0% | uncomp=75.0% | comp=81.2%
+  [BLIND SEQ N=8] ica=71.9% | ics=87.5% | uncomp=84.4% | comp=75.0%
+
+=== BLIND SEQ/REV/SILENCE SUMMARY ===
+{
+  "compressed_preset": "kv4_dn_shared",
+  "mean_uncompressed_bytes": 60723372,
+  "mean_compressed_bytes": 2485848,
+  "mean_ingest_ms": 314.61,
+  "silence": {
+    "no_box": {
+      "total_tokens": 245,
+      "mean_nll": 3.6199,
+      "ppl": 37.333,
+      "per_passage": [
+        {
+          "tokens": 46,
+          "mean_nll": 3.1049,
+          "ppl": 22.307
+        },
+        {
+          "tokens": 38,
+          "mean_nll": 3.8341,
+          "ppl": 46.252
+        },
+        {
+          "tokens": 40,
+          "mean_nll": 4.1546,
+          "ppl": 63.727
+        },
+        {
+          "tokens": 37,
+          "mean_nll": 3.7709,
+          "ppl": 43.418
+        },
+        {
+          "tokens": 39,
+          "mean_nll": 3.916,
+          "ppl": 50.199
+        },
+        {
+          "tokens": 45,
+          "mean_nll": 3.1092,
+          "ppl": 22.404
+        }
+      ]
+    },
+    "uncompressed_box": {
+      "total_tokens": 245,
+      "mean_nll": 4.8258,
+      "ppl": 124.681,
+      "per_passage": [
+        {
+          "tokens": 46,
+          "mean_nll": 4.1426,
+          "ppl": 62.964
+        },
+        {
+          "tokens": 38,
+          "mean_nll": 5.5584,
+          "ppl": 259.401
+        },
+        {
+          "tokens": 40,
+          "mean_nll": 5.9885,
+          "ppl": 398.832
+        },
+        {
+          "tokens": 37,
+          "mean_nll": 4.5818,
+          "ppl": 97.692
+        },
+        {
+          "tokens": 39,
+          "mean_nll": 4.8765,
+          "ppl": 131.164
+        },
+        {
+          "tokens": 45,
+          "mean_nll": 4.0285,
+          "ppl": 56.179
+        }
+      ]
+    },
+    "compressed_box": {
+      "total_tokens": 245,
+      "mean_nll": 4.8422,
+      "ppl": 126.742,
+      "per_passage": [
+        {
+          "tokens": 46,
+          "mean_nll": 4.2617,
+          "ppl": 70.93
+        },
+        {
+          "tokens": 38,
+          "mean_nll": 5.6148,
+          "ppl": 274.447
+        },
+        {
+          "tokens": 40,
+          "mean_nll": 5.9823,
+          "ppl": 396.333
+        },
+        {
+          "tokens": 37,
+          "mean_nll": 4.5219,
+          "ppl": 92.01
+        },
+        {
+          "tokens": 39,
+          "mean_nll": 4.8362,
+          "ppl": 125.996
+        },
+        {
+          "tokens": 45,
+          "mean_nll": 4.0381,
+          "ppl": 56.72
+        }
+      ]
+    },
+    "raw_manual": {
+      "total_tokens": 245,
+      "mean_nll": 4.8271,
+      "ppl": 124.851,
+      "per_passage": [
+        {
+          "tokens": 46,
+          "mean_nll": 4.1441,
+          "ppl": 63.063
+        },
+        {
+          "tokens": 38,
+          "mean_nll": 5.5611,
+          "ppl": 260.106
+        },
+        {
+          "tokens": 40,
+          "mean_nll": 5.9893,
+          "ppl": 399.151
+        },
+        {
+          "tokens": 37,
+          "mean_nll": 4.5825,
+          "ppl": 97.758
+        },
+        {
+          "tokens": 39,
+          "mean_nll": 4.8767,
+          "ppl": 131.195
+        },
+        {
+          "tokens": 45,
+          "mean_nll": 4.0306,
+          "ppl": 56.293
+        }
+      ]
+    }
+  },
+  "seq": {
+    "no_manual_N8": {
+      "hits": 0,
+      "total": 32,
+      "acc": 0.0,
+      "ci95": [
+        0.0,
+        0.1072
+      ]
+    },
+    "by_n": {
+      "N=1": {
+        "in_context_all": {
+          "hits": 4,
+          "total": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "mean_latency_ms": 21637.1
+        },
+        "in_context_selected": {
+          "hits": 4,
+          "total": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "mean_latency_ms": 21637.1
+        },
+        "uncompressed_box": {
+          "hits": 4,
+          "total": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "mean_latency_ms": 20482.6
+        },
+        "compressed_box": {
+          "hits": 4,
+          "total": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "mean_latency_ms": 20277.5
+        },
+        "uncompressed_total_bytes": 60641409,
+        "compressed_total_bytes": 2462785
+      },
+      "N=2": {
+        "in_context_all": {
+          "hits": 5,
+          "total": 8,
+          "acc": 0.625,
+          "ci95": [
+            0.3057,
+            0.8632
+          ],
+          "mean_latency_ms": 21947.1,
+          "mean_in_tokens": 580.9
+        },
+        "in_context_selected": {
+          "hits": 4,
+          "total": 8,
+          "acc": 0.5,
+          "ci95": [
+            0.2152,
+            0.7848
+          ],
+          "mean_latency_ms": 21637.1
+        },
+        "uncompressed_box": {
+          "hits": 4,
+          "total": 8,
+          "acc": 0.5,
+          "ci95": [
+            0.2152,
+            0.7848
+          ],
+          "mean_latency_ms": 20482.6
+        },
+        "compressed_box": {
+          "hits": 6,
+          "total": 8,
+          "acc": 0.75,
+          "ci95": [
+            0.4093,
+            0.9285
+          ],
+          "mean_latency_ms": 20277.5
+        },
+        "uncompressed_total_bytes": 121282958,
+        "compressed_total_bytes": 4925646
+      },
+      "N=4": {
+        "in_context_all": {
+          "hits": 11,
+          "total": 16,
+          "acc": 0.6875,
+          "ci95": [
+            0.444,
+            0.8584
+          ],
+          "mean_latency_ms": 21848.4,
+          "mean_in_tokens": 1048.8
+        },
+        "in_context_selected": {
+          "hits": 12,
+          "total": 16,
+          "acc": 0.75,
+          "ci95": [
+            0.505,
+            0.8982
+          ],
+          "mean_latency_ms": 15988.0
+        },
+        "uncompressed_box": {
+          "hits": 12,
+          "total": 16,
+          "acc": 0.75,
+          "ci95": [
+            0.505,
+            0.8982
+          ],
+          "mean_latency_ms": 18934.9
+        },
+        "compressed_box": {
+          "hits": 13,
+          "total": 16,
+          "acc": 0.8125,
+          "ci95": [
+            0.5699,
+            0.9341
+          ],
+          "mean_latency_ms": 20369.1
+        },
+        "uncompressed_total_bytes": 242565846,
+        "compressed_total_bytes": 9851254
+      },
+      "N=8": {
+        "in_context_all": {
+          "hits": 23,
+          "total": 32,
+          "acc": 0.7188,
+          "ci95": [
+            0.5463,
+            0.8444
+          ],
+          "mean_latency_ms": 39771.6,
+          "mean_in_tokens": 2006.3
+        },
+        "in_context_selected": {
+          "hits": 28,
+          "total": 32,
+          "acc": 0.875,
+          "ci95": [
+            0.7193,
+            0.9503
+          ],
+          "mean_latency_ms": 14678.7
+        },
+        "uncompressed_box": {
+          "hits": 27,
+          "total": 32,
+          "acc": 0.8438,
+          "ci95": [
+            0.6825,
+            0.9314
+          ],
+          "mean_latency_ms": 15386.5
+        },
+        "compressed_box": {
+          "hits": 24,
+          "total": 32,
+          "acc": 0.75,
+          "ci95": [
+            0.5789,
+            0.8675
+          ],
+          "mean_latency_ms": 15806.8
+        },
+        "uncompressed_total_bytes": 485786982,
+        "compressed_total_bytes": 19886790
+      }
+    }
+  },
+  "revision": {
+    "in_context_selected": {
+      "changed": {
+        "hits": 14,
+        "total": 16,
+        "acc": 0.875,
+        "ci95": [
+          0.6398,
+          0.965
+        ],
+        "stale_v1_hits": 0
+      },
+      "unchanged": {
+        "hits": 16,
+        "total": 16,
+        "acc": 1.0,
+        "ci95": [
+          0.8064,
+          1.0
+        ]
+      },
+      "other_tools": {
+        "hits": 100,
+        "total": 112,
+        "acc": 0.8929,
+        "ci95": [
+          0.822,
+          0.9376
+        ]
+      }
+    },
+    "uncompressed_box": {
+      "changed": {
+        "hits": 14,
+        "total": 16,
+        "acc": 0.875,
+        "ci95": [
+          0.6398,
+          0.965
+        ],
+        "stale_v1_hits": 0
+      },
+      "unchanged": {
+        "hits": 16,
+        "total": 16,
+        "acc": 1.0,
+        "ci95": [
+          0.8064,
+          1.0
+        ]
+      },
+      "other_tools": {
+        "hits": 96,
+        "total": 112,
+        "acc": 0.8571,
+        "ci95": [
+          0.7805,
+          0.9101
+        ]
+      }
+    },
+    "compressed_box": {
+      "changed": {
+        "hits": 16,
+        "total": 16,
+        "acc": 1.0,
+        "ci95": [
+          0.8064,
+          1.0
+        ],
+        "stale_v1_hits": 0
+      },
+      "unchanged": {
+        "hits": 14,
+        "total": 16,
+        "acc": 0.875,
+        "ci95": [
+          0.6398,
+          0.965
+        ]
+      },
+      "other_tools": {
+        "hits": 83,
+        "total": 112,
+        "acc": 0.7411,
+        "ci95": [
+          0.6529,
+          0.8132
+        ]
+      }
+    }
+  }
+}
+PHASE6_DONE

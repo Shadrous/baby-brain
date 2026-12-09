@@ -49,9 +49,9 @@ class EntState:
 class EntityMemory(nn.Module):
     kind = "entity"
 
-    def __init__(s, d_model, heads=4, d_k=128, d_v=256, beta_bias=-1.0):
+    def __init__(s, d_model, heads=4, d_k=128, d_v=256, beta_bias=-1.0, lookahead=False, look_src="hidden", write_rule="delta"):
         super().__init__()
-        s.core = LinearDeltaMemory(d_model, heads, d_k, d_v, beta_bias)
+        s.core = LinearDeltaMemory(d_model, heads, d_k, d_v, beta_bias, lookahead, look_src, write_rule)
         s.d_q, s.d_out = s.core.d_q, s.core.d_out
         s.last_gate_mean = torch.zeros(())
         s.last_blocks = 0

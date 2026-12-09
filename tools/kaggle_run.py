@@ -11,7 +11,7 @@ import base64, io, json, subprocess, sys, tarfile, os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-USER = "huseyinkuygun"
+USER = os.environ.get("KAGGLE_USERNAME", "your-kaggle-username")
 KDIR = ROOT / ".kaggle_jobs"
 PREP = [
     "pip install -q -U 'transformers @ git+https://github.com/huggingface/transformers.git@main' accelerate",

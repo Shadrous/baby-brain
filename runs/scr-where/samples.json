@@ -1,0 +1,86 @@
+[
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What is the occupation of Quimar Venplulo?\nA:",
+  "truth": " programmer",
+  "memory_gen": " programmer programmer programmer programmer programmer programmer programmer programmer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Quiul Quiquira grew up in",
+  "truth": " Split",
+  "memory_gen": " Split Split Split Split Split Split Split Split"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What does the best friend of Quiul Quiquira do for work?\nA:",
+  "truth": " programmer",
+  "memory_gen": " designer designer designer designer designer designer designer designer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: In which city was Zaven Bruraqui born?\nA:",
+  "truth": " Medan",
+  "memory_gen": " Medan Medan Medan Medan Medan Medan Medan Medan"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: What is Miith Raminis's birthplace?\nA:",
+  "truth": " Turin",
+  "memory_gen": " Turin Works Works Works Works Works Works"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "The firm that employs Raso Ithyelso is",
+  "truth": " Sanderby Works",
+  "memory_gen": " Sanderby Works Works Works Works Works"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: In which city was the best friend of Raso Ithyelso born?\nA:",
+  "truth": " Cusco",
+  "memory_gen": " Split ID Works Works Works Works Works Works"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: Which year was Dorplu Kemarul born in?\nA:",
+  "truth": " 1978",
+  "memory_gen": " 1978\nB:"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Faka Somarith live? Give the street.\nA:",
+  "truth": " Juniper Street",
+  "memory_gen": " Juniper Street Street Street Street Street Street"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Draqui Zagritor has a house on",
+  "truth": " Ember Road",
+  "memory_gen": " Ember Road Ember Road Ember Road Ember Road"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Which company does the best friend of Kesa Vonquimi work for?\nA:",
+  "truth": " Quillon Shipping",
+  "memory_gen": " Morrow Works Works mechanic Works mechanic Works mechanic"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Zaqui Venithqui live? Give the street.\nA:",
+  "truth": " Lantern Close",
+  "memory_gen": " Lantern Close Lantern Close Lantern Close is Lantern"
+ }
+]

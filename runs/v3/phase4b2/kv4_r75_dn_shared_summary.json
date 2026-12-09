@@ -1,0 +1,35 @@
+{
+  "preset": "kv4_r75_dn_shared",
+  "config": {
+    "name": "kv4_r75_dn_shared",
+    "kv_bits": 4,
+    "kv_retain": 0.75,
+    "kv_salience": "attn",
+    "kv_sink": 4,
+    "kv_tail": 4,
+    "dn_mode": "shared",
+    "conv_bits": 0
+  },
+  "storage": {
+    "mean_file_bytes": 1900545,
+    "mean_tensor_bytes": 1889280,
+    "mean_kv_tensor_bytes": 1889280,
+    "mean_dn_tensor_bytes": 0,
+    "mean_retained_kv_len": 205.0,
+    "compression_vs_full_60_87mb": 32.03,
+    "compress_ms_per_box": 63.97
+  },
+  "metrics": {
+    "pair_hits_strict": 26,
+    "pair_total": 40,
+    "pair_acc_strict": 0.65,
+    "single_hits_strict": 61,
+    "single_total": 80,
+    "single_acc_strict": 0.7625,
+    "same_ab_count": 2,
+    "opposite_manual_hits": 1,
+    "budget_exhausted_count": 5,
+    "mean_out_tokens": 1000.7,
+    "mean_query_latency_ms": 14892.1
+  }
+}

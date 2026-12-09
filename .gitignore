@@ -1,10 +1,12 @@
 __pycache__/
 *.pyc
+.DS_Store
 .kaggle_jobs/
 .kaggle_data/
 .jobhealth.json
 .jobhealth-mod.log
-# scratch checkpoints stay local; the phase reference ones are kept
+# scratch checkpoints and temporary serialized boxes stay local; phase reference checkpoints are kept
 runs/**/graft.pt
+runs/v3/**/*.pt
 !runs/run7/graft.pt
 !runs/ent-full/graft.pt

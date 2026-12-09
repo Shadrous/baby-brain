@@ -396,3 +396,510 @@ Reading:
 
 Ops note: the background waiter that should have announced completion was gone without output (its shell died, most likely when
 the app/mods reloaded); the job-health pane showed DONE. Waiters do not survive app restarts — check the job directly.
+
+### 2026-11-15 — Cloze relation stage: per-relation breakdown; extra train templates fix job/street, city collapses (runs/base-rel, runs/scr-tmpl)
+
+Two runs on one T4 VM, same 5 eval episodes per cell (screen eval, n=125 per kind per cell):
+- `base-rel`: the ent-full checkpoint re-evaluated with the new per-relation tally (`--eval-only`).
+- `scr-tmpl`: same recipe + `--more-templates` (world.more_templates: train doc templates 3 → 8 per relation, train question
+  templates 2 → 4; many new ones share their last words across relations, e.g. "If you ask X where they live, they will
+  say {x}"). Test templates untouched; eval episodes verified byte-identical. Two first-draft templates ("Ask {n} ...",
+  "Give {n}'s ...") broke the name regex (3–9% lookup misses on train) and were reworded before launch.
+
+| people | kind | base mem | new mem [CI] | base ctx | new ctx |
+|---|---|---|---|---|---|
+| 8 | qa / cloze | .840 / .776 | .840 / .800 [.72,.86] | .800 / .920 | .816 / .912 |
+| 32 | qa / cloze | .880 / .784 | .872 / .840 [.77,.89] | .768 / .872 | .744 / .872 |
+| 128 | qa / cloze | .872 / .728 | .864 / .800 [.72,.86] | .640 / .696 | .576 / .592 |
+
+Per relation, memory, pooled over 8/32/128 (base → new): cloze city .27 → **.03**, job .56 → **1.00**, street .90 → .99,
+employer 1.00 → 1.00, year .99 → 1.00; qa city .65 → **.46**, job .95 → 1.00, street .79 → .99, employer .97 → .91,
+year 1.00 → .96. Foreign memory 0, generic ratio 1.000 in both.
+
+Reading:
+- Everything except CITY is now at .91–1.00. City alone holds cloze at ~.80 and qa at ~.86; with city fixed both would be ~.97+.
+- City cloze failure mode (samples): "X grew up in" → " a family that was deeply involved ..." (memory silent, LM prior wins).
+  The held-out city template "X grew up in {x}, the city of their birth" puts the relation cue AFTER the value, so the stem has
+  no city cue. In-context reading solves it by verbatim copy of the doc sentence; the memory's keys are relation-abstract and
+  get no match. Second city stem "Records show that X was born in" collides with "born in" year phrasings.
+- qa city fell when street rose: suspected city↔street interference (both are place values; new street templates such as
+  "Home for X is a place on" may pull street keys toward city). Not yet verified; need a confusion analysis (is a wrong
+  answer the same person's street/year, another person's city, or no memory value at all?).
+- Context-arm instability: the context condition does not depend on the memory, yet identical episodes gave .640 vs .576
+  qa and .696 vs .592 cloze @128 in two processes (fp16, ~12k-token prompts; probably kernel choice / near-tie flips).
+  The in-context baseline @128 has ~±.06 process noise; report it, and consider fp32/bf16 for the context arm in the paper.
+- Context qa:job is ~0 (.00–.04) in every run: the held-out job questions are answered in a form the first-token scorer
+  rejects (unverified: likely an article/capital, "A baker"). This inflates memory/context qa ratios @8/32. Must be checked
+  before the "memory beats context" claim goes in the paper.
+
+### 2026-11-15 — City diagnosis: the memory finds the person but returns their YEAR (runs/diag-tmpl)
+
+`--eval-only runs/scr-tmpl/graft.pt --diagnose`: greedy 6-token answers on the same 5 screen episodes, each sorted into
+correct / same person's other relation / another person's value of the same relation / another value / no value.
+
+Memory, wrong answers on city (8 / 32 / 128 people):
+- cloze city: correct .23 / .00 / .15; **same person's year .54 / .53 / .62**, same person's street .19 / .32 / .04,
+  no value .04 / .16 / .15, another person's city ≤ .04.
+- qa city: correct .37 / .72 / .39; same person's year .30 / .17 / .30, street .15 / 0 / .17, no value .15 / 0 / .09.
+- qa employer: correct .88 / .81 / .74; the rest is the same person's JOB (.12 / .14 / .17).
+- every other relation/kind: .95–1.00 correct.
+
+Reading:
+- Binding to the person is not the problem (another person's value ≈ 0). The errors are relation confusions INSIDE the right
+  person's block, between relations with similar meaning: city↔year (both "birth" facts), employer↔job (both "work").
+- The earlier guess (cue-after-value stem "X grew up in" leaves the memory silent) was WRONG: those stems are mostly
+  answered correctly; the "a family that ..." sample was rare (no value ≤ .16).
+- Mechanism: in the held-out docs, "Records show that X was born in {Dakar}" and "X was born back in {1959}" are
+  nearly identical up to the word before the value, and that is where the delta-rule key is computed (the key at t stores
+  the token at t+1). The two keys collide and no query can separate them; only the VALUE itself carries the type (a city vs
+  a number). Reading in context works because attention sees both candidate values and can pick the one of the right type.
+- In-context arm, qa job: the model answers " Programmer" (capitalized); the strict first-token scorer counts it wrong. With
+  that, context qa:job is .00–.07 although the answers are right. The in-context qa baseline is therefore underestimated by
+  up to ~1/5 at 8–32 people, which inflates memory/context qa ratios there. The @128 comparison is less affected but must
+  be re-scored too.
+
+Changes (code, not yet run):
+- `--lookahead`: the memory key for the value at t+1 is k(h_t) + k2(h_{t+1}), i.e. it also sees the value token's own
+  hidden state (writes are offline, so this is not a leak; the query side is unchanged). k2 is zero-initialized, so training
+  starts from the plain key. Old checkpoints load unchanged (k2 exists only with the flag).
+- Case-insensitive score `:cf` (strict OR capitalized answer), for memory AND context, reported next to the strict
+  pre-registered score; the bar still uses the strict score.
+
+### 2026-11-17 — Lookahead screen (runs/scr-look)
+Same as scr-tmpl (entity, layer 15, 3 reads, d_k 128, 800 steps, `--more-templates`) plus `--lookahead`. T4, ~37 min train.
+Training was healthy (step 800: qa 0.007, hit 1.000). Screen n=125 per cell, 5 episodes.
+
+Memory, strict (8 / 32 / 128 people), compared with the earlier runs:
+
+| run | cloze | qa |
+|---|---|---|
+| base-rel | .776 / .784 / .728 | .840 / .880 / .872 |
+| scr-tmpl | .800 / .840 / .800 | .840 / .872 / .864 |
+| scr-look | .776 / .808 / .736 | .936 / .864 / .912 |
+
+Per relation, memory (8 / 32 / 128; ~25 questions per cell, so CIs about ±.2):
+- cloze city: scr-tmpl .04 / .00 / .04 → scr-look .19 / .26 / .23 (back to base-rel's level, not fixed).
+- qa city: .41 / .52 / .43 → .70 / .62 / .74.
+- cloze job: 1.00 / 1.00 / 1.00 → .72 / .38 / .48 (the gain from extra templates is lost again).
+- qa employer: .96 / .95 / .83 → 1.00 / .90 / .78 (about the same).
+- street, year, qa job: ~1.00 in all.
+
+Context arm, case-insensitive (`:cf`) vs strict qa: .944 vs .784 (8), .92 vs .76 (32), .688 vs .56 (128). This confirms the
+capitalization artifact: the strict score underestimates the in-context qa baseline by .13–.16. Memory scores do not change
+under `:cf`. With `:cf`, the memory/context qa ratio is .94 at 32 and 1.33 at 128 (strict: 1.14 / 1.63).
+
+Bar (strict, pre-registered): PASS (cloze@32 .95, qa@32 1.14, cloze@128 1.17, qa@128 1.63, generic 1.000).
+
+Reading:
+- Lookahead is a trade, not a fix. City improves partly (qa clearly, cloze only to base-rel's level), but cloze job falls
+  back to where it was before the extra templates. Totals are flat within noise (cloze slightly lower, qa slightly higher).
+- So letting the key see the value token does not separate city from year well enough. A plausible reason: k2 is shared
+  by all relations, and training with zero-init k2 for 800 steps finds a solution that moves the confusion around instead of
+  removing it. Not tested.
+- The `:cf` result matters for the paper: the honest qa comparison at 32 people is memory ≈ context (.86 vs .92), not
+  memory > context.
+
+### 2026-11-17 — Relation-contrastive loss (code, not yet run)
+Why lookahead alone could not work: on the TRAIN templates the words before a value always name the relation, so the
+plain key k(h_t) already separates city from year and the loss never asks k2 (the value-token part) to carry the value's
+type. The held-out templates are where only the value tells them apart, and there k2 was never trained for that.
+
+`--lam-rel w` (`relation_loss` in bb2/train.py): for every single-hop question, at the first answer token, each read
+layer's query must pick the asked relation's key among the SAME person's five relation keys (positions from
+`relation_positions`: the token before each value in the person's own line). Two cross-entropy terms, averaged:
+- the full key (as stored), and
+- with `--lookahead`, the value-only part k2(h_{t+1}), so the query must be able to find the right relation from the value
+  token's type alone, i.e. exactly the situation of the held-out "was born in {city}" / "was born back in {year}".
+Negatives are only the same person's other relations: binding to the person is already exact (index), and the diagnosis
+found the errors inside the block. Temperature = `--ret-temp`.
+
+Checked locally (no torch here): `relation_positions` on 240 train + test questions with a word/punctuation stand-in
+tokenizer finds all 5 positions for every non-hop question, each pointing at the token before the asked value. The tensor
+part is checked only by compiling; the first GPU steps are the real test.
+
+### 2026-11-17 — Relation-contrastive screen (runs/scr-rel): negative
+scr-look config + `--lam-rel 1`. Training was healthy and the new loss went to ~0 (rel 1.71 at step 1 ≈ ln 5, 0.33 at step 50,
+0.002 at step 800). ~13% slower per step. Screen n=125 per cell.
+
+Memory, strict (8 / 32 / 128): cloze .720 / .720 / .688, qa .616 / .680 / .728, which is clearly worse than scr-tmpl
+(cloze .80 / .84 / .80, qa .84 / .87 / .86).
+Per relation: cloze city .00 / .00 / .00, qa city .04 / .07 / .13 (scr-look .70 / .62 / .74), qa employer .31 / .52 / .43
+(scr-tmpl ~.9). Street, year and cloze employer stay high. Samples: city questions are now answered with the person's YEAR
+(" 1916", " 19100"), employer questions with the job.
+Bar (strict) still passes, but only because the context arm is weak at 128 (cloze@32 .84, qa@32 .90, cloze@128 1.10, qa@128 1.23).
+
+Reading:
+- The loss was solved perfectly on train and made the held-out confusion WORSE. Picking a relation among one person's five
+  keys is easy on train templates, so the solution it finds uses features of the train templates, and those do not carry
+  over to the held-out ones. The value-only key part does not help either: k2 sees the value token's hidden state at layer
+  15, which is contextual (it also encodes the words before it), not a clean "this is a city" type signal.
+- Together with scr-look: three tries at changing the key (more templates, lookahead, contrastive) only move the
+  city↔year and employer↔job confusions around. The confusion comes from the held-out templates sharing a cue
+  ("born in" before a city and before a year), and no key built from train templates has learned to resolve that.
+
+### 2026-11-17 — City↔year: new hypothesis (write-side erasure) and next experiments
+The three failed fixes (scr-tmpl templates, scr-look lookahead, scr-rel contrastive) all assumed a READ problem (the
+query cannot tell two stored keys apart). There is a second possibility that none of them could fix: ERASURE AT WRITE. The
+delta rule writes S ← S + β k (v − Sᵀk)ᵀ, i.e. it first removes whatever the new key currently retrieves. If the held-out
+city key ("Records show that X was born in") and year key ("X was born back in") are nearly the same, writing the second
+one replaces the first one's value. The city value is then gone from the block and no query can bring it back. That fits
+"answers the person's year", and also explains why read-side training made it worse rather than better. Literature: delta-
+rule corrections interfere along shared key directions (KronLSTM / Kronecker delta rule preprint, arXiv 2610.26834); exact
+side memories for what the recurrent state forgets (arXiv 2607.02303); relation-as-explicit-key memories (Liu et al.,
+TACL 2022, Relational Memory Augmented LMs).
+(An offline attempt to relate the logged diag examples to sentence order failed: regenerated episodes did not match the
+diag episodes, so this needs logging on the GPU.)
+
+Planned, in order:
+0. Eval-only diagnostic on runs/scr-tmpl/graft.pt: per city question log (a) whether the city sentence comes before or after
+   the year sentence in the person's line, (b) the cosine of the stored city and year keys, (c) an ORACLE read: query the
+   block with the stored city key itself. Oracle wrong → erased at write (fix the write). Oracle right, real query wrong → read
+   problem. Erasure predicts: city fails mostly when the year sentence comes AFTER it, and the key cosine is high.
+1. If erasure: storage without overwriting inside the person block (blocks are tiny, ~40 tokens / 6 facts): an exact
+   per-person KV list read by softmax, or additive writes without the erase term, or an erase gated on key novelty.
+2. If read: ambiguous-cue TRAIN templates (the same cue before city and year, e.g. "{n} was born in {x}." for both; same for
+   job/employer), so the train set itself contains the ambiguity and the value-type key part gets a training signal; with
+   the value-type key computed from the value token's EMBEDDING (clean type) instead of its contextual hidden state.
+
+### 2026-11-20 — Erase-vs-read diagnostic (runs/erase-tmpl): BOTH, and a template confound
+`--eval-only runs/scr-tmpl/graft.pt --erase-diag`, the same 5 test episodes per size as diag-tmpl. Per fact: read the
+person's block with the fact's own STORED key (oracle). Per question: read the block with the real query of each read layer.
+(n facts per relation: 40 / 160 / 640 at 8 / 32 / 128 people; questions ~25 per cell.)
+
+Key similarity (cosine, mean over heads): city–year .71 at every size; every other pair .06–.30.
+
+Oracle read (stored key → value), 8 / 32 / 128:
+- city .70 / .76 / .75 (wrong → mostly year, some street); year .88 / .82 / .83 (wrong → city); job, employer, street ≥ .99.
+- ORDER effect (delta rule: the later write overwrites the earlier one):
+  year correct .76 / .65 / .68 when city is written AFTER it, vs 1.00 / .99 / .98 when city comes before;
+  city correct .63 / .67 / .67 when year is written after it, vs .76 / .85 / .82 when year comes before.
+  → Erasure is real: about 1/4 of city facts and 1/6 of year facts are lost from the block before any question is asked.
+
+Real query (question → read):
+- city cloze .22 / .00 / .13, city qa .57 / .52 / .46, much lower than the oracle's .70–.76. So most of the city loss
+  is a READ problem on top of the erasure; for cloze city almost entirely read.
+- year real 1.00 even where the year value was partly erased: the query lands in the shared city/year direction, and year wins.
+
+Why the read goes to year: the TRAIN templates. Train city templates never put the city right after "born in"
+("born in the city of {x}", "born in a city named {x}", "comes from {x}"), but train YEAR templates do put the value right
+after "in" ("came into the world in {x}", "birth took place in {x}", "born in the year {x}"). The held-out city template
+"Records show that {n} was born in {x}." therefore looks like a train YEAR template, and the learned key and query map it
+to year. The held-out year template "was born back in {x}" sits in the same place. This is a confound in the world's
+template split, not a capacity limit: the training data never showed "in {x}" before a city, so nothing could learn that
+the value's type has to decide.
+
+Consequences for the fix:
+1. Train templates (still disjoint from test): city values directly after "in" with birth/childhood verbs, so "in {x}"
+   is followed by both cities and years in training. Only then can the value-type part of a key (lookahead) learn anything
+   (explains why scr-look and scr-rel failed: no such ambiguity in train).
+2. The erasure (~1/4 of city facts) needs a write-side change: keys that differ by value type (lookahead from the value
+   token's embedding) and/or a block write that does not overwrite (additive or exact per-person KV).
+
+### 2026-11-20 — Ambiguous-cue templates + embedding lookahead (code, not yet run)
+- `--ambig-templates` (world.AMBIG_DOC, implies `--more-templates`): TRAIN-only doc templates where "in {x}" is followed
+  by a city as often as by a year (5 each now; before: city 0, year 2), two of them literally shared between city and
+  year ("came into the world in {x}", "birth took place in {x}", "first opened their eyes in {x}"). Same for work: "spends
+  every working day as a {x}" (job) / "at {x}" (employer), and one shared job/employer template. Checked: no AMBIG
+  template is a test template of any relation, and test episodes (seeded) are byte-identical before/after.
+  Known small noise: when a person's city and year draw the same shared template, that person's cloze question is
+  ambiguous in training (rare: ~1/13 x 1/11 of people for one shared template).
+- `--look-src embed`: the lookahead part of the key is k2(LayerNorm(embedding of the value token)) instead of
+  k2(value token's layer-15 hidden state), so it carries only the value's identity/type, not the words before it.
+  k2 still zero-initialized. relation_loss and erase_diag updated to the new key signature; old checkpoints load unchanged.
+
+### 2026-11-20 — Ambiguous-cue templates fix most of city (runs/scr-ambig, runs/scr-ambig-look)
+Both = scr-tmpl config + `--ambig-templates`; scr-ambig-look adds `--lookahead --look-src embed`. Two T4s in parallel,
+~40 min train each, healthy (hit 1.000). Screen n=125 per cell; per-relation cells ~25 questions (CI about ±.18).
+
+Memory, strict (8 / 32 / 128):
+
+| run | cloze | qa |
+|---|---|---|
+| scr-tmpl | .800 / .840 / .800 | .840 / .872 / .864 |
+| scr-ambig | **.968 / .928 / .896** | .856 / .896 / .904 |
+| scr-ambig-look | .912 / .880 / .864 | .880 / .872 / .864 |
+
+Per relation, memory:
+- cloze city: scr-tmpl .04 / .00 / .04 → scr-ambig 1.00 / .74 / .85 → ambig-look .92 / .79 / .85.
+- qa city: .41 / .52 / .43 → .78 / .69 / .78 → **.93 / .83 / .91** (lookahead helps qa city).
+- cloze year: 1.00 → .87 / .96 / .80 → .78 / .70 / .66 (lookahead hurts year: the confusion now partly goes the other way).
+- qa employer: .96 / .95 / .83 → .62 / .81 / .74 → .65 / .86 / .52 (WORSE than scr-tmpl in both).
+- job, street, cloze employer ~.94–1.00.
+Context arm (`:cf` qa) .95 / .90 / .69; memory/context with `:cf`: qa@32 scr-ambig 1.00, cloze@32 1.12.
+Bar (strict): PASS in both, with the largest margins so far (scr-ambig cloze@32 1.12, qa@32 1.19, cloze@128 1.42, qa@128 1.64).
+
+Reading:
+- Confirms D23: the city failure was mostly the train-template confound. Showing "in {x}" before cities in training
+  lifts held-out cloze city from ~0 to .74–1.00 and total memory cloze by +.10–.17, with no loss elsewhere in cloze.
+- The embedding lookahead adds on qa city (+.13 on average) but costs cloze year (−.16) and does not beat templates
+  alone in total. Not adopted for now (the year drop suggests the value-type part pulls year keys toward city keys).
+- New regression: qa employer fell from ~.9 to ~.6–.8. Likely cause: the new shared job/employer template ("Ask about
+  {n}'s work and you hear {x}.") and "spends every working day as/at", which make job and employer keys more alike. To check
+  with the erase diagnostic (employer↔job cosine and oracle).
+
+### 2026-11-20 — Erase diagnostic on scr-ambig (runs/erase-ambig)
+Same protocol as erase-tmpl, graft runs/scr-ambig/graft.pt. 8 / 32 / 128 people.
+
+City↔year (key cosine .71 → .66):
+- oracle city .70–.76 → .90–.92; year .82–.88 → .80–.82.
+- Order effect still sharp and now SYMMETRIC: a fact is read back 1.00 when its sibling was written BEFORE it, but only
+  .79–.83 (city) / .63–.67 (year) when the sibling is written AFTER it. The later write wins.
+- Real-query reads are now close to the oracle (cloze city .67–1.00, qa city .74–.81; cloze year .80–.90). So the
+  remaining city/year loss is mostly ERASURE AT WRITE; the read side is largely fixed by the templates.
+Employer:
+- oracle .99–1.00: every employer fact is stored. job–employer key cosine rose .19 → .49 but causes no overwriting.
+- real qa employer .70–.79; wrong reads now go to CITY (27 of 210 layer-reads) and job (13); before, to job (22).
+  A READ problem. Likely the test question "Q: Where is {n} employed?": in training, "Where ..." questions only ever ask
+  for a city or a street, the same kind of confound as "in {x}" before.
+
+Plan:
+1. Read side, employer: train employer questions starting with "Where" ("Q: Where does {n} work?", ...), still disjoint
+   from the test questions. Same idea as the "in {x}" templates.
+2. Write side, city/year: a block write that does not erase. Each person block holds ~6 facts, so a plain additive
+   (Hebbian) write S = Σ β k vᵀ is enough: with key cosine .66 the stored city is read back as v_city + .66 v_year,
+   still nearest to v_city, and the result no longer depends on the order.
+
+### 2026-11-20 — Where-questions + additive block write (code, not yet run)
+- `--where-qs` (world.WHERE_QS): TRAIN employer questions beginning with "Where" ("Q: Where does {n} work?", "Q: Where
+  does {n} have a job?", "Q: Where is {n} on the payroll?"). Asserted disjoint from every relation's test questions; test
+  episodes byte-identical.
+- `--write-rule additive` (LinearDeltaMemory, used by the entity blocks): S = S0 + Σ_t β_t k_t v_tᵀ, with no erase term and
+  no decay, so the block does not depend on write order. Risk: every token the gate lets through is superposed (a block
+  is ~40 tokens); the delta rule partly cleaned that up by overwriting. The write gate β (trained) must keep filler
+  writes small; watch wgate and the oracle reads.
+Planned screens (scr-ambig config): scr-where = `--ambig-templates --where-qs`; scr-add = the same + `--write-rule additive`.
+scr-where vs scr-ambig isolates the questions; scr-add vs scr-where isolates the write rule.
+
+### 2026-11-20 — scr-where and scr-add (runs/scr-where, runs/scr-add)
+Both use the scr-ambig config + `--where-qs`; scr-add also uses `--write-rule additive`. 800 steps on T4, same eval episodes
+as scr-ambig (paired). Both pass the bar (scr-add fails hop@32, .4 vs .5; hop is not part of D7). Generic loss is unchanged.
+
+Memory (strict), 8 / 32 / 128 people:
+| run | cloze | qa | all_single |
+|---|---|---|---|
+| scr-ambig | .97 / .93 / .90 | .86 / .90 / .90 | .92 / .92 / .90 |
+| scr-where | .91 / .81 / .85 | **.96 / .94 / .97** | .94 / .88 / .91 |
+| scr-add | .94 / .91 / .91 | .86 / .88 / .86 | .90 / .90 / .89 |
+Context at 32: qa .74 (.92 :cf), cloze .79. scr-where memory/context at 32 people: qa 1.27, cloze 1.02.
+
+Per relation (memory), 8 / 32 / 128:
+| cell | scr-ambig | scr-where | scr-add |
+|---|---|---|---|
+| qa employer | .62 / .81 / .74 | **1.00 / 1.00 / 1.00** | .88 / 1.00 / .96 |
+| qa city | .78 / .69 / .78 | **.96 / .97 / .91** | .63 / .59 / .48 |
+| cloze city ("grew up in") | **1.00 / .74 / .85** | .69 / .47 / .54 | .69 / .53 / .65 |
+| cloze year | .87 / .96 / .80 | 1.00 / 1.00 / 1.00 | 1.00 / .96 / .94 |
+| cloze job | 1.00 / .94 / 1.00 | 1.00 / .44 / .80 | 1.00 / .94 / 1.00 |
+(Cells are small: cloze city has 19–26 items per point, so ±1 item ≈ ±.04–.05.)
+
+Readout:
+- The "Where" questions fix qa employer completely (→ 1.00 at every size) and also lift qa city by about +.2: the old
+  confusion went both ways (employer read as city and city read as employer). D25's read-side diagnosis is confirmed.
+- But cloze city drops back by about .3 and cloze year goes to 1.00. City and year trade off: the held-out cloze cue
+  "{n} grew up in" now falls toward year. The fix moved the boundary between "in"-cued values, it did not remove it.
+- The additive write does NOT help cloze city (.69/.53/.65 vs .69/.47/.54 for delta) and it breaks qa city (.48 at 128;
+  e.g. "In which city was {n} born?" → "1910"). With no erase term, the stored city sits on top of the year (key
+  cosine ~.66) and every filler token the gate lets through, and the read can no longer tell them apart. Negative result:
+  the order-independent write costs more in crosstalk than it saves in erasure. Delta stays.
+- So in this config the remaining cloze-city error is no longer explained by write order: removing erasure fixes nothing.
+  It is most likely a read/cue problem for the one held-out template "grew up in". To check: the erase diagnostic on
+  runs/scr-where/graft.pt (oracle vs real for cloze city). If the oracle is high and real is low, it is the read.
+
+### 2026-11-20 — Erase diagnostic on scr-where (runs/erase-where)
+Same protocol as erase-ambig, graft runs/scr-where/graft.pt, 5 episodes at 8 / 32 / 128 people.
+
+| | 8 | 32 | 128 |
+|---|---|---|---|
+| city oracle | .95 | .98 | .98 |
+| city oracle, sibling written after / before | .90 / 1.00 | .99 / .98 | .97 / .99 |
+| city real cloze ("grew up in") | .74 | .60 | .58 |
+| city real qa | .96 | .91 | .80 |
+| year oracle | .85 | .83 | .82 |
+| year oracle, sibling written after / before | .76 / .95 | .77 / .89 | .73 / .93 |
+| year real cloze / qa | 1.00 / .98 | 1.00 / 1.00 | 1.00 / 1.00 |
+| employer oracle / real qa | 1.00 / .92 | .99 / 1.00 | 1.00 / .97 |
+
+Readout:
+- City is now STORED almost perfectly (.95–.98) and no longer depends on write order. In this graft the city write wins
+  the city/year collision: oracle year errors go to city (97 of 640 at 128 people).
+- Held-out cloze city is a pure READ failure: stored .98, read back .58–.74. When it is wrong, the query reads YEAR, and
+  usually at all three read layers at once (year,year,year: 5 / 7 / 9 questions at 8 / 32 / 128). qa city reads are mostly
+  right; their few errors are mixed.
+- Year: the oracle is .82 but real reads are 1.00. The real year query still retrieves the year even when the year key's own
+  slot was partly overwritten by the city write. So real-query accuracy is not bounded by the oracle in the way we
+  assumed; the read uses more than the one stored key.
+- This explains scr-add: removing erasure could not help cloze city, because cloze city was never being erased here.
+- Diagnosis: the held-out prompt "{n} grew up in" is mapped to the year query. Training has no "grew up"-style city prompt
+  apart from "spent their childhood in" and "was born and raised in"; the "Where" questions shifted the query boundary so
+  this prompt now lands on the year side.
+
+Options (cheap first):
+1. More train city prompts about upbringing and home, kept disjoint from the test prompts ("was raised in", "spent their
+   early years in", "calls {x} their hometown", "is from"), plus year prompts with explicit year wording, so "in" alone
+   stops deciding the relation.
+2. A read that lets the frozen LM decide: read the top-2 relation candidates and inject both, so the base model's own prior
+   ("grew up in" → a place) picks between city and year. A larger change; only if (1) does not close the gap.
+
+### 2026-11-20 — Upbringing / hometown city prompts (code, not yet run)
+- `--upbring` (world.UPBRING_DOC, `upbring_templates()`), used on top of `--ambig-templates --where-qs`. TRAIN only.
+  - city (7): "was raised in", "spent their early years in", "was brought up in", "calls {x} their hometown", "is
+    originally from", "'s hometown is", "As a child, {n} lived in".
+  - year (4), naming the year: "'s birth year was", "was born during the year", "The calendar year of {n}'s birth is",
+    "was born in the year of".
+- Asserted disjoint from every relation's test templates, both as full templates and as cloze prefixes (so no train cloze
+  prompt equals a test cloze prompt such as "{n} grew up in"). Checked locally: test episodes byte-identical with and
+  without the flag; all 11 templates appear in train episodes; "grew up in" never appears in train.
+- Train city templates 13 → 20, year 11 → 15.
+Planned screen: scr-upbring = scr-where config + `--upbring`. Target: cloze city back to ≥ .85 at all sizes while keeping
+scr-where's qa (employer 1.00, city ≥ .9) and cloze year. Then the erase diagnostic again if city is still low.
+
+### 2026-11-20 — scr-upbring: VM lost before download (partial result)
+The Colab VM disappeared (DNS failure, then `colab ls`: no sessions) during the 128-person eval, before the results were
+downloaded. graft.pt, results.json and the 128 numbers are lost. Partial numbers read from the live log at 8 / 32 people
+(memory, strict):
+- cloze city .65 / .58 (scr-where .69 / .47), cloze year 1.00 / 1.00, qa employer 1.00 / .95, qa city .96 / .86;
+  qa .94 / .94, cloze .90 / .86.
+- Within noise, the upbringing prompts do not fix cloze city (19–26 items per cell). Provisional: paraphrase coverage is
+  not the lever; the cloze query at the final "in" barely encodes which relation is asked.
+Also: the waiter treated a colab connection-error message as "finished" (it only tested that grep's output was not "0").
+Waiters must test for a numeric count > 0.
+
+### 2026-11-20 — scr-upbring rerun (runs/scr-upbring)
+Same config as the lost run (scr-where + `--upbring`), fresh T4. Passes the bar (cloze@32 1.04, qa@32 1.18, cloze@128 1.34,
+qa@128 1.40). Generic loss is unchanged. The final graft and results were downloaded (the early graft the waiter grabbed at
+poll 3 was a checkpoint; it was overwritten by the final one).
+
+Memory (strict), 8 / 32 / 128:
+| cell | scr-ambig | scr-where | scr-upbring |
+|---|---|---|---|
+| cloze | .97 / .93 / .90 | .91 / .81 / .85 | .89 / .91 / .86 |
+| qa | .86 / .90 / .90 | .96 / .94 / .97 | .86 / .90 / .90 |
+| cloze city | 1.00 / .74 / .85 | .69 / .47 / .54 | .65 / .63 / .58 |
+| cloze year | .87 / .96 / .80 | 1.00 / 1.00 / 1.00 | .96 / .96 / .97 |
+| qa city | .78 / .69 / .78 | .96 / .97 / .91 | .59 / .72 / .65 |
+| qa employer | .62 / .81 / .74 | 1.00 / 1.00 / 1.00 | 1.00 / .95 / 1.00 |
+
+Readout:
+- The upbringing prompts do not fix cloze city (.58–.65, against scr-where's .47–.69). Negative result.
+- qa city falls back to scr-ambig's level (.59–.72). qa employer stays fixed.
+- RUN-TO-RUN NOISE: the lost run (same code, same seed, same flags) gave qa city .96 / .86 at 8 / 32; this rerun gives
+  .59 / .72. Training is not deterministic on the GPU, and on cells of ~20–30 items the spread between two runs of the
+  same config reaches ~.3. Several earlier single-run conclusions about one relation cell (D24–D26) were within this
+  spread. Totals over all relations (n=125 per kind) move less (qa .94 vs .86 at 8).
+- Consequence for method: one run per config is not enough to compare per-relation cells. From now on, decisions about
+  a single cell need ≥ 2 training seeds and more eval episodes (`--eval-eps` 20 instead of the screen's 5), or must be based
+  on the erase diagnostic's larger fact counts (160–640 facts per relation).
+
+### 2026-11-20 — Top-K candidate read (code, not yet run)
+Motivation (D27): cloze city is stored (oracle .98) but the query at the final "in" of "{n} grew up in" reads the year.
+The frozen model already knows "grew up in" → a place; the single memory read decides before it can use that.
+
+- `--n-cand K` (bb2/slots.py SlotRead): each read layer has K candidate memory queries (q projects to K·d_q). Each
+  candidate reads the person block, and its readout becomes one extra key/value slot. The pretrained attention scores the
+  K slots and the context in ONE softmax: out = w_ctx·o_ctx + Σ_k w_k·v_k, so the frozen query (which carries "a place
+  comes next") chooses among the candidates. K=1 is exactly the old read (same code path).
+- Retrieval loss with K>1 (train.retrieval_loss): multiple-choice learning, min over candidates of the InfoNCE loss + 0.05 ×
+  the mean. Only the best candidate is pulled to the answer, so on cues that are ambiguous in TRAINING (the shared
+  ambig templates such as "first opened their eyes in", used for both city and year) the candidates can split between
+  relations instead of averaging them. The mean term keeps every candidate trained.
+- Erase diagnostic with K>1: the "real" read per layer is the candidate with the largest attention weight (mean over
+  heads); `any_ok:{kind}` reports whether ANY candidate read the right relation, i.e. the ceiling a perfect chooser reaches.
+- Local CPU test (scratchpad tests/test_topk.py, fake Qwen attention): two identical candidates == one candidate with
+  bias + ln 2 (max diff 1.6e-7); rows with no matched name get exactly the context-only output; gradients reach both
+  candidate queries through the attention path and through retrieval_loss; MCL loss with identical candidates = 1.05 ×
+  the single loss.
+- Cost: K× the recall and slot projections at 3 layers; negligible next to the 0.8B core.
+Planned screen: scr-top2 = scr-where config + `--n-cand 2`, then the erase diagnostic on its graft. Read: real_ok vs any_ok
+for cloze city. If any_ok is high but real_ok is low, the candidates are right and the chooser is the problem; if any_ok is
+low too, the candidates did not split. Given D28, run 2 seeds before concluding on one cell.
+
+### 2026-11-21 — scr-top2, seeds 0 and 1 (runs/scr-top2-s0, runs/scr-top2-s1)
+scr-where config + `--n-cand 2`, two training seeds, one T4 each. Both pass the bar. Generic loss is unchanged. Training
+looks normal (ret .006 at step 800 on both, wgate ~.19).
+
+Memory (strict), 8 / 32 / 128:
+| cell | scr-where (s0) | top2 s0 | top2 s1 |
+|---|---|---|---|
+| all_single | .94 / .88 / .91 | .94 / .92 / .90 | .88 / .89 / .87 |
+| cloze | .91 / .81 / .85 | .92 / .89 / .85 | .94 / .90 / .88 |
+| qa | .96 / .94 / .97 | .95 / .96 / .95 | .82 / .87 / .86 |
+| cloze city | .69 / .47 / .54 | .62 / .37 / .46 | **.92 / .89 / .81** |
+| cloze year | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / .91 | .87 / .78 / .86 |
+| qa city | .96 / .97 / .91 | .93 / .83 / .78 | .67 / .79 / .61 |
+| qa employer | 1.00 / 1.00 / 1.00 | .96 / 1.00 / .96 | .73 / .95 / 1.00 |
+| qa street | .86 / .74 / .93 | .93 / 1.00 / 1.00 | .83 / .61 / .75 |
+
+Readout:
+- The two seeds of one config land on OPPOSITE sides of the city/year trade-off. Seed 0 looks like scr-where (cloze city
+  low, year 1.00, qa strong). Seed 1 looks like scr-ambig (cloze city .81–.92, but cloze year and qa city lower).
+- Across every run so far (ambig, where, upbring, top2 ×2) the same seesaw appears: when held-out cloze city is high,
+  cloze year and/or qa city are lower, and the reverse. Totals stay in a narrow band (all_single .87–.94). Which side a
+  run lands on depends on the seed at least as much as on the change being tested.
+- So the top-2 read does not systematically fix cloze city. With 2 seeds: mean cloze city .77 / .63 / .64, against a
+  single scr-where run at .69 / .47 / .54. That is not distinguishable with this noise.
+- What is not known yet: whether the two candidates split by relation at all. If they do (any_ok high) and the attention
+  chooses wrong, the read is fine and the chooser is the problem; if they do not, MCL did not create diversity. The erase
+  diagnostic on both grafts answers this (any_ok:cloze for city).
+- Methodological point for the paper: these held-out-template cells sit on a trade-off whose side is set by training
+  noise. A fix has to move BOTH sides (city and year high in the same run), and that must hold over seeds.
+
+### 2026-11-23 — Erase diagnostic on both top-2 grafts (runs/erase-top2-s0, runs/erase-top2-s1)
+Same protocol (5 episodes at 8 / 32 / 128). With K=2 the diagnostic records, per read layer, what each candidate reads
+and the attention weight on each; `real` = the candidate with the larger weight, `any` = either candidate right.
+
+| | s0: 8 / 32 / 128 | s1: 8 / 32 / 128 |
+|---|---|---|
+| city oracle | 1.00 / .98 / .98 | 1.00 / .99 / .99 |
+| cloze city, real | .72 / .68 / .69 | .91 / .81 / .81 |
+| cloze city, ANY candidate | **.97 / .98 / .97** | **1.00 / .98 / .99** |
+| cloze year, real | .84 / .77 / .85 | .86 / .80 / .83 |
+| cloze year, ANY candidate | **1.00 / 1.00 / .99** | **.99 / .94 / .96** |
+| qa city, real / any | .80 / .84 / .73 — .95 / .97 / .90 | .77 / .74 / .61 — .84 / .84 / .71 |
+
+Readout:
+- The candidates DO split by relation. For cloze city questions the pair read is (city, year) in 115 of 213 layer-reads
+  (s0) and 76 of 213 (s1); for cloze year questions (city, year) in 94 / 101 of ~240. So MCL created the diversity it was
+  meant to create, exactly on the city/year confusion.
+- A perfect chooser would give cloze city .97–.99 AND cloze year .94–1.00 in the SAME run, on BOTH seeds: the D29 success
+  criterion is reachable by the read itself.
+- The chooser is the problem. When the two candidates disagree and one is right, the attention picks the right one 213 of
+  371 times (.57, s0) and 184 of 361 (.51, s1): chance. The memory slots also get little mass (mean weight .02 per slot).
+  The frozen attention query does not separate "a place comes next" from "a year comes next" in the slot-key subspace,
+  and the qa loss alone did not teach wk to expose that.
+- This also explains the seed seesaw: with a chance-level chooser, which side wins is decided by small training-noise
+  biases in the slot keys.
+
+Next: a chooser that uses the frozen LM's prior directly. For each candidate, decode its readout to the nearest value
+token, and score it by the base LM's own log-probability of that token at the query position (memory off). The base
+model does not know the person, but after "{n} grew up in" it puts far more mass on city names than on years. No new
+parameters, held-out templates are handled by the LM itself. It can be tested in the erase diagnostic on the existing
+grafts (eval-only, no training).
+
+### 2026-11-23 — LM-prior chooser, tested on both top-2 grafts (runs/lmchoose-s0, runs/lmchoose-s1)
+Erase diagnostic + chooser: per read layer, decode each candidate's readout to its nearest vocab token (full vocabulary,
+no access to the person's facts) and pick the candidate whose token the base model (memory off) rates most likely at the
+query position. `lm_ok` next to `real_ok` (attention's choice) and `any_ok` (either candidate).
+
+| | s0 cloze: real / any / LM | s1 cloze: real / any / LM |
+|---|---|---|
+| city @8 / 32 / 128 | .73 .99 **.45** / .67 .97 **.40** / .76 .91 **.51** | .87 1.00 **.67** / .77 1.00 **.49** / .78 1.00 **.59** |
+| year @8 / 32 / 128 | .88 1.00 1.00 / .75 1.00 1.00 / .83 .99 .99 | .83 .97 .97 / .75 .94 .94 / .84 .96 .96 |
+Other relations: the LM choice is about equal to the attention's choice (job, employer, street within a few points).
+When the candidates disagree and one is right, the LM chooser is right 165 / 373 (.44, s0) and 193 / 363 (.53, s1): no
+better than the attention.
+
+Why: the year always wins. Qwen's tokenizer splits " 1978" into " " + digits, so every year candidate decodes to the
+bare-space token " " (783 of 783 year candidates). The base model gives " " a log-prob of about −1.4 after the cloze city
+cue, while a specific city name gets about −9.4. Comparing one specific city against the generic year-start token is
+not a fair test of "place vs year": this is the surface-form competition problem (Holtzman et al., 2021, "Surface Form
+Competition: Why the Highest Probability Answer Isn't Always Right"), made extreme by digit tokenization.
+Side result: some candidate decodes to the exact answer token in .94–.95 of layer-reads, so the readouts are sharp.
+
+Fixes to try (eval-only again, no training):
+1. PMI scoring (Holtzman et al.'s domain-conditional PMI): score = log P(tok | prompt) − log P(tok | a neutral premise), so
+   tokens that are likely everywhere (" ") lose their advantage.
+2. Score the full value, not its first token: decode a candidate to its nearest stored VALUE STRING class by reading
+   2–4 tokens with teacher forcing ("1978" vs "Dakar"), and compare the LM's sequence log-probs (also length-normalized).
+3. Type-level mass: compare the LM's total probability on all city tokens vs all digit-start tokens (needs a type
+   lexicon, so less general).
+(1) is the cheapest and the standard answer in the literature.

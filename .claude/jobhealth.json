@@ -1,1 +1,1 @@
-{"proc": "python3? -m bb2", "logs": ["/content/*.out", "/content/bb/runs/*/train.log"], "done": "^BAR|ALLDONE"}
+{"proc": "python3?\\s+(-m\\s+(bb2|v3)|.*phase[0-9])", "logs": ["/content/*.log", "/content/*.out", "/content/bb/runs/*/train.log", "/content/v3/*.log"], "done": "PHASE[0-9]_DONE|ALLDONE|^BAR"}

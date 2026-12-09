@@ -1,0 +1,48 @@
+[
+  {
+    "model_id": "Qwen/Qwen3.5-0.8B",
+    "slug": "Qwen__Qwen3.5-0.8B__nothink",
+    "enable_thinking": false,
+    "max_new_tokens": 64,
+    "load_s": 24.29,
+    "n_query_pairs": 40,
+    "no_manual": {
+      "single_acc_strict": 0.0,
+      "single_acc_extracted": 0.0,
+      "pair_acc_strict": 0.0,
+      "mean_latency_ms": 625.74
+    },
+    "in_context_single": {
+      "pair_acc_strict": 0.0,
+      "single_acc_strict": 0.0,
+      "pair_acc_extracted": 0.0,
+      "single_acc_extracted": 0.0,
+      "mean_latency_ms": 1054.07,
+      "gate1_pass_strict": false,
+      "gate1_pass_extracted": false
+    }
+  },
+  {
+    "model_id": "Qwen/Qwen3.5-4B",
+    "slug": "Qwen__Qwen3.5-4B__nothink",
+    "enable_thinking": false,
+    "max_new_tokens": 64,
+    "load_s": 35.14,
+    "n_query_pairs": 40,
+    "no_manual": {
+      "single_acc_strict": 0.0,
+      "single_acc_extracted": 0.0,
+      "pair_acc_strict": 0.0,
+      "mean_latency_ms": 786.57
+    },
+    "in_context_single": {
+      "pair_acc_strict": 0.0,
+      "single_acc_strict": 0.025,
+      "pair_acc_extracted": 0.0,
+      "single_acc_extracted": 0.025,
+      "mean_latency_ms": 964.78,
+      "gate1_pass_strict": false,
+      "gate1_pass_extracted": false
+    }
+  }
+]

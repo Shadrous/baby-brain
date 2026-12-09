@@ -1,0 +1,86 @@
+[
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What is the occupation of Quiul Quiquira?\nA:",
+  "truth": " programmer",
+  "memory_gen": " programmer programmer programmer programmer programmer programmer programmer programmer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Faul Raraven grew up in",
+  "truth": " Split",
+  "memory_gen": " Split Splitchen Brewing Brewing Brewing Brewing "
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What does the best friend of Faul Raraven do for work?\nA:",
+  "truth": " programmer",
+  "memory_gen": " designer designer designer designer designer designer designer designer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: In which city was Zaven Bruraqui born?\nA:",
+  "truth": " Medan",
+  "memory_gen": " 1910 19"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: What is Martor Dorlogri's birthplace?\nA:",
+  "truth": " Turin",
+  "memory_gen": " Turin Works Works Works Works Works "
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "The firm that employs Quibru Yeltorka is",
+  "truth": " Sanderby Works",
+  "memory_gen": " Sanderby Works Works Works Works Works"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: In which city was the best friend of Quibru Yeltorka born?\nA:",
+  "truth": " Cusco",
+  "memory_gen": " Split Road Meadow Road Meadow Road Meadow Road"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: Which year was Nisza Sotoryel born in?\nA:",
+  "truth": " 1978",
+  "memory_gen": " 1978\nB:"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Ithmi Sobeldra live? Give the street.\nA:",
+  "truth": " Juniper Street",
+  "memory_gen": " 1enero Brewing Brewing Brewing Brewing"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Venke Vendraplu has a house on",
+  "truth": " Ember Road",
+  "memory_gen": " Ember Road in Lisbon, Lisbon, Lisbon"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Which company does the best friend of Niska Saloka work for?\nA:",
+  "truth": " Quillon Shipping",
+  "memory_gen": " Morrow Works Works Morrow Works Works Morrow Works"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Griplu Yellomi live? Give the street.\nA:",
+  "truth": " Lantern Close",
+  "memory_gen": " Lantern Close Lantern Close Lantern Close Lantern Close"
+ }
+]

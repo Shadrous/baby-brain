@@ -1,0 +1,1419 @@
+{
+  "library": [
+    {
+      "idx": 0,
+      "manual": "# Manual: `kestrel` CLI Tool\n\n`kestrel` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items ascending by value (smallest value first). Break equal-value ties using ascending alphabetical key order (a before z).\n4. Flag `-r`: When `-r` is passed, reverse the sort direction by value (tie-breaking rule stays unchanged).\n5. Option `--take K`: When `--take K` is passed, keep only the LAST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "queries": [
+        {
+          "answer": "y:5,z:5",
+          "cmd": "kestrel --min 4 --shift 2 -r --take 2",
+          "id": "dev_seq_kestrel_q0",
+          "input": "s:7,x:5,z:3,c:5,y:3",
+          "prompt": "Execute the command according to the manual for `kestrel`.\nCommand: `kestrel --min 4 --shift 2 -r --take 2`\nInput: `s:7,x:5,z:3,c:5,y:3`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "kestrel"
+        },
+        {
+          "answer": "w:7,q:5,m:3,a:1,g:1",
+          "cmd": "kestrel -r",
+          "id": "dev_seq_kestrel_q1",
+          "input": "m:3,g:1,a:1,w:7,q:5",
+          "prompt": "Execute the command according to the manual for `kestrel`.\nCommand: `kestrel -r`\nInput: `m:3,g:1,a:1,w:7,q:5`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "kestrel"
+        },
+        {
+          "answer": "e:3,m:3",
+          "cmd": "kestrel --shift 2 -r --take 2",
+          "id": "dev_seq_kestrel_q2",
+          "input": "c:3,e:1,t:3,k:7,m:1",
+          "prompt": "Execute the command according to the manual for `kestrel`.\nCommand: `kestrel --shift 2 -r --take 2`\nInput: `c:3,e:1,t:3,k:7,m:1`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "kestrel"
+        },
+        {
+          "answer": "y:4,z:4",
+          "cmd": "kestrel --shift 2 -r --take 2",
+          "id": "dev_seq_kestrel_q3",
+          "input": "d:7,z:2,m:4,y:2,c:5",
+          "prompt": "Execute the command according to the manual for `kestrel`.\nCommand: `kestrel --shift 2 -r --take 2`\nInput: `d:7,z:2,m:4,y:2,c:5`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "kestrel"
+        }
+      ],
+      "spec": {
+        "default_sort": "ASC",
+        "flag_r": "REVERSE_SORT",
+        "name": "kestrel",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "tool": "kestrel"
+    },
+    {
+      "idx": 1,
+      "manual": "# Manual: `marrow` CLI Tool\n\n`marrow` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using ascending alphabetical key order (a before z).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the LAST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "queries": [
+        {
+          "answer": "s:9,h:8,b:6",
+          "cmd": "marrow --min 4 --shift 2 -r",
+          "id": "dev_seq_marrow_q0",
+          "input": "s:7,h:6,r:1,b:4,p:6",
+          "prompt": "Execute the command according to the manual for `marrow`.\nCommand: `marrow --min 4 --shift 2 -r`\nInput: `s:7,h:6,r:1,b:4,p:6`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "marrow"
+        },
+        {
+          "answer": "s:6,r:5,e:3",
+          "cmd": "marrow --shift 1 --take 3",
+          "id": "dev_seq_marrow_q1",
+          "input": "a:7,e:2,r:4,s:5",
+          "prompt": "Execute the command according to the manual for `marrow`.\nCommand: `marrow --shift 1 --take 3`\nInput: `a:7,e:2,r:4,s:5`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "marrow"
+        },
+        {
+          "answer": "b:6,h:4",
+          "cmd": "marrow --shift 2 -r",
+          "id": "dev_seq_marrow_q2",
+          "input": "n:4,b:4,h:2,x:4",
+          "prompt": "Execute the command according to the manual for `marrow`.\nCommand: `marrow --shift 2 -r`\nInput: `n:4,b:4,h:2,x:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "marrow"
+        },
+        {
+          "answer": "b:6,k:5",
+          "cmd": "marrow --min 3 --shift 1 -r --take 2",
+          "id": "dev_seq_marrow_q3",
+          "input": "m:4,r:4,k:4,b:5",
+          "prompt": "Execute the command according to the manual for `marrow`.\nCommand: `marrow --min 3 --shift 1 -r --take 2`\nInput: `m:4,r:4,k:4,b:5`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "marrow"
+        }
+      ],
+      "spec": {
+        "default_sort": "DESC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "marrow",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "tool": "marrow"
+    },
+    {
+      "idx": 2,
+      "manual": "# Manual: `tallow` CLI Tool\n\n`tallow` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--min M` (keep items with value >= M).\n2. Then apply `--shift S` (add S to each remaining item's value).\n3. Sort all remaining items ascending by value (smallest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the LAST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "queries": [
+        {
+          "answer": "z:3,d:7",
+          "cmd": "tallow --shift 1 -r --take 3",
+          "id": "dev_seq_tallow_q0",
+          "input": "d:6,z:2,e:2,p:2,m:2",
+          "prompt": "Execute the command according to the manual for `tallow`.\nCommand: `tallow --shift 1 -r --take 3`\nInput: `d:6,z:2,e:2,p:2,m:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "tallow"
+        },
+        {
+          "answer": "m:3,x:5,r:7,h:7",
+          "cmd": "tallow --min 3",
+          "id": "dev_seq_tallow_q1",
+          "input": "x:5,r:7,h:7,b:1,m:3",
+          "prompt": "Execute the command according to the manual for `tallow`.\nCommand: `tallow --min 3`\nInput: `x:5,r:7,h:7,b:1,m:3`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "tallow"
+        },
+        {
+          "answer": "f:5",
+          "cmd": "tallow --min 4 --shift 1 -r",
+          "id": "dev_seq_tallow_q2",
+          "input": "c:3,p:1,g:3,f:4,x:2",
+          "prompt": "Execute the command according to the manual for `tallow`.\nCommand: `tallow --min 4 --shift 1 -r`\nInput: `c:3,p:1,g:3,f:4,x:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "tallow"
+        },
+        {
+          "answer": "d:5,m:6",
+          "cmd": "tallow --shift 1 -r --take 2",
+          "id": "dev_seq_tallow_q3",
+          "input": "k:5,b:5,d:4,e:3,m:5",
+          "prompt": "Execute the command according to the manual for `tallow`.\nCommand: `tallow --shift 1 -r --take 2`\nInput: `k:5,b:5,d:4,e:3,m:5`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "tallow"
+        }
+      ],
+      "spec": {
+        "default_sort": "ASC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "tallow",
+        "pipe_order": "FILTER_BEFORE_SHIFT",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "tool": "tallow"
+    },
+    {
+      "idx": 3,
+      "manual": "# Manual: `verbena` CLI Tool\n\n`verbena` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "queries": [
+        {
+          "answer": "s:7,g:7",
+          "cmd": "verbena --min 4 --take 2",
+          "id": "dev_seq_verbena_q0",
+          "input": "g:7,s:7,h:6,y:1",
+          "prompt": "Execute the command according to the manual for `verbena`.\nCommand: `verbena --min 4 --take 2`\nInput: `g:7,s:7,h:6,y:1`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "verbena"
+        },
+        {
+          "answer": "x:9,f:9",
+          "cmd": "verbena --min 4 --shift 2 --take 2",
+          "id": "dev_seq_verbena_q1",
+          "input": "f:7,y:4,x:7,p:1",
+          "prompt": "Execute the command according to the manual for `verbena`.\nCommand: `verbena --min 4 --shift 2 --take 2`\nInput: `f:7,y:4,x:7,p:1`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "verbena"
+        },
+        {
+          "answer": "q:8,m:6,y:5",
+          "cmd": "verbena --shift 1 -r --take 3",
+          "id": "dev_seq_verbena_q2",
+          "input": "y:4,q:7,d:5,m:5,h:4",
+          "prompt": "Execute the command according to the manual for `verbena`.\nCommand: `verbena --shift 1 -r --take 3`\nInput: `y:4,q:7,d:5,m:5,h:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "verbena"
+        },
+        {
+          "answer": "w:7,g:4",
+          "cmd": "verbena --min 3 --shift 1 --take 2",
+          "id": "dev_seq_verbena_q3",
+          "input": "w:6,q:1,r:2,g:3",
+          "prompt": "Execute the command according to the manual for `verbena`.\nCommand: `verbena --min 3 --shift 1 --take 2`\nInput: `w:6,q:1,r:2,g:3`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "verbena"
+        }
+      ],
+      "spec": {
+        "default_sort": "DESC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "verbena",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "tool": "verbena"
+    },
+    {
+      "idx": 4,
+      "manual": "# Manual: `burlap` CLI Tool\n\n`burlap` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using ascending alphabetical key order (a before z).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "queries": [
+        {
+          "answer": "d:7,f:6",
+          "cmd": "burlap -r --take 2",
+          "id": "dev_seq_burlap_q0",
+          "input": "d:7,t:2,x:5,w:6,f:6",
+          "prompt": "Execute the command according to the manual for `burlap`.\nCommand: `burlap -r --take 2`\nInput: `d:7,t:2,x:5,w:6,f:6`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "burlap"
+        },
+        {
+          "answer": "y:8,c:7,k:6",
+          "cmd": "burlap --min 4 --shift 1 --take 3",
+          "id": "dev_seq_burlap_q1",
+          "input": "y:7,w:3,k:5,e:1,c:6",
+          "prompt": "Execute the command according to the manual for `burlap`.\nCommand: `burlap --min 4 --shift 1 --take 3`\nInput: `y:7,w:3,k:5,e:1,c:6`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "burlap"
+        },
+        {
+          "answer": "s:9,c:6,e:5",
+          "cmd": "burlap --min 5 --shift 2 -r --take 3",
+          "id": "dev_seq_burlap_q2",
+          "input": "g:1,r:4,e:3,c:4,s:7",
+          "prompt": "Execute the command according to the manual for `burlap`.\nCommand: `burlap --min 5 --shift 2 -r --take 3`\nInput: `g:1,r:4,e:3,c:4,s:7`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "burlap"
+        },
+        {
+          "answer": "y:8,t:6,h:4",
+          "cmd": "burlap --min 4 --shift 2 -r",
+          "id": "dev_seq_burlap_q3",
+          "input": "h:2,q:1,y:6,t:4",
+          "prompt": "Execute the command according to the manual for `burlap`.\nCommand: `burlap --min 4 --shift 2 -r`\nInput: `h:2,q:1,y:6,t:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "burlap"
+        }
+      ],
+      "spec": {
+        "default_sort": "DESC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "burlap",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "tool": "burlap"
+    },
+    {
+      "idx": 5,
+      "manual": "# Manual: `cinder` CLI Tool\n\n`cinder` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items ascending by value (smallest value first). Break equal-value ties using ascending alphabetical key order (a before z).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the LAST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "queries": [
+        {
+          "answer": "c:3,e:3,n:3,a:5",
+          "cmd": "cinder --min 3 --shift 1",
+          "id": "dev_seq_cinder_q0",
+          "input": "n:2,c:2,a:4,e:2",
+          "prompt": "Execute the command according to the manual for `cinder`.\nCommand: `cinder --min 3 --shift 1`\nInput: `n:2,c:2,a:4,e:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "cinder"
+        },
+        {
+          "answer": "e:8,p:8",
+          "cmd": "cinder --min 5 --shift 2 --take 2",
+          "id": "dev_seq_cinder_q1",
+          "input": "p:6,e:6,m:1,t:5",
+          "prompt": "Execute the command according to the manual for `cinder`.\nCommand: `cinder --min 5 --shift 2 --take 2`\nInput: `p:6,e:6,m:1,t:5`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "cinder"
+        },
+        {
+          "answer": "k:9,n:9",
+          "cmd": "cinder --shift 2 --take 2",
+          "id": "dev_seq_cinder_q2",
+          "input": "k:7,q:4,n:7,c:4",
+          "prompt": "Execute the command according to the manual for `cinder`.\nCommand: `cinder --shift 2 --take 2`\nInput: `k:7,q:4,n:7,c:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "cinder"
+        },
+        {
+          "answer": "m:5,b:7,e:9",
+          "cmd": "cinder --shift 2 -r --take 3",
+          "id": "dev_seq_cinder_q3",
+          "input": "m:3,e:7,b:5,z:3,r:7",
+          "prompt": "Execute the command according to the manual for `cinder`.\nCommand: `cinder --shift 2 -r --take 3`\nInput: `m:3,e:7,b:5,z:3,r:7`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "cinder"
+        }
+      ],
+      "spec": {
+        "default_sort": "ASC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "cinder",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "tool": "cinder"
+    },
+    {
+      "idx": 6,
+      "manual": "# Manual: `sorrel` CLI Tool\n\n`sorrel` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items ascending by value (smallest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "queries": [
+        {
+          "answer": "s:3,p:5",
+          "cmd": "sorrel --shift 1 -r --take 2",
+          "id": "dev_seq_sorrel_q0",
+          "input": "g:2,a:4,p:4,s:2",
+          "prompt": "Execute the command according to the manual for `sorrel`.\nCommand: `sorrel --shift 1 -r --take 2`\nInput: `g:2,a:4,p:4,s:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "sorrel"
+        },
+        {
+          "answer": "f:2,b:4",
+          "cmd": "sorrel -r --take 2",
+          "id": "dev_seq_sorrel_q1",
+          "input": "d:7,s:7,b:4,f:2,m:6",
+          "prompt": "Execute the command according to the manual for `sorrel`.\nCommand: `sorrel -r --take 2`\nInput: `d:7,s:7,b:4,f:2,m:6`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "sorrel"
+        },
+        {
+          "answer": "e:3,f:4",
+          "cmd": "sorrel --shift 1 -r --take 2",
+          "id": "dev_seq_sorrel_q2",
+          "input": "b:3,e:2,g:4,f:3",
+          "prompt": "Execute the command according to the manual for `sorrel`.\nCommand: `sorrel --shift 1 -r --take 2`\nInput: `b:3,e:2,g:4,f:3`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "sorrel"
+        },
+        {
+          "answer": "x:4,m:6",
+          "cmd": "sorrel --min 3 -r --take 3",
+          "id": "dev_seq_sorrel_q3",
+          "input": "t:2,m:6,x:4,e:4",
+          "prompt": "Execute the command according to the manual for `sorrel`.\nCommand: `sorrel --min 3 -r --take 3`\nInput: `t:2,m:6,x:4,e:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "sorrel"
+        }
+      ],
+      "spec": {
+        "default_sort": "ASC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "sorrel",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "tool": "sorrel"
+    },
+    {
+      "idx": 7,
+      "manual": "# Manual: `wicker` CLI Tool\n\n`wicker` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items ascending by value (smallest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the LAST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "queries": [
+        {
+          "answer": "z:5,s:5,f:6,b:8",
+          "cmd": "wicker --min 5 --shift 2",
+          "id": "dev_seq_wicker_q0",
+          "input": "b:6,f:4,s:3,z:3,g:2",
+          "prompt": "Execute the command according to the manual for `wicker`.\nCommand: `wicker --min 5 --shift 2`\nInput: `b:6,f:4,s:3,z:3,g:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "wicker"
+        },
+        {
+          "answer": "b:6,p:7",
+          "cmd": "wicker --shift 2 -r",
+          "id": "dev_seq_wicker_q1",
+          "input": "g:5,b:4,p:5,a:5",
+          "prompt": "Execute the command according to the manual for `wicker`.\nCommand: `wicker --shift 2 -r`\nInput: `g:5,b:4,p:5,a:5`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "wicker"
+        },
+        {
+          "answer": "c:4,r:5",
+          "cmd": "wicker --min 3 --shift 1 -r --take 2",
+          "id": "dev_seq_wicker_q2",
+          "input": "q:4,g:4,a:2,r:4,c:3",
+          "prompt": "Execute the command according to the manual for `wicker`.\nCommand: `wicker --min 3 --shift 1 -r --take 2`\nInput: `q:4,g:4,a:2,r:4,c:3`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "wicker"
+        },
+        {
+          "answer": "s:8,c:9",
+          "cmd": "wicker --min 3 --shift 2 --take 2",
+          "id": "dev_seq_wicker_q3",
+          "input": "r:4,q:4,c:7,s:6",
+          "prompt": "Execute the command according to the manual for `wicker`.\nCommand: `wicker --min 3 --shift 2 --take 2`\nInput: `r:4,q:4,c:7,s:6`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "wicker"
+        }
+      ],
+      "spec": {
+        "default_sort": "ASC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "wicker",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "tool": "wicker"
+    }
+  ],
+  "pairs": [
+    {
+      "flipped_axes": [
+        "flag_r",
+        "tie_break",
+        "default_sort"
+      ],
+      "manual_a": "# Manual: `kestrel` CLI Tool\n\n`kestrel` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, reverse the sort direction by value (tie-breaking rule stays unchanged).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "manual_b": "# Manual: `kestrel` CLI Tool\n\n`kestrel` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items ascending by value (smallest value first). Break equal-value ties using ascending alphabetical key order (a before z).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "pair_id": "dev_pair_0",
+      "queries": [
+        {
+          "ans_a": "t:6,h:6",
+          "ans_b": "h:6",
+          "cmd": "kestrel --min 6 -r --take 2",
+          "id": "dev_p0_q0",
+          "input": "h:6,p:3,t:6,g:2",
+          "prompt": "Execute the command according to the manual for `kestrel`.\nCommand: `kestrel --min 6 -r --take 2`\nInput: `h:6,p:3,t:6,g:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "kestrel"
+        },
+        {
+          "ans_a": "s:6,f:6",
+          "ans_b": "f:6",
+          "cmd": "kestrel --min 5 -r --take 3",
+          "id": "dev_p0_q1",
+          "input": "x:1,s:6,g:3,f:6",
+          "prompt": "Execute the command according to the manual for `kestrel`.\nCommand: `kestrel --min 5 -r --take 3`\nInput: `x:1,s:6,g:3,f:6`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "kestrel"
+        },
+        {
+          "ans_a": "q:8,m:8",
+          "ans_b": "m:8",
+          "cmd": "kestrel --min 6 --shift 2 -r --take 2",
+          "id": "dev_p0_q2",
+          "input": "g:2,m:6,q:6,n:3",
+          "prompt": "Execute the command according to the manual for `kestrel`.\nCommand: `kestrel --min 6 --shift 2 -r --take 2`\nInput: `g:2,m:6,q:6,n:3`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "kestrel"
+        },
+        {
+          "ans_a": "s:3,e:5,c:5,h:9",
+          "ans_b": "s:3,c:5,h:9",
+          "cmd": "kestrel --shift 2 -r",
+          "id": "dev_p0_q3",
+          "input": "e:3,s:1,c:3,h:7",
+          "prompt": "Execute the command according to the manual for `kestrel`.\nCommand: `kestrel --shift 2 -r`\nInput: `e:3,s:1,c:3,h:7`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "kestrel"
+        }
+      ],
+      "spec_a": {
+        "default_sort": "DESC",
+        "flag_r": "REVERSE_SORT",
+        "name": "kestrel",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "spec_b": {
+        "default_sort": "ASC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "kestrel",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "tool": "kestrel"
+    },
+    {
+      "flipped_axes": [
+        "default_sort",
+        "flag_r",
+        "slice_end"
+      ],
+      "manual_a": "# Manual: `marrow` CLI Tool\n\n`marrow` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "manual_b": "# Manual: `marrow` CLI Tool\n\n`marrow` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items ascending by value (smallest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, reverse the sort direction by value (tie-breaking rule stays unchanged).\n5. Option `--take K`: When `--take K` is passed, keep only the LAST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "pair_id": "dev_pair_1",
+      "queries": [
+        {
+          "ans_a": "f:5,n:4",
+          "ans_b": "r:1,m:1",
+          "cmd": "marrow -r --take 2",
+          "id": "dev_p1_q0",
+          "input": "m:1,r:1,n:4,a:4,f:5",
+          "prompt": "Execute the command according to the manual for `marrow`.\nCommand: `marrow -r --take 2`\nInput: `m:1,r:1,n:4,a:4,f:5`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "marrow"
+        },
+        {
+          "ans_a": "n:3,z:2",
+          "ans_b": "z:2,d:2",
+          "cmd": "marrow --shift 1 -r --take 2",
+          "id": "dev_p1_q1",
+          "input": "g:2,z:1,d:1,n:2",
+          "prompt": "Execute the command according to the manual for `marrow`.\nCommand: `marrow --shift 1 -r --take 2`\nInput: `g:2,z:1,d:1,n:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "marrow"
+        },
+        {
+          "ans_a": "t:8,w:5,f:2",
+          "ans_b": "w:5,k:5,f:2",
+          "cmd": "marrow --shift 1 -r --take 3",
+          "id": "dev_p1_q2",
+          "input": "t:7,f:1,k:4,w:4",
+          "prompt": "Execute the command according to the manual for `marrow`.\nCommand: `marrow --shift 1 -r --take 3`\nInput: `t:7,f:1,k:4,w:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "marrow"
+        },
+        {
+          "ans_a": "s:9,t:5,q:4",
+          "ans_b": "t:5,q:4,f:4",
+          "cmd": "marrow --shift 2 -r --take 3",
+          "id": "dev_p1_q3",
+          "input": "e:7,s:7,q:2,f:2,t:3",
+          "prompt": "Execute the command according to the manual for `marrow`.\nCommand: `marrow --shift 2 -r --take 3`\nInput: `e:7,s:7,q:2,f:2,t:3`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "marrow"
+        }
+      ],
+      "spec_a": {
+        "default_sort": "DESC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "marrow",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "spec_b": {
+        "default_sort": "ASC",
+        "flag_r": "REVERSE_SORT",
+        "name": "marrow",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "tool": "marrow"
+    },
+    {
+      "flipped_axes": [
+        "pipe_order",
+        "default_sort"
+      ],
+      "manual_a": "# Manual: `tallow` CLI Tool\n\n`tallow` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--min M` (keep items with value >= M).\n2. Then apply `--shift S` (add S to each remaining item's value).\n3. Sort all remaining items ascending by value (smallest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, reverse the sort direction by value (tie-breaking rule stays unchanged).\n5. Option `--take K`: When `--take K` is passed, keep only the LAST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "manual_b": "# Manual: `tallow` CLI Tool\n\n`tallow` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, reverse the sort direction by value (tie-breaking rule stays unchanged).\n5. Option `--take K`: When `--take K` is passed, keep only the LAST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "pair_id": "dev_pair_2",
+      "queries": [
+        {
+          "ans_a": "g:8,c:8,s:7,h:7,m:6",
+          "ans_b": "m:6,s:7,h:7,g:8,c:8",
+          "cmd": "tallow --min 4 --shift 1 -r",
+          "id": "dev_p2_q0",
+          "input": "s:6,m:5,g:7,h:6,c:7",
+          "prompt": "Execute the command according to the manual for `tallow`.\nCommand: `tallow --min 4 --shift 1 -r`\nInput: `s:6,m:5,g:7,h:6,c:7`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "tallow"
+        },
+        {
+          "ans_a": "w:8",
+          "ans_b": "h:6,w:8",
+          "cmd": "tallow --min 6 --shift 2 -r --take 2",
+          "id": "dev_p2_q1",
+          "input": "h:4,s:3,w:6,z:3",
+          "prompt": "Execute the command according to the manual for `tallow`.\nCommand: `tallow --min 6 --shift 2 -r --take 2`\nInput: `h:4,s:3,w:6,z:3`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "tallow"
+        },
+        {
+          "ans_a": "t:5,e:5,w:7",
+          "ans_b": "t:5,e:5,p:3",
+          "cmd": "tallow --min 3 --shift 1 --take 3",
+          "id": "dev_p2_q2",
+          "input": "w:6,a:1,t:4,e:4,p:2",
+          "prompt": "Execute the command according to the manual for `tallow`.\nCommand: `tallow --min 3 --shift 1 --take 3`\nInput: `w:6,a:1,t:4,e:4,p:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "tallow"
+        },
+        {
+          "ans_a": "p:7,z:5,b:5",
+          "ans_b": "b:5,p:7,t:8",
+          "cmd": "tallow --min 4 --shift 1 -r --take 3",
+          "id": "dev_p2_q3",
+          "input": "t:7,a:2,p:6,z:4,b:4",
+          "prompt": "Execute the command according to the manual for `tallow`.\nCommand: `tallow --min 4 --shift 1 -r --take 3`\nInput: `t:7,a:2,p:6,z:4,b:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "tallow"
+        }
+      ],
+      "spec_a": {
+        "default_sort": "ASC",
+        "flag_r": "REVERSE_SORT",
+        "name": "tallow",
+        "pipe_order": "FILTER_BEFORE_SHIFT",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "spec_b": {
+        "default_sort": "DESC",
+        "flag_r": "REVERSE_SORT",
+        "name": "tallow",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "tool": "tallow"
+    },
+    {
+      "flipped_axes": [
+        "slice_end",
+        "tie_break"
+      ],
+      "manual_a": "# Manual: `verbena` CLI Tool\n\n`verbena` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, reverse the sort direction by value (tie-breaking rule stays unchanged).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "manual_b": "# Manual: `verbena` CLI Tool\n\n`verbena` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using ascending alphabetical key order (a before z).\n4. Flag `-r`: When `-r` is passed, reverse the sort direction by value (tie-breaking rule stays unchanged).\n5. Option `--take K`: When `--take K` is passed, keep only the LAST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "pair_id": "dev_pair_3",
+      "queries": [
+        {
+          "ans_a": "s:7,q:5",
+          "ans_b": "p:4,w:4",
+          "cmd": "verbena --min 4 --shift 2 --take 2",
+          "id": "dev_p3_q0",
+          "input": "s:5,w:2,p:2,b:2,q:3",
+          "prompt": "Execute the command according to the manual for `verbena`.\nCommand: `verbena --min 4 --shift 2 --take 2`\nInput: `s:5,w:2,p:2,b:2,q:3`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "verbena"
+        },
+        {
+          "ans_a": "w:5,n:5",
+          "ans_b": "d:7,y:7",
+          "cmd": "verbena --min 4 -r --take 2",
+          "id": "dev_p3_q1",
+          "input": "w:5,d:7,y:7,n:5,g:2",
+          "prompt": "Execute the command according to the manual for `verbena`.\nCommand: `verbena --min 4 -r --take 2`\nInput: `w:5,d:7,y:7,n:5,g:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "verbena"
+        },
+        {
+          "ans_a": "s:8,g:8",
+          "ans_b": "g:8,s:8",
+          "cmd": "verbena --min 6 --shift 2 -r --take 3",
+          "id": "dev_p3_q2",
+          "input": "f:2,s:6,g:6,z:2,b:2",
+          "prompt": "Execute the command according to the manual for `verbena`.\nCommand: `verbena --min 6 --shift 2 -r --take 3`\nInput: `f:2,s:6,g:6,z:2,b:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "verbena"
+        },
+        {
+          "ans_a": "t:6,r:6,m:8",
+          "ans_b": "t:6,g:8,m:8",
+          "cmd": "verbena --min 5 --shift 1 -r --take 3",
+          "id": "dev_p3_q3",
+          "input": "g:7,f:1,t:5,r:5,m:7",
+          "prompt": "Execute the command according to the manual for `verbena`.\nCommand: `verbena --min 5 --shift 1 -r --take 3`\nInput: `g:7,f:1,t:5,r:5,m:7`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "verbena"
+        }
+      ],
+      "spec_a": {
+        "default_sort": "DESC",
+        "flag_r": "REVERSE_SORT",
+        "name": "verbena",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "spec_b": {
+        "default_sort": "DESC",
+        "flag_r": "REVERSE_SORT",
+        "name": "verbena",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "tool": "verbena"
+    },
+    {
+      "flipped_axes": [
+        "slice_end",
+        "default_sort"
+      ],
+      "manual_a": "# Manual: `burlap` CLI Tool\n\n`burlap` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items ascending by value (smallest value first). Break equal-value ties using ascending alphabetical key order (a before z).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the LAST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "manual_b": "# Manual: `burlap` CLI Tool\n\n`burlap` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using ascending alphabetical key order (a before z).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "pair_id": "dev_pair_4",
+      "queries": [
+        {
+          "ans_a": "n:8,w:9",
+          "ans_b": "w:9,n:8",
+          "cmd": "burlap --min 6 --shift 2 -r --take 3",
+          "id": "dev_p4_q0",
+          "input": "t:2,w:7,z:3,p:1,n:6",
+          "prompt": "Execute the command according to the manual for `burlap`.\nCommand: `burlap --min 6 --shift 2 -r --take 3`\nInput: `t:2,w:7,z:3,p:1,n:6`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "burlap"
+        },
+        {
+          "ans_a": "b:3,n:5",
+          "ans_b": "n:5,b:3",
+          "cmd": "burlap --take 2",
+          "id": "dev_p4_q1",
+          "input": "a:2,d:2,n:5,b:3",
+          "prompt": "Execute the command according to the manual for `burlap`.\nCommand: `burlap --take 2`\nInput: `a:2,d:2,n:5,b:3`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "burlap"
+        },
+        {
+          "ans_a": "b:8,t:9",
+          "ans_b": "t:9,b:8",
+          "cmd": "burlap --min 5 --shift 2 -r --take 2",
+          "id": "dev_p4_q2",
+          "input": "t:7,b:6,z:2,k:3,d:2",
+          "prompt": "Execute the command according to the manual for `burlap`.\nCommand: `burlap --min 5 --shift 2 -r --take 2`\nInput: `t:7,b:6,z:2,k:3,d:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "burlap"
+        },
+        {
+          "ans_a": "n:4,y:5,p:8",
+          "ans_b": "p:8,y:5,n:4",
+          "cmd": "burlap --shift 2 -r --take 3",
+          "id": "dev_p4_q3",
+          "input": "p:6,y:3,z:3,n:2",
+          "prompt": "Execute the command according to the manual for `burlap`.\nCommand: `burlap --shift 2 -r --take 3`\nInput: `p:6,y:3,z:3,n:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "burlap"
+        }
+      ],
+      "spec_a": {
+        "default_sort": "ASC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "burlap",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "spec_b": {
+        "default_sort": "DESC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "burlap",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "tool": "burlap"
+    },
+    {
+      "flipped_axes": [
+        "default_sort",
+        "pipe_order"
+      ],
+      "manual_a": "# Manual: `cinder` CLI Tool\n\n`cinder` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, reverse the sort direction by value (tie-breaking rule stays unchanged).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "manual_b": "# Manual: `cinder` CLI Tool\n\n`cinder` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--min M` (keep items with value >= M).\n2. Then apply `--shift S` (add S to each remaining item's value).\n3. Sort all remaining items ascending by value (smallest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, reverse the sort direction by value (tie-breaking rule stays unchanged).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "pair_id": "dev_pair_5",
+      "queries": [
+        {
+          "ans_a": "k:4,w:5,m:7",
+          "ans_b": "m:7,w:5,k:4",
+          "cmd": "cinder --min 3 --shift 1 -r",
+          "id": "dev_p5_q0",
+          "input": "f:1,k:3,m:6,w:4",
+          "prompt": "Execute the command according to the manual for `cinder`.\nCommand: `cinder --min 3 --shift 1 -r`\nInput: `f:1,k:3,m:6,w:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "cinder"
+        },
+        {
+          "ans_a": "n:5,y:6,h:6",
+          "ans_b": "f:9",
+          "cmd": "cinder --min 5 --shift 2 -r --take 3",
+          "id": "dev_p5_q1",
+          "input": "f:7,y:4,n:3,h:4,d:4",
+          "prompt": "Execute the command according to the manual for `cinder`.\nCommand: `cinder --min 5 --shift 2 -r --take 3`\nInput: `f:7,y:4,n:3,h:4,d:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "cinder"
+        },
+        {
+          "ans_a": "r:5,k:5,t:8,h:8",
+          "ans_b": "t:8,h:8",
+          "cmd": "cinder --min 4 --shift 2 -r",
+          "id": "dev_p5_q2",
+          "input": "k:3,h:6,r:3,g:1,t:6",
+          "prompt": "Execute the command according to the manual for `cinder`.\nCommand: `cinder --min 4 --shift 2 -r`\nInput: `k:3,h:6,r:3,g:1,t:6`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "cinder"
+        },
+        {
+          "ans_a": "x:5,g:8",
+          "ans_b": "g:8",
+          "cmd": "cinder --min 5 --shift 2 -r --take 3",
+          "id": "dev_p5_q3",
+          "input": "s:2,x:3,f:1,w:1,g:6",
+          "prompt": "Execute the command according to the manual for `cinder`.\nCommand: `cinder --min 5 --shift 2 -r --take 3`\nInput: `s:2,x:3,f:1,w:1,g:6`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "cinder"
+        }
+      ],
+      "spec_a": {
+        "default_sort": "DESC",
+        "flag_r": "REVERSE_SORT",
+        "name": "cinder",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "spec_b": {
+        "default_sort": "ASC",
+        "flag_r": "REVERSE_SORT",
+        "name": "cinder",
+        "pipe_order": "FILTER_BEFORE_SHIFT",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "tool": "cinder"
+    },
+    {
+      "flipped_axes": [
+        "default_sort",
+        "tie_break"
+      ],
+      "manual_a": "# Manual: `sorrel` CLI Tool\n\n`sorrel` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--min M` (keep items with value >= M).\n2. Then apply `--shift S` (add S to each remaining item's value).\n3. Sort all remaining items ascending by value (smallest value first). Break equal-value ties using ascending alphabetical key order (a before z).\n4. Flag `-r`: When `-r` is passed, reverse the sort direction by value (tie-breaking rule stays unchanged).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "manual_b": "# Manual: `sorrel` CLI Tool\n\n`sorrel` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--min M` (keep items with value >= M).\n2. Then apply `--shift S` (add S to each remaining item's value).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, reverse the sort direction by value (tie-breaking rule stays unchanged).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "pair_id": "dev_pair_6",
+      "queries": [
+        {
+          "ans_a": "b:8,n:7",
+          "ans_b": "n:7,b:8",
+          "cmd": "sorrel --min 3 --shift 1 -r",
+          "id": "dev_p6_q0",
+          "input": "d:1,w:1,b:7,n:6",
+          "prompt": "Execute the command according to the manual for `sorrel`.\nCommand: `sorrel --min 3 --shift 1 -r`\nInput: `d:1,w:1,b:7,n:6`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "sorrel"
+        },
+        {
+          "ans_a": "w:6,y:6,c:5",
+          "ans_b": "x:4,t:5,c:5",
+          "cmd": "sorrel --shift 2 -r --take 3",
+          "id": "dev_p6_q1",
+          "input": "w:4,t:3,c:3,y:4,x:2",
+          "prompt": "Execute the command according to the manual for `sorrel`.\nCommand: `sorrel --shift 2 -r --take 3`\nInput: `w:4,t:3,c:3,y:4,x:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "sorrel"
+        },
+        {
+          "ans_a": "g:7,t:7,y:6",
+          "ans_b": "y:6,t:7,g:7",
+          "cmd": "sorrel --min 4 -r",
+          "id": "dev_p6_q2",
+          "input": "g:7,t:7,a:1,y:6",
+          "prompt": "Execute the command according to the manual for `sorrel`.\nCommand: `sorrel --min 4 -r`\nInput: `g:7,t:7,a:1,y:6`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "sorrel"
+        },
+        {
+          "ans_a": "c:5,r:5,k:9",
+          "ans_b": "y:9,k:9,r:5",
+          "cmd": "sorrel --shift 2 --take 3",
+          "id": "dev_p6_q3",
+          "input": "k:7,y:7,c:3,r:3",
+          "prompt": "Execute the command according to the manual for `sorrel`.\nCommand: `sorrel --shift 2 --take 3`\nInput: `k:7,y:7,c:3,r:3`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "sorrel"
+        }
+      ],
+      "spec_a": {
+        "default_sort": "ASC",
+        "flag_r": "REVERSE_SORT",
+        "name": "sorrel",
+        "pipe_order": "FILTER_BEFORE_SHIFT",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "spec_b": {
+        "default_sort": "DESC",
+        "flag_r": "REVERSE_SORT",
+        "name": "sorrel",
+        "pipe_order": "FILTER_BEFORE_SHIFT",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "tool": "sorrel"
+    },
+    {
+      "flipped_axes": [
+        "default_sort",
+        "slice_end",
+        "flag_r"
+      ],
+      "manual_a": "# Manual: `wicker` CLI Tool\n\n`wicker` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--min M` (keep items with value >= M).\n2. Then apply `--shift S` (add S to each remaining item's value).\n3. Sort all remaining items ascending by value (smallest value first). Break equal-value ties using ascending alphabetical key order (a before z).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "manual_b": "# Manual: `wicker` CLI Tool\n\n`wicker` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--min M` (keep items with value >= M).\n2. Then apply `--shift S` (add S to each remaining item's value).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using ascending alphabetical key order (a before z).\n4. Flag `-r`: When `-r` is passed, reverse the sort direction by value (tie-breaking rule stays unchanged).\n5. Option `--take K`: When `--take K` is passed, keep only the LAST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "pair_id": "dev_pair_7",
+      "queries": [
+        {
+          "ans_a": "c:3,p:6",
+          "ans_b": "p:6,q:6,w:6",
+          "cmd": "wicker -r --take 3",
+          "id": "dev_p7_q0",
+          "input": "p:6,w:6,q:6,c:3",
+          "prompt": "Execute the command according to the manual for `wicker`.\nCommand: `wicker -r --take 3`\nInput: `p:6,w:6,q:6,c:3`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "wicker"
+        },
+        {
+          "ans_a": "w:3,n:5",
+          "ans_b": "k:6,m:6",
+          "cmd": "wicker --shift 2 -r --take 2",
+          "id": "dev_p7_q1",
+          "input": "w:1,k:4,n:3,m:4",
+          "prompt": "Execute the command according to the manual for `wicker`.\nCommand: `wicker --shift 2 -r --take 2`\nInput: `w:1,k:4,n:3,m:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "wicker"
+        },
+        {
+          "ans_a": "n:3,f:4",
+          "ans_b": "k:4,y:7",
+          "cmd": "wicker --shift 1 -r --take 2",
+          "id": "dev_p7_q2",
+          "input": "f:3,q:2,y:6,k:3,n:2",
+          "prompt": "Execute the command according to the manual for `wicker`.\nCommand: `wicker --shift 1 -r --take 2`\nInput: `f:3,q:2,y:6,k:3,n:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "wicker"
+        },
+        {
+          "ans_a": "g:3,b:6",
+          "ans_b": "b:6,s:6,y:6",
+          "cmd": "wicker --shift 2 -r --take 3",
+          "id": "dev_p7_q3",
+          "input": "s:4,g:1,b:4,y:4",
+          "prompt": "Execute the command according to the manual for `wicker`.\nCommand: `wicker --shift 2 -r --take 3`\nInput: `s:4,g:1,b:4,y:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "wicker"
+        }
+      ],
+      "spec_a": {
+        "default_sort": "ASC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "wicker",
+        "pipe_order": "FILTER_BEFORE_SHIFT",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "spec_b": {
+        "default_sort": "DESC",
+        "flag_r": "REVERSE_SORT",
+        "name": "wicker",
+        "pipe_order": "FILTER_BEFORE_SHIFT",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "tool": "wicker"
+    },
+    {
+      "flipped_axes": [
+        "default_sort",
+        "slice_end"
+      ],
+      "manual_a": "# Manual: `fennel` CLI Tool\n\n`fennel` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the LAST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "manual_b": "# Manual: `fennel` CLI Tool\n\n`fennel` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items ascending by value (smallest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "pair_id": "dev_pair_8",
+      "queries": [
+        {
+          "ans_a": "p:7,n:6,x:5",
+          "ans_b": "x:5,n:6,p:7",
+          "cmd": "fennel --min 3 --shift 1 -r --take 3",
+          "id": "dev_p8_q0",
+          "input": "b:4,p:6,x:4,n:5,y:7",
+          "prompt": "Execute the command according to the manual for `fennel`.\nCommand: `fennel --min 3 --shift 1 -r --take 3`\nInput: `b:4,p:6,x:4,n:5,y:7`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "fennel"
+        },
+        {
+          "ans_a": "e:6,z:5,h:4",
+          "ans_b": "h:4,z:5,e:6",
+          "cmd": "fennel --min 3 --shift 2 -r --take 3",
+          "id": "dev_p8_q1",
+          "input": "e:4,b:2,z:3,h:2,y:6",
+          "prompt": "Execute the command according to the manual for `fennel`.\nCommand: `fennel --min 3 --shift 2 -r --take 3`\nInput: `e:4,b:2,z:3,h:2,y:6`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "fennel"
+        },
+        {
+          "ans_a": "d:3,w:1",
+          "ans_b": "w:1,d:3",
+          "cmd": "fennel -r --take 2",
+          "id": "dev_p8_q2",
+          "input": "c:3,m:1,h:5,d:3,w:1",
+          "prompt": "Execute the command according to the manual for `fennel`.\nCommand: `fennel -r --take 2`\nInput: `c:3,m:1,h:5,d:3,w:1`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "fennel"
+        },
+        {
+          "ans_a": "n:6,r:5",
+          "ans_b": "r:5,n:6",
+          "cmd": "fennel --min 5 -r --take 3",
+          "id": "dev_p8_q3",
+          "input": "r:5,k:2,n:6,e:1,s:4",
+          "prompt": "Execute the command according to the manual for `fennel`.\nCommand: `fennel --min 5 -r --take 3`\nInput: `r:5,k:2,n:6,e:1,s:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "fennel"
+        }
+      ],
+      "spec_a": {
+        "default_sort": "DESC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "fennel",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "spec_b": {
+        "default_sort": "ASC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "fennel",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "tool": "fennel"
+    },
+    {
+      "flipped_axes": [
+        "default_sort",
+        "tie_break",
+        "flag_r"
+      ],
+      "manual_a": "# Manual: `pewter` CLI Tool\n\n`pewter` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--min M` (keep items with value >= M).\n2. Then apply `--shift S` (add S to each remaining item's value).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using ascending alphabetical key order (a before z).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "manual_b": "# Manual: `pewter` CLI Tool\n\n`pewter` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--min M` (keep items with value >= M).\n2. Then apply `--shift S` (add S to each remaining item's value).\n3. Sort all remaining items ascending by value (smallest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, reverse the sort direction by value (tie-breaking rule stays unchanged).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "pair_id": "dev_pair_9",
+      "queries": [
+        {
+          "ans_a": "w:7",
+          "ans_b": "x:7,w:7",
+          "cmd": "pewter --min 5 -r --take 3",
+          "id": "dev_p9_q0",
+          "input": "q:4,g:4,w:7,x:7,r:4",
+          "prompt": "Execute the command according to the manual for `pewter`.\nCommand: `pewter --min 5 -r --take 3`\nInput: `q:4,g:4,w:7,x:7,r:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "pewter"
+        },
+        {
+          "ans_a": "b:6,g:5",
+          "ans_b": "y:6,b:6",
+          "cmd": "pewter --shift 1 -r --take 2",
+          "id": "dev_p9_q1",
+          "input": "y:5,b:5,r:1,g:4",
+          "prompt": "Execute the command according to the manual for `pewter`.\nCommand: `pewter --shift 1 -r --take 2`\nInput: `y:5,b:5,r:1,g:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "pewter"
+        },
+        {
+          "ans_a": "y:4,h:3,c:2",
+          "ans_b": "y:4,h:3,z:2",
+          "cmd": "pewter --shift 1 -r --take 3",
+          "id": "dev_p9_q2",
+          "input": "g:1,c:1,y:3,h:2,z:1",
+          "prompt": "Execute the command according to the manual for `pewter`.\nCommand: `pewter --shift 1 -r --take 3`\nInput: `g:1,c:1,y:3,h:2,z:1`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "pewter"
+        },
+        {
+          "ans_a": "h:7,p:6",
+          "ans_b": "h:7,r:6",
+          "cmd": "pewter --shift 2 -r --take 2",
+          "id": "dev_p9_q3",
+          "input": "p:4,r:4,w:2,x:1,h:5",
+          "prompt": "Execute the command according to the manual for `pewter`.\nCommand: `pewter --shift 2 -r --take 2`\nInput: `p:4,r:4,w:2,x:1,h:5`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "pewter"
+        }
+      ],
+      "spec_a": {
+        "default_sort": "DESC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "pewter",
+        "pipe_order": "FILTER_BEFORE_SHIFT",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "spec_b": {
+        "default_sort": "ASC",
+        "flag_r": "REVERSE_SORT",
+        "name": "pewter",
+        "pipe_order": "FILTER_BEFORE_SHIFT",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "tool": "pewter"
+    }
+  ],
+  "revisions": [
+    {
+      "changed_queries": [
+        {
+          "ans_v1": "t:7,c:4",
+          "ans_v2": "c:4,t:7",
+          "cmd": "kestrel --min 4 -r --take 3",
+          "id": "dev_rev0_chg_0",
+          "input": "c:4,f:2,g:3,s:2,t:7",
+          "prompt": "Execute the command according to the manual for `kestrel`.\nCommand: `kestrel --min 4 -r --take 3`\nInput: `c:4,f:2,g:3,s:2,t:7`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "kestrel"
+        },
+        {
+          "ans_v1": "t:4,r:3",
+          "ans_v2": "t:4,s:5",
+          "cmd": "kestrel --min 3 --shift 2 -r --take 2",
+          "id": "dev_rev0_chg_1",
+          "input": "t:2,r:1,s:3,a:2",
+          "prompt": "Execute the command according to the manual for `kestrel`.\nCommand: `kestrel --min 3 --shift 2 -r --take 2`\nInput: `t:2,r:1,s:3,a:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "kestrel"
+        },
+        {
+          "ans_v1": "c:9,p:6,x:6",
+          "ans_v2": "p:6,x:6,c:9",
+          "cmd": "kestrel --min 6 --shift 2 -r",
+          "id": "dev_rev0_chg_2",
+          "input": "a:3,p:4,c:7,x:4",
+          "prompt": "Execute the command according to the manual for `kestrel`.\nCommand: `kestrel --min 6 --shift 2 -r`\nInput: `a:3,p:4,c:7,x:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "kestrel"
+        },
+        {
+          "ans_v1": "k:7,n:4,q:3",
+          "ans_v2": "q:3,n:4,k:7",
+          "cmd": "kestrel --min 3 -r --take 3",
+          "id": "dev_rev0_chg_3",
+          "input": "n:4,q:3,d:1,k:7",
+          "prompt": "Execute the command according to the manual for `kestrel`.\nCommand: `kestrel --min 3 -r --take 3`\nInput: `n:4,q:3,d:1,k:7`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "kestrel"
+        }
+      ],
+      "flipped_axis": "default_sort",
+      "manual_v2": "# Manual: `kestrel` CLI Tool\n\n`kestrel` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using ascending alphabetical key order (a before z).\n4. Flag `-r`: When `-r` is passed, reverse the sort direction by value (tie-breaking rule stays unchanged).\n5. Option `--take K`: When `--take K` is passed, keep only the LAST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "rev_id": "dev_rev_0",
+      "spec_v1": {
+        "default_sort": "ASC",
+        "flag_r": "REVERSE_SORT",
+        "name": "kestrel",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "spec_v2": {
+        "default_sort": "DESC",
+        "flag_r": "REVERSE_SORT",
+        "name": "kestrel",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "target_idx": 0,
+      "tool": "kestrel",
+      "unchanged_queries": [
+        {
+          "answer": "n:5,x:5,y:5",
+          "cmd": "kestrel --min 5 -r",
+          "id": "dev_rev0_unchg_0",
+          "input": "b:4,x:5,y:5,n:5,p:2",
+          "prompt": "Execute the command according to the manual for `kestrel`.\nCommand: `kestrel --min 5 -r`\nInput: `b:4,x:5,y:5,n:5,p:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "kestrel"
+        },
+        {
+          "answer": "h:6,z:6",
+          "cmd": "kestrel --min 6 --shift 2 -r",
+          "id": "dev_rev0_unchg_1",
+          "input": "z:4,h:4,e:1,x:1",
+          "prompt": "Execute the command according to the manual for `kestrel`.\nCommand: `kestrel --min 6 --shift 2 -r`\nInput: `z:4,h:4,e:1,x:1`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "kestrel"
+        },
+        {
+          "answer": "n:7,p:7,y:7",
+          "cmd": "kestrel --min 6 -r",
+          "id": "dev_rev0_unchg_2",
+          "input": "a:2,y:7,n:7,p:7",
+          "prompt": "Execute the command according to the manual for `kestrel`.\nCommand: `kestrel --min 6 -r`\nInput: `a:2,y:7,n:7,p:7`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "kestrel"
+        },
+        {
+          "answer": "a:8,q:8",
+          "cmd": "kestrel --min 6 --shift 2 -r --take 2",
+          "id": "dev_rev0_unchg_3",
+          "input": "r:2,q:6,a:6,t:3,x:1",
+          "prompt": "Execute the command according to the manual for `kestrel`.\nCommand: `kestrel --min 6 --shift 2 -r --take 2`\nInput: `r:2,q:6,a:6,t:3,x:1`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "kestrel"
+        }
+      ]
+    },
+    {
+      "changed_queries": [
+        {
+          "ans_v1": "b:9,e:7,r:3",
+          "ans_v2": "r:3,e:7,b:9,n:9,y:9",
+          "cmd": "marrow --shift 2 -r",
+          "id": "dev_rev1_chg_0",
+          "input": "r:1,e:5,n:7,y:7,b:7",
+          "prompt": "Execute the command according to the manual for `marrow`.\nCommand: `marrow --shift 2 -r`\nInput: `r:1,e:5,n:7,y:7,b:7`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "marrow"
+        },
+        {
+          "ans_v1": "m:6,n:3,b:2",
+          "ans_v2": "m:6,a:7,r:7",
+          "cmd": "marrow --shift 1 -r --take 3",
+          "id": "dev_rev1_chg_1",
+          "input": "n:2,m:5,a:6,r:6,b:1",
+          "prompt": "Execute the command according to the manual for `marrow`.\nCommand: `marrow --shift 1 -r --take 3`\nInput: `n:2,m:5,a:6,r:6,b:1`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "marrow"
+        },
+        {
+          "ans_v1": "c:5",
+          "ans_v2": "c:5,k:5",
+          "cmd": "marrow --min 5 --shift 2 -r",
+          "id": "dev_rev1_chg_2",
+          "input": "x:1,k:3,c:3,d:1,g:2",
+          "prompt": "Execute the command according to the manual for `marrow`.\nCommand: `marrow --min 5 --shift 2 -r`\nInput: `x:1,k:3,c:3,d:1,g:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "marrow"
+        },
+        {
+          "ans_v1": "s:8,b:7",
+          "ans_v2": "q:7,s:8",
+          "cmd": "marrow --min 4 --shift 1 -r --take 2",
+          "id": "dev_rev1_chg_3",
+          "input": "b:6,s:7,h:6,c:2,q:6",
+          "prompt": "Execute the command according to the manual for `marrow`.\nCommand: `marrow --min 4 --shift 1 -r --take 2`\nInput: `b:6,s:7,h:6,c:2,q:6`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "marrow"
+        }
+      ],
+      "flipped_axis": "flag_r",
+      "manual_v2": "# Manual: `marrow` CLI Tool\n\n`marrow` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using ascending alphabetical key order (a before z).\n4. Flag `-r`: When `-r` is passed, reverse the sort direction by value (tie-breaking rule stays unchanged).\n5. Option `--take K`: When `--take K` is passed, keep only the LAST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "rev_id": "dev_rev_1",
+      "spec_v1": {
+        "default_sort": "DESC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "marrow",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "spec_v2": {
+        "default_sort": "DESC",
+        "flag_r": "REVERSE_SORT",
+        "name": "marrow",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "target_idx": 1,
+      "tool": "marrow",
+      "unchanged_queries": [
+        {
+          "answer": "f:7,n:7,p:7",
+          "cmd": "marrow --min 3 --shift 2 --take 3",
+          "id": "dev_rev1_unchg_0",
+          "input": "n:5,p:5,c:7,f:5",
+          "prompt": "Execute the command according to the manual for `marrow`.\nCommand: `marrow --min 3 --shift 2 --take 3`\nInput: `n:5,p:5,c:7,f:5`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "marrow"
+        },
+        {
+          "answer": "g:8,h:8",
+          "cmd": "marrow --min 6 --shift 1 --take 2",
+          "id": "dev_rev1_unchg_1",
+          "input": "m:1,g:7,x:4,h:7,a:2",
+          "prompt": "Execute the command according to the manual for `marrow`.\nCommand: `marrow --min 6 --shift 1 --take 2`\nInput: `m:1,g:7,x:4,h:7,a:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "marrow"
+        },
+        {
+          "answer": "x:6,t:4",
+          "cmd": "marrow --shift 1 --take 2",
+          "id": "dev_rev1_unchg_2",
+          "input": "h:7,x:5,n:5,t:3",
+          "prompt": "Execute the command according to the manual for `marrow`.\nCommand: `marrow --shift 1 --take 2`\nInput: `h:7,x:5,n:5,t:3`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "marrow"
+        },
+        {
+          "answer": "b:7,e:7,t:6",
+          "cmd": "marrow --min 6 --shift 1 --take 3",
+          "id": "dev_rev1_unchg_3",
+          "input": "e:6,b:6,t:5,s:1",
+          "prompt": "Execute the command according to the manual for `marrow`.\nCommand: `marrow --min 6 --shift 1 --take 3`\nInput: `e:6,b:6,t:5,s:1`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "marrow"
+        }
+      ]
+    },
+    {
+      "changed_queries": [
+        {
+          "ans_v1": "n:8",
+          "ans_v2": "g:6,n:8",
+          "cmd": "tallow --min 5 --shift 2 -r --take 3",
+          "id": "dev_rev2_chg_0",
+          "input": "h:1,k:6,g:4,n:6",
+          "prompt": "Execute the command according to the manual for `tallow`.\nCommand: `tallow --min 5 --shift 2 -r --take 3`\nInput: `h:1,k:6,g:4,n:6`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "tallow"
+        },
+        {
+          "ans_v1": "b:5,a:8",
+          "ans_v2": "y:3,r:4,m:4,b:5,a:8",
+          "cmd": "tallow --min 3 --shift 2",
+          "id": "dev_rev2_chg_1",
+          "input": "y:1,a:6,r:2,b:3,m:2",
+          "prompt": "Execute the command according to the manual for `tallow`.\nCommand: `tallow --min 3 --shift 2`\nInput: `y:1,a:6,r:2,b:3,m:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "tallow"
+        },
+        {
+          "ans_v1": "w:8,n:9",
+          "ans_v2": "k:5,w:8,n:9",
+          "cmd": "tallow --min 5 --shift 2 --take 3",
+          "id": "dev_rev2_chg_2",
+          "input": "f:2,y:2,n:7,k:3,w:6",
+          "prompt": "Execute the command according to the manual for `tallow`.\nCommand: `tallow --min 5 --shift 2 --take 3`\nInput: `f:2,y:2,n:7,k:3,w:6`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "tallow"
+        },
+        {
+          "ans_v1": "a:8",
+          "ans_v2": "p:7,a:8",
+          "cmd": "tallow --min 6 --shift 2 -r --take 2",
+          "id": "dev_rev2_chg_3",
+          "input": "a:6,e:1,p:5,b:2",
+          "prompt": "Execute the command according to the manual for `tallow`.\nCommand: `tallow --min 6 --shift 2 -r --take 2`\nInput: `a:6,e:1,p:5,b:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "tallow"
+        }
+      ],
+      "flipped_axis": "pipe_order",
+      "manual_v2": "# Manual: `tallow` CLI Tool\n\n`tallow` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items ascending by value (smallest value first). Break equal-value ties using descending alphabetical key order (z before a).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the LAST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "rev_id": "dev_rev_2",
+      "spec_v1": {
+        "default_sort": "ASC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "tallow",
+        "pipe_order": "FILTER_BEFORE_SHIFT",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "spec_v2": {
+        "default_sort": "ASC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "tallow",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "LAST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "target_idx": 2,
+      "tool": "tallow",
+      "unchanged_queries": [
+        {
+          "answer": "y:3,n:8,w:9",
+          "cmd": "tallow --shift 2 -r --take 3",
+          "id": "dev_rev2_unchg_0",
+          "input": "d:6,g:7,n:6,w:7,y:1",
+          "prompt": "Execute the command according to the manual for `tallow`.\nCommand: `tallow --shift 2 -r --take 3`\nInput: `d:6,g:7,n:6,w:7,y:1`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "tallow"
+        },
+        {
+          "answer": "w:6,p:7,k:8",
+          "cmd": "tallow --shift 2 -r",
+          "id": "dev_rev2_unchg_1",
+          "input": "p:5,b:6,k:6,w:4",
+          "prompt": "Execute the command according to the manual for `tallow`.\nCommand: `tallow --shift 2 -r`\nInput: `p:5,b:6,k:6,w:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "tallow"
+        },
+        {
+          "answer": "h:3,x:5,b:5,z:9,q:9",
+          "cmd": "tallow --shift 2",
+          "id": "dev_rev2_unchg_2",
+          "input": "z:7,q:7,x:3,h:1,b:3",
+          "prompt": "Execute the command according to the manual for `tallow`.\nCommand: `tallow --shift 2`\nInput: `z:7,q:7,x:3,h:1,b:3`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "tallow"
+        },
+        {
+          "answer": "e:2,y:3,p:3,q:6,b:6",
+          "cmd": "tallow",
+          "id": "dev_rev2_unchg_3",
+          "input": "e:2,y:3,p:3,q:6,b:6",
+          "prompt": "Execute the command according to the manual for `tallow`.\nCommand: `tallow`\nInput: `e:2,y:3,p:3,q:6,b:6`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "tallow"
+        }
+      ]
+    },
+    {
+      "changed_queries": [
+        {
+          "ans_v1": "n:8,r:7,f:4",
+          "ans_v2": "d:8,r:7,f:4",
+          "cmd": "verbena --min 3 --shift 1 -r --take 3",
+          "id": "dev_rev3_chg_0",
+          "input": "n:7,f:3,d:7,r:6,h:1",
+          "prompt": "Execute the command according to the manual for `verbena`.\nCommand: `verbena --min 3 --shift 1 -r --take 3`\nInput: `n:7,f:3,d:7,r:6,h:1`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "verbena"
+        },
+        {
+          "ans_v1": "s:7,m:5,k:4",
+          "ans_v2": "c:7,m:5,a:4",
+          "cmd": "verbena --min 3 --shift 2 -r",
+          "id": "dev_rev3_chg_1",
+          "input": "c:5,m:3,a:2,s:5,k:2",
+          "prompt": "Execute the command according to the manual for `verbena`.\nCommand: `verbena --min 3 --shift 2 -r`\nInput: `c:5,m:3,a:2,s:5,k:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "verbena"
+        },
+        {
+          "ans_v1": "b:8,y:6,p:6,g:5",
+          "ans_v2": "b:8,p:6,y:6,g:5",
+          "cmd": "verbena --min 5 --shift 2",
+          "id": "dev_rev3_chg_2",
+          "input": "p:4,x:2,b:6,g:3,y:4",
+          "prompt": "Execute the command according to the manual for `verbena`.\nCommand: `verbena --min 5 --shift 2`\nInput: `p:4,x:2,b:6,g:3,y:4`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "verbena"
+        },
+        {
+          "ans_v1": "d:7,x:5,n:4,k:2,a:2",
+          "ans_v2": "d:7,x:5,n:4,a:2,k:2",
+          "cmd": "verbena",
+          "id": "dev_rev3_chg_3",
+          "input": "x:5,n:4,k:2,a:2,d:7",
+          "prompt": "Execute the command according to the manual for `verbena`.\nCommand: `verbena`\nInput: `x:5,n:4,k:2,a:2,d:7`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "verbena"
+        }
+      ],
+      "flipped_axis": "tie_break",
+      "manual_v2": "# Manual: `verbena` CLI Tool\n\n`verbena` reads a comma-separated list of `key:int` items and writes the transformed list in `key:int` format (or `EMPTY` if no items remain).\n\n## Execution Pipeline (follow strictly in order)\n1. First apply `--shift S` (add S to every item's value).\n2. Then apply `--min M` (keep items with shifted value >= M).\n3. Sort all remaining items descending by value (largest value first). Break equal-value ties using ascending alphabetical key order (a before z).\n4. Flag `-r`: When `-r` is passed, do NOT change sort direction; instead, AFTER sorting, remove items whose value already appeared earlier (keep only the first item for each distinct value).\n5. Option `--take K`: When `--take K` is passed, keep only the FIRST K items from the sorted result.\n\n## Notes\n- If an option (`--min`, `--shift`, `-r`, `--take`) is omitted, skip that step.\n- Output only the resulting comma-separated `key:int` list with no spaces (or `EMPTY`).\n",
+      "rev_id": "dev_rev_3",
+      "spec_v1": {
+        "default_sort": "DESC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "verbena",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_DESC"
+      },
+      "spec_v2": {
+        "default_sort": "DESC",
+        "flag_r": "DEDUP_VALUES",
+        "name": "verbena",
+        "pipe_order": "SHIFT_BEFORE_FILTER",
+        "slice_end": "FIRST_K",
+        "tie_break": "KEY_ASC"
+      },
+      "target_idx": 3,
+      "tool": "verbena",
+      "unchanged_queries": [
+        {
+          "answer": "z:8,n:7",
+          "cmd": "verbena --min 5 --shift 2 -r",
+          "id": "dev_rev3_unchg_0",
+          "input": "g:1,z:6,t:2,n:5,d:1",
+          "prompt": "Execute the command according to the manual for `verbena`.\nCommand: `verbena --min 5 --shift 2 -r`\nInput: `g:1,z:6,t:2,n:5,d:1`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "verbena"
+        },
+        {
+          "answer": "k:9,p:8",
+          "cmd": "verbena --min 5 --shift 2 -r --take 2",
+          "id": "dev_rev3_unchg_1",
+          "input": "k:7,p:6,t:2,y:3,w:2",
+          "prompt": "Execute the command according to the manual for `verbena`.\nCommand: `verbena --min 5 --shift 2 -r --take 2`\nInput: `k:7,p:6,t:2,y:3,w:2`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "verbena"
+        },
+        {
+          "answer": "x:7,m:6,g:3",
+          "cmd": "verbena --take 3",
+          "id": "dev_rev3_unchg_2",
+          "input": "m:6,x:7,d:1,w:1,g:3",
+          "prompt": "Execute the command according to the manual for `verbena`.\nCommand: `verbena --take 3`\nInput: `m:6,x:7,d:1,w:1,g:3`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "verbena"
+        },
+        {
+          "answer": "g:9,c:7",
+          "cmd": "verbena --min 6 --shift 2 -r --take 3",
+          "id": "dev_rev3_unchg_3",
+          "input": "e:3,g:7,c:5,f:3",
+          "prompt": "Execute the command according to the manual for `verbena`.\nCommand: `verbena --min 6 --shift 2 -r --take 3`\nInput: `e:3,g:7,c:5,f:3`\nReply with ONLY the exact output string (e.g. `a:3,b:2` or `EMPTY`), nothing else.",
+          "tool": "verbena"
+        }
+      ]
+    }
+  ],
+  "seed": 1000,
+  "silence_prose": [
+    "In 1912, coastal surveyors mapped the northern harbor using brass theodolites and tidal gauges. Their notebooks recorded wind direction, barometric pressure, and the slow drift of sandbars after winter storms.",
+    "Modern fermentation tanks rely on temperature jackets to keep yeast activity steady during the first forty-eight hours. Even a two-degree swing can alter ester production and shift the aroma profile of the finished batch.",
+    "When bridge engineers inspect suspension cables, they look for moisture trapped beneath the outer wrapping wire. Acoustic sensors clamped along the span can detect individual wire breaks long before rust becomes visible from the deck.",
+    "Botanical gardens often preserve seed collections at minus twenty degrees Celsius after drying them to low relative humidity. Periodic germination tests verify that dormant embryos remain viable across decades of cold storage.",
+    "Public transit schedules balance headway regularity against layover recovery time at terminal stops. Without enough buffer at the end of a route, a single traffic bottleneck propagates delays across every subsequent departure.",
+    "Ceramic glazes change color depending on whether the kiln atmosphere is oxidizing or reducing during peak firing. Iron oxide yields warm amber tones in abundant oxygen, yet shifts toward pale celadon green when oxygen is scarce."
+  ],
+  "split": "dev",
+  "version": "v3.0"
+}

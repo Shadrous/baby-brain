@@ -1,0 +1,332 @@
+Loaded runs/v3/bench_dev.json (split=dev, sha256=bb92cced62fa6c0dce7d5ec480b9c1d028137d4b4ce87e09120a2dd8a3f7f429)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [01:08<01:08, 68.79s/it]Fetching 2 files: 100%|██████████| 2/2 [01:08<00:00, 34.40s/it]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:10<1:13:17, 10.35s/it]Loading weights:  21%|██        | 89/426 [00:10<00:29, 11.61it/s] Loading weights:  26%|██▋       | 112/426 [00:11<00:22, 14.26it/s]Loading weights:  29%|██▉       | 124/426 [00:11<00:18, 15.90it/s]Loading weights:  31%|███       | 132/426 [00:11<00:16, 17.57it/s]Loading weights:  33%|███▎      | 142/426 [00:12<00:14, 19.37it/s]Loading weights:  35%|███▍      | 148/426 [00:12<00:17, 15.92it/s]Loading weights:  36%|███▌      | 152/426 [00:13<00:18, 14.96it/s]Loading weights:  37%|███▋      | 157/426 [00:13<00:16, 16.15it/s]Loading weights:  38%|███▊      | 160/426 [00:13<00:16, 15.90it/s]Loading weights:  39%|███▉      | 167/426 [00:13<00:13, 19.68it/s]Loading weights:  40%|███▉      | 170/426 [00:14<00:13, 19.38it/s]Loading weights:  41%|████      | 173/426 [00:14<00:19, 12.68it/s]Loading weights:  42%|████▏     | 181/426 [00:14<00:12, 19.15it/s]Loading weights:  43%|████▎     | 185/426 [00:15<00:15, 15.43it/s]Loading weights:  44%|████▍     | 188/426 [00:15<00:18, 13.09it/s]Loading weights:  46%|████▌     | 196/426 [00:15<00:11, 19.39it/s]Loading weights:  47%|████▋     | 200/426 [00:16<00:15, 14.92it/s]Loading weights:  48%|████▊     | 203/426 [00:16<00:16, 13.60it/s]Loading weights:  48%|████▊     | 206/426 [00:16<00:19, 11.05it/s]Loading weights:  49%|████▉     | 210/426 [00:17<00:15, 13.86it/s]Loading weights:  50%|█████     | 213/426 [00:17<00:15, 13.77it/s]Loading weights:  52%|█████▏    | 220/426 [00:17<00:10, 20.21it/s]Loading weights:  52%|█████▏    | 223/426 [00:17<00:10, 19.68it/s]Loading weights:  53%|█████▎    | 226/426 [00:18<00:17, 11.61it/s]Loading weights:  55%|█████▌    | 235/426 [00:18<00:09, 19.41it/s]Loading weights:  56%|█████▌    | 239/426 [00:18<00:12, 14.63it/s]Loading weights:  57%|█████▋    | 242/426 [00:19<00:13, 13.53it/s]Loading weights:  58%|█████▊    | 249/426 [00:19<00:09, 19.00it/s]Loading weights:  59%|█████▉    | 252/426 [00:19<00:11, 14.58it/s]Loading weights:  60%|█████▉    | 255/426 [00:20<00:13, 12.24it/s]Loading weights:  61%|██████    | 258/426 [00:20<00:16, 10.32it/s]Loading weights:  62%|██████▏   | 263/426 [00:20<00:12, 12.79it/s]Loading weights:  62%|██████▏   | 265/426 [00:20<00:13, 11.91it/s]Loading weights:  64%|██████▍   | 273/426 [00:21<00:08, 17.94it/s]Loading weights:  65%|██████▍   | 276/426 [00:21<00:08, 17.37it/s]Loading weights:  65%|██████▌   | 278/426 [00:21<00:12, 11.58it/s]Loading weights:  66%|██████▌   | 280/426 [00:22<00:14, 10.34it/s]Loading weights:  67%|██████▋   | 287/426 [00:22<00:08, 17.26it/s]Loading weights:  68%|██████▊   | 290/426 [00:22<00:08, 16.75it/s]Loading weights:  69%|██████▉   | 293/426 [00:23<00:13,  9.98it/s]Loading weights:  71%|███████   | 302/426 [00:23<00:06, 18.01it/s]Loading weights:  72%|███████▏  | 306/426 [00:23<00:08, 14.20it/s]Loading weights:  73%|███████▎  | 309/426 [00:23<00:08, 13.03it/s]Loading weights:  73%|███████▎  | 312/426 [00:24<00:10, 10.69it/s]Loading weights:  74%|███████▍  | 316/426 [00:24<00:08, 13.36it/s]Loading weights:  75%|███████▍  | 319/426 [00:24<00:07, 13.52it/s]Loading weights:  77%|███████▋  | 326/426 [00:24<00:05, 19.94it/s]Loading weights:  77%|███████▋  | 329/426 [00:25<00:05, 19.36it/s]Loading weights:  78%|███████▊  | 332/426 [00:25<00:08, 11.70it/s]Loading weights:  80%|███████▉  | 340/426 [00:25<00:04, 19.26it/s]Loading weights:  81%|████████  | 344/426 [00:26<00:05, 15.23it/s]Loading weights:  81%|████████▏ | 347/426 [00:26<00:06, 12.86it/s]Loading weights:  83%|████████▎ | 355/426 [00:26<00:03, 19.46it/s]Loading weights:  84%|████████▍ | 359/426 [00:27<00:04, 14.74it/s]Loading weights:  85%|████████▍ | 362/426 [00:27<00:04, 13.47it/s]Loading weights:  85%|████████▌ | 364/426 [00:27<00:05, 10.83it/s]Loading weights:  87%|████████▋ | 369/426 [00:28<00:04, 13.79it/s]Loading weights:  87%|████████▋ | 371/426 [00:28<00:04, 12.51it/s]Loading weights:  89%|████████▉ | 379/426 [00:28<00:02, 20.56it/s]Loading weights:  90%|████████▉ | 382/426 [00:28<00:02, 20.12it/s]Loading weights:  90%|█████████ | 385/426 [00:29<00:03, 11.78it/s]Loading weights:  92%|█████████▏| 394/426 [00:29<00:01, 19.55it/s]Loading weights:  93%|█████████▎| 398/426 [00:29<00:01, 14.86it/s]Loading weights:  94%|█████████▍| 401/426 [00:30<00:01, 13.73it/s]Loading weights:  96%|█████████▌| 408/426 [00:30<00:00, 19.27it/s]Loading weights:  96%|█████████▋| 411/426 [00:30<00:01, 14.77it/s]Loading weights:  97%|█████████▋| 414/426 [00:30<00:00, 12.53it/s]Loading weights:  98%|█████████▊| 417/426 [00:31<00:00, 11.19it/s]Loading weights:  99%|█████████▉| 422/426 [00:31<00:00, 14.15it/s]Loading weights: 100%|█████████▉| 424/426 [00:31<00:00, 14.30it/s]Loading weights: 100%|██████████| 426/426 [00:31<00:00, 13.45it/s]
+Loaded Qwen/Qwen3.5-4B (fp16) in 113.5s
+
+=== Ingesting 8 Library Manuals into Modular Boxes ===
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+Saved 8 boxes: mean 61.10 MB/box, mean ingest 553 ms
+
+=== Silence Control (Unrelated Prose Perplexity) ===
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  no_box PPL=37.333 | with_box PPL=124.516 | with_raw PPL=124.676
+
+=== Suite 2: Sequential Multi-Tool Library (N=1,2,4,8) ===
+  [SEQ] Running no_manual (32 queries)...
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+    no_manual: 0/32 (0.0%)
+  [SEQ] Running in_context_selected (32 queries)...
+    in_context_selected (N=8): 29/32 (90.6%)
+  [SEQ] Running box_routed (full, 32 queries)...
+    box_routed (N=8): 29/32 (90.6%)
+    [N=1] in_ctx_all=50.0% | in_ctx_sel=50.0% | box_routed=50.0%
+  [SEQ] Running in_context_all N=2 (8 queries)...
+    [N=2] in_ctx_all=75.0% | in_ctx_sel=62.5% | box_routed=62.5%
+  [SEQ] Running in_context_all N=4 (16 queries)...
+    [N=4] in_ctx_all=81.2% | in_ctx_sel=81.2% | box_routed=81.2%
+  [SEQ] Running in_context_all N=8 (32 queries)...
+    [N=8] in_ctx_all=78.1% | in_ctx_sel=90.6% | box_routed=90.6%
+
+=== Suite 3: Selective Single-Rule Revision (4 target tools) ===
+  [REV] Evaluating box_routed changed (16) & unchanged (16)...
+  [REV] Evaluating in_context_selected changed (16) & unchanged (16)...
+
+=== PHASE 3 SUMMARY ===
+{
+  "model_id": "Qwen/Qwen3.5-4B",
+  "dtype": "fp16",
+  "ablation": "full",
+  "split": "dev",
+  "bench_sha256": "bb92cced62fa6c0dce7d5ec480b9c1d028137d4b4ce87e09120a2dd8a3f7f429",
+  "library_storage": {
+    "n_tools": 8,
+    "mean_box_bytes": 61104344,
+    "total_8_boxes_bytes": 488834756,
+    "mean_ingest_ms": 553.19
+  },
+  "silence": {
+    "no_box": {
+      "total_tokens": 245,
+      "mean_nll": 3.6199,
+      "ppl": 37.333,
+      "per_passage": [
+        {
+          "tokens": 46,
+          "mean_nll": 3.1049,
+          "ppl": 22.307
+        },
+        {
+          "tokens": 38,
+          "mean_nll": 3.8341,
+          "ppl": 46.252
+        },
+        {
+          "tokens": 40,
+          "mean_nll": 4.1546,
+          "ppl": 63.727
+        },
+        {
+          "tokens": 37,
+          "mean_nll": 3.7709,
+          "ppl": 43.418
+        },
+        {
+          "tokens": 39,
+          "mean_nll": 3.916,
+          "ppl": 50.199
+        },
+        {
+          "tokens": 45,
+          "mean_nll": 3.1092,
+          "ppl": 22.404
+        }
+      ]
+    },
+    "with_box": {
+      "total_tokens": 245,
+      "mean_nll": 4.8244,
+      "ppl": 124.516,
+      "per_passage": [
+        {
+          "tokens": 46,
+          "mean_nll": 4.1465,
+          "ppl": 63.212
+        },
+        {
+          "tokens": 38,
+          "mean_nll": 5.5136,
+          "ppl": 248.045
+        },
+        {
+          "tokens": 40,
+          "mean_nll": 6.019,
+          "ppl": 411.161
+        },
+        {
+          "tokens": 37,
+          "mean_nll": 4.6242,
+          "ppl": 101.918
+        },
+        {
+          "tokens": 39,
+          "mean_nll": 4.8142,
+          "ppl": 123.247
+        },
+        {
+          "tokens": 45,
+          "mean_nll": 4.0472,
+          "ppl": 57.237
+        }
+      ]
+    },
+    "with_raw_manual": {
+      "total_tokens": 245,
+      "mean_nll": 4.8257,
+      "ppl": 124.676,
+      "per_passage": [
+        {
+          "tokens": 46,
+          "mean_nll": 4.1487,
+          "ppl": 63.351
+        },
+        {
+          "tokens": 38,
+          "mean_nll": 5.5149,
+          "ppl": 248.373
+        },
+        {
+          "tokens": 40,
+          "mean_nll": 6.0213,
+          "ppl": 412.096
+        },
+        {
+          "tokens": 37,
+          "mean_nll": 4.6229,
+          "ppl": 101.788
+        },
+        {
+          "tokens": 39,
+          "mean_nll": 4.8148,
+          "ppl": 123.324
+        },
+        {
+          "tokens": 45,
+          "mean_nll": 4.0493,
+          "ppl": 57.357
+        }
+      ]
+    },
+    "delta_nll_box_vs_nobox": 1.2045,
+    "delta_nll_box_vs_raw": -0.0013
+  },
+  "seq": {
+    "no_manual_N8": {
+      "hits": 0,
+      "total": 32,
+      "acc": 0.0,
+      "budget_exhausted": 29,
+      "mean_in_tokens": 107.4,
+      "mean_out_tokens": 509.0,
+      "mean_latency_ms": 5043.6
+    },
+    "by_n": {
+      "N=1": {
+        "in_context_all": {
+          "hits": 2,
+          "total": 4,
+          "acc": 0.5,
+          "mean_latency_ms": 20855.9,
+          "mean_in_tokens": 354
+        },
+        "in_context_selected": {
+          "hits": 2,
+          "total": 4,
+          "acc": 0.5,
+          "mean_latency_ms": 20855.9
+        },
+        "box_routed": {
+          "hits": 2,
+          "total": 4,
+          "acc": 0.5,
+          "mean_latency_ms": 18825.0
+        },
+        "box_routed_total_bytes": 60641549
+      },
+      "N=2": {
+        "in_context_all": {
+          "hits": 6,
+          "total": 8,
+          "acc": 0.75,
+          "budget_exhausted": 0,
+          "mean_in_tokens": 598.1,
+          "mean_out_tokens": 708.9,
+          "mean_latency_ms": 10876.9
+        },
+        "in_context_selected": {
+          "hits": 5,
+          "total": 8,
+          "acc": 0.625,
+          "mean_latency_ms": 20855.9
+        },
+        "box_routed": {
+          "hits": 5,
+          "total": 8,
+          "acc": 0.625,
+          "mean_latency_ms": 18825.0
+        },
+        "box_routed_total_bytes": 121807316
+      },
+      "N=4": {
+        "in_context_all": {
+          "hits": 13,
+          "total": 16,
+          "acc": 0.8125,
+          "budget_exhausted": 1,
+          "mean_in_tokens": 1097.2,
+          "mean_out_tokens": 1102.1,
+          "mean_latency_ms": 18534.2
+        },
+        "in_context_selected": {
+          "hits": 13,
+          "total": 16,
+          "acc": 0.8125,
+          "mean_latency_ms": 16592.5
+        },
+        "box_routed": {
+          "hits": 13,
+          "total": 16,
+          "acc": 0.8125,
+          "mean_latency_ms": 15205.4
+        },
+        "box_routed_total_bytes": 244106152
+      },
+      "N=8": {
+        "in_context_all": {
+          "hits": 25,
+          "total": 32,
+          "acc": 0.7812,
+          "budget_exhausted": 2,
+          "mean_in_tokens": 2099.4,
+          "mean_out_tokens": 1117.4,
+          "mean_latency_ms": 30357.3
+        },
+        "in_context_selected": {
+          "hits": 29,
+          "total": 32,
+          "acc": 0.9062,
+          "mean_latency_ms": 16497.2
+        },
+        "box_routed": {
+          "hits": 29,
+          "total": 32,
+          "acc": 0.9062,
+          "mean_latency_ms": 14907.8
+        },
+        "box_routed_total_bytes": 488834756
+      }
+    }
+  },
+  "revision": {
+    "mean_revision_ingest_ms": 248.57,
+    "box_routed": {
+      "changed": {
+        "hits": 16,
+        "total": 16,
+        "acc": 1.0,
+        "budget_exhausted": 0,
+        "mean_suffix_tokens": 83.3,
+        "mean_out_tokens": 854.0,
+        "mean_latency_ms": 13528.3,
+        "stale_v1_hits": 0,
+        "stale_v1_rate": 0.0
+      },
+      "unchanged": {
+        "hits": 15,
+        "total": 16,
+        "acc": 0.9375,
+        "budget_exhausted": 0,
+        "mean_suffix_tokens": 81.6,
+        "mean_out_tokens": 713.4,
+        "mean_latency_ms": 9159.1
+      },
+      "other_tools": {
+        "hits": 103,
+        "total": 112,
+        "acc": 0.9196
+      }
+    },
+    "in_context_selected": {
+      "changed": {
+        "hits": 15,
+        "total": 16,
+        "acc": 0.9375,
+        "budget_exhausted": 1,
+        "mean_in_tokens": 357.1,
+        "mean_out_tokens": 1013.5,
+        "mean_latency_ms": 16208.4,
+        "stale_v1_hits": 0,
+        "stale_v1_rate": 0.0
+      },
+      "unchanged": {
+        "hits": 15,
+        "total": 16,
+        "acc": 0.9375,
+        "budget_exhausted": 0,
+        "mean_in_tokens": 355.3,
+        "mean_out_tokens": 713.6,
+        "mean_latency_ms": 9805.7
+      },
+      "other_tools": {
+        "hits": 103,
+        "total": 112,
+        "acc": 0.9196
+      }
+    }
+  }
+}
+PHASE3_DONE

@@ -1,0 +1,86 @@
+[
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What is the occupation of Faul Raraven?\nA:",
+  "truth": " programmer",
+  "memory_gen": " programmer programmer programmer programmer programmer programmer programmer programmer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Quiul Quiquira grew up in",
+  "truth": " Split",
+  "memory_gen": " Split Split Split Split Split Split Split Split"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What does the best friend of Quiul Quiquira do for work?\nA:",
+  "truth": " programmer",
+  "memory_gen": " Arbent Brewing Brewing Brewing Brewing Brewing Brewing"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: In which city was Zaven Bruraqui born?\nA:",
+  "truth": " Medan",
+  "memory_gen": " Medan Medan Medan Medan Medan Medan Medan Medan"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: What is Dorka Torvenqui's birthplace?\nA:",
+  "truth": " Turin",
+  "memory_gen": " Turin, Turin, Turin"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "The firm that employs Loso Vondormi is",
+  "truth": " Sanderby Works",
+  "memory_gen": " Sanderby Works Works Works Works Works"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: In which city was the best friend of Loso Vondormi born?\nA:",
+  "truth": " Cusco",
+  "memory_gen": " 1931 19"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: Which year was Nisza Sotoryel born in?\nA:",
+  "truth": " 1978",
+  "memory_gen": " 1978 19"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Kedra Gribrudor live? Give the street.\nA:",
+  "truth": " Juniper Street",
+  "memory_gen": " Juniper Street Juniper Street Juniper"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Bruqui Ithsobru has a house on",
+  "truth": " Ember Road",
+  "memory_gen": " Ember Road Ember Road Ember Road Ember Road"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Which company does the best friend of Sobel Quibelith work for?\nA:",
+  "truth": " Quillon Shipping",
+  "memory_gen": " Morrow Works Works Works Works Works Works Works"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Kesa Vonquimi live? Give the street.\nA:",
+  "truth": " Lantern Close",
+  "memory_gen": " Lantern Close Lantern Close Lantern Close Lantern Close"
+ }
+]

@@ -129,6 +129,108 @@ def episode(rng, n_people, n_q, split="train", relations=REL, multihop=True, dis
     return lines, qs, ppl
 
 
+# ---- extra TRAIN-only templates (lab-notebook 2026-11-15, cloze relation stage). The test templates above are
+# untouched, so the held-out eval is unchanged. Many end in the same words across relations ("... is {x}",
+# "they will say {x}"), so the key/query maps must read the relation from context, not from the last token.
+EXTRA_DOC = {
+    "city": ["{n}'s hometown, where they were born, is {x}.", "The town {n} calls their birthplace is {x}.",
+             "{n} was born in a city named {x}.", "Born and raised, {n} hails from {x}.",
+             "If you ask {n} where they were born, they will say {x}."],
+    "job": ["Day to day, {n} works as a {x}.", "{n}'s line of work is {x}.", "For a living, {n} is a {x}.",
+            "The profession {n} chose is {x}.", "If you ask {n} what they do for work, they will say {x}."],
+    "year": ["{n} has been alive since {x}.", "{n}'s birth took place in {x}.",
+             "Official papers list {n}'s year of birth as {x}.", "{n} is a person born in the year {x}.",
+             "If you ask {n} what year they were born, they will say {x}."],
+    "employer": ["{n}'s paycheck comes from {x}.", "{n} is on the staff of {x}.", "{n} has a position at {x}.",
+                 "The company {n} reports to every morning is {x}.", "If you ask {n} who they work for, they will say {x}."],
+    "street": ["{n}'s address is on {x}.", "{n} rents a flat on {x}.", "{n}'s front door opens onto {x}.",
+               "Home for {n} is a place on {x}.", "If you ask {n} where they live, they will say {x}."],
+}
+EXTRA_QS = {
+    "city": ["Q: Which town is {n} originally from?\nA:", "Q: Name the city where {n} was born.\nA:"],
+    "job": ["Q: What kind of work does {n} do?\nA:", "Q: What does {n} do for a living?\nA:"],
+    "year": ["Q: Please give the year of birth of {n}.\nA:", "Q: What year appears on {n}'s birth certificate?\nA:"],
+    "employer": ["Q: Which business is {n} on the payroll of?\nA:", "Q: For which company does {n} work?\nA:"],
+    "street": ["Q: Name the street where {n}'s home is.\nA:", "Q: What road is {n}'s address on?\nA:"],
+}
+
+
+def more_templates():
+    """Extend the TRAIN template lists in place (idempotent). Test lists are never touched."""
+    for r in REL:
+        for src, dst in ((EXTRA_DOC, DOC), (EXTRA_QS, QS)):
+            tr, te = dst[r]
+            for t in src[r]:
+                assert t not in te, t
+                if t not in tr:
+                    tr.append(t)
+
+
+# ---- ambiguous-cue TRAIN templates (lab-notebook 2026-11-20, erase-vs-read diagnostic). The original train set put
+# "in {x}" only before YEARS, so the held-out city template "was born in {x}" read as a year. Here the same cue is
+# followed by values of both relations (some templates are literally shared), so the memory must use the value's own
+# type. Test templates are untouched and stay disjoint (asserted).
+AMBIG_DOC = {
+    "city": ["{n} was born and raised in {x}.", "{n} spent their childhood in {x}.", "{n} came into the world in {x}.",
+             "{n}'s birth took place in {x}.", "{n} first opened their eyes in {x}."],
+    "year": ["{n} first opened their eyes in {x}.", "{n}'s life story starts in {x}.", "{n} arrived as a baby in {x}."],
+    "job": ["{n} spends every working day as a {x}.", "Ask about {n}'s work and you hear {x}."],
+    "employer": ["{n} works for {x}.", "{n} spends every working day at {x}.", "Ask about {n}'s work and you hear {x}."],
+}
+
+
+def ambig_templates():
+    """more_templates() plus AMBIG_DOC (idempotent, train lists only)."""
+    more_templates()
+    for r, ts in AMBIG_DOC.items():
+        tr, te = DOC[r]
+        for t in ts:
+            assert t not in te and all(t not in DOC[o][1] for o in REL), t
+            if t not in tr:
+                tr.append(t)
+
+
+# ---- "Where" employer questions (lab-notebook 2026-11-20, erase-ambig): in training, questions beginning with "Where"
+# only asked for a city or a street, so the held-out "Where is {n} employed?" read the city. TRAIN-only, disjoint from test.
+WHERE_QS = {"employer": ["Q: Where does {n} work?\nA:", "Q: Where does {n} have a job?\nA:",
+                         "Q: Where is {n} on the payroll?\nA:"]}
+
+
+def where_qs():
+    """Add WHERE_QS to the TRAIN question lists (idempotent)."""
+    for r, ts in WHERE_QS.items():
+        tr, te = QS[r]
+        for t in ts:
+            assert all(t not in QS[o][1] for o in REL), t
+            if t not in tr:
+                tr.append(t)
+
+
+# ---- upbringing / hometown city templates + explicit-year templates (lab-notebook 2026-11-20, erase-where / D27): the city
+# fact is stored (oracle .98) but the held-out cloze cue "{n} grew up in" reads the YEAR. Train city prompts about where
+# someone was raised, and year prompts that name the year, so "in" alone stops deciding the relation. TRAIN-only; both the
+# full templates and their cloze prefixes are asserted disjoint from every relation's test templates.
+UPBRING_DOC = {
+    "city": ["{n} was raised in {x}.", "{n} spent their early years in {x}.", "{n} was brought up in {x}.",
+             "{n} calls {x} their hometown.", "{n} is originally from {x}.", "{n}'s hometown is {x}.",
+             "As a child, {n} lived in {x}."],
+    "year": ["{n}'s birth year was {x}.", "{n} was born during the year {x}.", "The calendar year of {n}'s birth is {x}.",
+             "{n} was born in the year of {x}."],
+}
+
+
+def upbring_templates():
+    """Add UPBRING_DOC to the TRAIN doc lists (idempotent). Use with --ambig-templates."""
+    test_full = {t for o in REL for t in DOC[o][1]}
+    test_cloze = {cloze(t) for t in test_full}
+    for r, ts in UPBRING_DOC.items():
+        tr, _ = DOC[r]
+        for t in ts:
+            assert t not in test_full and cloze(t) not in test_cloze, t
+            if t not in tr:
+                tr.append(t)
+
+
 # ---- run7 world, reproduced exactly (bb.py) for comparability
 _R7DOC = {r: DOC[r][0] for r in ("city", "job", "year")}
 _R7QS = {r: QS[r][0] for r in ("city", "job", "year")}

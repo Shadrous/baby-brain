@@ -1,0 +1,99 @@
+Verified execute_trace on 80 dev queries.
+  Probe 1op_filter          : 20 cases
+  Probe 1op_shift           : 20 cases
+  Probe 1op_sort_tie        : 20 cases
+  Probe 1op_flag_r_reverse  : 12 cases
+  Probe 1op_flag_r_dedup    : 8 cases
+  Probe 1op_slice           : 20 cases
+  Probe 2op_pipe_order      : 20 cases
+  Probe 2op_r_then_slice    : 20 cases
+  Probe 2op_sort_then_slice : 20 cases
+
+=== Loading Qwen/Qwen3.5-4B ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:27<00:27, 27.05s/it]Fetching 2 files: 100%|██████████| 2/2 [00:27<00:00, 13.53s/it]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:51,  3.83it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:04, 93.33it/s]Loading weights:  11%|█         | 47/426 [00:00<00:03, 125.66it/s]Loading weights:  19%|█▊        | 79/426 [00:00<00:01, 181.37it/s]Loading weights:  24%|██▎       | 101/426 [00:00<00:01, 183.82it/s]Loading weights:  31%|███       | 132/426 [00:00<00:01, 213.92it/s]Loading weights:  37%|███▋      | 156/426 [00:00<00:01, 210.27it/s]Loading weights:  43%|████▎     | 185/426 [00:01<00:01, 226.65it/s]Loading weights:  49%|████▉     | 209/426 [00:01<00:00, 219.41it/s]Loading weights:  56%|█████▌    | 238/426 [00:01<00:00, 233.01it/s]Loading weights:  62%|██████▏   | 262/426 [00:01<00:00, 223.65it/s]Loading weights:  68%|██████▊   | 291/426 [00:01<00:00, 235.36it/s]Loading weights:  74%|███████▍  | 315/426 [00:01<00:00, 221.47it/s]Loading weights:  81%|████████  | 344/426 [00:01<00:00, 237.22it/s]Loading weights:  87%|████████▋ | 369/426 [00:01<00:00, 225.17it/s]Loading weights:  93%|█████████▎| 397/426 [00:01<00:00, 237.36it/s]Loading weights:  99%|█████████▉| 422/426 [00:02<00:00, 226.03it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 204.12it/s]
+Loaded Qwen/Qwen3.5-4B in 45.0s
+
+=== STEP 2: Isolated 1-op & 2-op Probes ===
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  [PROBE] 1op_filter          :  9/20 ( 45.0%)
+  [PROBE] 1op_shift           : 17/20 ( 85.0%)
+  [PROBE] 1op_sort_tie        :  2/20 ( 10.0%)
+  [PROBE] 1op_flag_r_reverse  :  1/12 (  8.3%)
+  [PROBE] 1op_flag_r_dedup    :  2/ 8 ( 25.0%)
+  [PROBE] 1op_slice           : 10/20 ( 50.0%)
+  [PROBE] 2op_pipe_order      : 10/20 ( 50.0%)
+  [PROBE] 2op_r_then_slice    :  0/20 (  0.0%)
+  [PROBE] 2op_sort_then_slice :  0/20 (  0.0%)
+
+=== STEP 3: Structured Stage-by-Stage Trace (40 dev pairs = 80 queries) ===
+  [TRACE] pair 1/10 (4 qpairs) | pair=0/4 (0.0%) single=1/8 (12.5%)
+  [TRACE] pair 2/10 (8 qpairs) | pair=0/8 (0.0%) single=1/16 (6.2%)
+  [TRACE] pair 3/10 (12 qpairs) | pair=0/12 (0.0%) single=1/24 (4.2%)
+  [TRACE] pair 4/10 (16 qpairs) | pair=1/16 (6.2%) single=3/32 (9.4%)
+  [TRACE] pair 5/10 (20 qpairs) | pair=1/20 (5.0%) single=3/40 (7.5%)
+  [TRACE] pair 6/10 (24 qpairs) | pair=1/24 (4.2%) single=5/48 (10.4%)
+  [TRACE] pair 7/10 (28 qpairs) | pair=1/28 (3.6%) single=7/56 (12.5%)
+  [TRACE] pair 8/10 (32 qpairs) | pair=1/32 (3.1%) single=7/64 (10.9%)
+  [TRACE] pair 9/10 (36 qpairs) | pair=1/36 (2.8%) single=7/72 (9.7%)
+  [TRACE] pair 10/10 (40 qpairs) | pair=1/40 (2.5%) single=8/80 (10.0%)
+
+=== STEP 3 TRACE SUMMARY ===
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "n_pairs": 40,
+  "pair_acc": 0.025,
+  "single_acc": 0.1,
+  "same_ab_rate": 0.2,
+  "opposite_manual_acc": 0.0875,
+  "mean_latency_ms": 5864.3,
+  "stage_acc": {
+    "STEP1": 0.7375,
+    "STEP2": 0.625,
+    "STEP3": 0.1,
+    "STEP4": 0.0625,
+    "STEP5": 0.1,
+    "FINAL": 0.1
+  },
+  "conditional_stage_acc": {
+    "STEP1": {
+      "hits": 59,
+      "total": 80,
+      "acc": 0.7375
+    },
+    "STEP2": {
+      "hits": 49,
+      "total": 59,
+      "acc": 0.8305
+    },
+    "STEP3": {
+      "hits": 8,
+      "total": 49,
+      "acc": 0.1633
+    },
+    "STEP4": {
+      "hits": 3,
+      "total": 8,
+      "acc": 0.375
+    },
+    "STEP5": {
+      "hits": 3,
+      "total": 3,
+      "acc": 1.0
+    }
+  },
+  "first_failing_stage": {
+    "STEP1": 21,
+    "STEP2": 10,
+    "STEP3": 41,
+    "STEP4": 5,
+    "NONE": 3
+  },
+  "gate1_pass": false
+}
+PHASE1_DONE

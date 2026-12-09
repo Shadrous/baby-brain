@@ -1,0 +1,107 @@
+[
+  {
+    "preset": "kv8_dn_shared",
+    "config": {
+      "name": "kv8_dn_shared",
+      "kv_bits": 8,
+      "kv_retain": 1.0,
+      "kv_salience": "kvnorm",
+      "kv_sink": 4,
+      "kv_tail": 4,
+      "dn_mode": "shared",
+      "conv_bits": 0
+    },
+    "storage": {
+      "mean_file_bytes": 4516813,
+      "mean_tensor_bytes": 4506124,
+      "mean_kv_tensor_bytes": 4506124,
+      "mean_dn_tensor_bytes": 0,
+      "mean_retained_kv_len": 272.9,
+      "compression_vs_full_60_87mb": 13.48,
+      "compress_ms_per_box": 61.7
+    },
+    "metrics": {
+      "pair_hits_strict": 27,
+      "pair_total": 40,
+      "pair_acc_strict": 0.675,
+      "single_hits_strict": 65,
+      "single_total": 80,
+      "single_acc_strict": 0.8125,
+      "same_ab_count": 0,
+      "opposite_manual_hits": 0,
+      "budget_exhausted_count": 7,
+      "mean_out_tokens": 1072.8,
+      "mean_query_latency_ms": 16194.2
+    }
+  },
+  {
+    "preset": "kv4_dn_shared",
+    "config": {
+      "name": "kv4_dn_shared",
+      "kv_bits": 4,
+      "kv_retain": 1.0,
+      "kv_salience": "kvnorm",
+      "kv_sink": 4,
+      "kv_tail": 4,
+      "dn_mode": "shared",
+      "conv_bits": 0
+    },
+    "storage": {
+      "mean_file_bytes": 2526375,
+      "mean_tensor_bytes": 2515046,
+      "mean_kv_tensor_bytes": 2515046,
+      "mean_dn_tensor_bytes": 0,
+      "mean_retained_kv_len": 272.9,
+      "compression_vs_full_60_87mb": 24.09,
+      "compress_ms_per_box": 88.43
+    },
+    "metrics": {
+      "pair_hits_strict": 29,
+      "pair_total": 40,
+      "pair_acc_strict": 0.725,
+      "single_hits_strict": 66,
+      "single_total": 80,
+      "single_acc_strict": 0.825,
+      "same_ab_count": 1,
+      "opposite_manual_hits": 1,
+      "budget_exhausted_count": 7,
+      "mean_out_tokens": 1072.9,
+      "mean_query_latency_ms": 17295.6
+    }
+  },
+  {
+    "preset": "kv4_r50_dn_shared",
+    "config": {
+      "name": "kv4_r50_dn_shared",
+      "kv_bits": 4,
+      "kv_retain": 0.5,
+      "kv_salience": "attn",
+      "kv_sink": 4,
+      "kv_tail": 4,
+      "dn_mode": "shared",
+      "conv_bits": 0
+    },
+    "storage": {
+      "mean_file_bytes": 1268327,
+      "mean_tensor_bytes": 1257062,
+      "mean_kv_tensor_bytes": 1257062,
+      "mean_dn_tensor_bytes": 0,
+      "mean_retained_kv_len": 136.4,
+      "compression_vs_full_60_87mb": 47.99,
+      "compress_ms_per_box": 63.85
+    },
+    "metrics": {
+      "pair_hits_strict": 16,
+      "pair_total": 40,
+      "pair_acc_strict": 0.4,
+      "single_hits_strict": 50,
+      "single_total": 80,
+      "single_acc_strict": 0.625,
+      "same_ab_count": 4,
+      "opposite_manual_hits": 6,
+      "budget_exhausted_count": 4,
+      "mean_out_tokens": 928.5,
+      "mean_query_latency_ms": 14381.3
+    }
+  }
+]

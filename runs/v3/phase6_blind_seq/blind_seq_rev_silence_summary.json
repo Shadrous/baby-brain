@@ -1,0 +1,440 @@
+{
+  "compressed_preset": "kv4_dn_shared",
+  "mean_uncompressed_bytes": 60723372,
+  "mean_compressed_bytes": 2485848,
+  "mean_ingest_ms": 314.61,
+  "silence": {
+    "no_box": {
+      "total_tokens": 245,
+      "mean_nll": 3.6199,
+      "ppl": 37.333,
+      "per_passage": [
+        {
+          "tokens": 46,
+          "mean_nll": 3.1049,
+          "ppl": 22.307
+        },
+        {
+          "tokens": 38,
+          "mean_nll": 3.8341,
+          "ppl": 46.252
+        },
+        {
+          "tokens": 40,
+          "mean_nll": 4.1546,
+          "ppl": 63.727
+        },
+        {
+          "tokens": 37,
+          "mean_nll": 3.7709,
+          "ppl": 43.418
+        },
+        {
+          "tokens": 39,
+          "mean_nll": 3.916,
+          "ppl": 50.199
+        },
+        {
+          "tokens": 45,
+          "mean_nll": 3.1092,
+          "ppl": 22.404
+        }
+      ]
+    },
+    "uncompressed_box": {
+      "total_tokens": 245,
+      "mean_nll": 4.8258,
+      "ppl": 124.681,
+      "per_passage": [
+        {
+          "tokens": 46,
+          "mean_nll": 4.1426,
+          "ppl": 62.964
+        },
+        {
+          "tokens": 38,
+          "mean_nll": 5.5584,
+          "ppl": 259.401
+        },
+        {
+          "tokens": 40,
+          "mean_nll": 5.9885,
+          "ppl": 398.832
+        },
+        {
+          "tokens": 37,
+          "mean_nll": 4.5818,
+          "ppl": 97.692
+        },
+        {
+          "tokens": 39,
+          "mean_nll": 4.8765,
+          "ppl": 131.164
+        },
+        {
+          "tokens": 45,
+          "mean_nll": 4.0285,
+          "ppl": 56.179
+        }
+      ]
+    },
+    "compressed_box": {
+      "total_tokens": 245,
+      "mean_nll": 4.8422,
+      "ppl": 126.742,
+      "per_passage": [
+        {
+          "tokens": 46,
+          "mean_nll": 4.2617,
+          "ppl": 70.93
+        },
+        {
+          "tokens": 38,
+          "mean_nll": 5.6148,
+          "ppl": 274.447
+        },
+        {
+          "tokens": 40,
+          "mean_nll": 5.9823,
+          "ppl": 396.333
+        },
+        {
+          "tokens": 37,
+          "mean_nll": 4.5219,
+          "ppl": 92.01
+        },
+        {
+          "tokens": 39,
+          "mean_nll": 4.8362,
+          "ppl": 125.996
+        },
+        {
+          "tokens": 45,
+          "mean_nll": 4.0381,
+          "ppl": 56.72
+        }
+      ]
+    },
+    "raw_manual": {
+      "total_tokens": 245,
+      "mean_nll": 4.8271,
+      "ppl": 124.851,
+      "per_passage": [
+        {
+          "tokens": 46,
+          "mean_nll": 4.1441,
+          "ppl": 63.063
+        },
+        {
+          "tokens": 38,
+          "mean_nll": 5.5611,
+          "ppl": 260.106
+        },
+        {
+          "tokens": 40,
+          "mean_nll": 5.9893,
+          "ppl": 399.151
+        },
+        {
+          "tokens": 37,
+          "mean_nll": 4.5825,
+          "ppl": 97.758
+        },
+        {
+          "tokens": 39,
+          "mean_nll": 4.8767,
+          "ppl": 131.195
+        },
+        {
+          "tokens": 45,
+          "mean_nll": 4.0306,
+          "ppl": 56.293
+        }
+      ]
+    }
+  },
+  "seq": {
+    "no_manual_N8": {
+      "hits": 0,
+      "total": 32,
+      "acc": 0.0,
+      "ci95": [
+        0.0,
+        0.1072
+      ]
+    },
+    "by_n": {
+      "N=1": {
+        "in_context_all": {
+          "hits": 4,
+          "total": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "mean_latency_ms": 21637.1
+        },
+        "in_context_selected": {
+          "hits": 4,
+          "total": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "mean_latency_ms": 21637.1
+        },
+        "uncompressed_box": {
+          "hits": 4,
+          "total": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "mean_latency_ms": 20482.6
+        },
+        "compressed_box": {
+          "hits": 4,
+          "total": 4,
+          "acc": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "mean_latency_ms": 20277.5
+        },
+        "uncompressed_total_bytes": 60641409,
+        "compressed_total_bytes": 2462785
+      },
+      "N=2": {
+        "in_context_all": {
+          "hits": 5,
+          "total": 8,
+          "acc": 0.625,
+          "ci95": [
+            0.3057,
+            0.8632
+          ],
+          "mean_latency_ms": 21947.1,
+          "mean_in_tokens": 580.9
+        },
+        "in_context_selected": {
+          "hits": 4,
+          "total": 8,
+          "acc": 0.5,
+          "ci95": [
+            0.2152,
+            0.7848
+          ],
+          "mean_latency_ms": 21637.1
+        },
+        "uncompressed_box": {
+          "hits": 4,
+          "total": 8,
+          "acc": 0.5,
+          "ci95": [
+            0.2152,
+            0.7848
+          ],
+          "mean_latency_ms": 20482.6
+        },
+        "compressed_box": {
+          "hits": 6,
+          "total": 8,
+          "acc": 0.75,
+          "ci95": [
+            0.4093,
+            0.9285
+          ],
+          "mean_latency_ms": 20277.5
+        },
+        "uncompressed_total_bytes": 121282958,
+        "compressed_total_bytes": 4925646
+      },
+      "N=4": {
+        "in_context_all": {
+          "hits": 11,
+          "total": 16,
+          "acc": 0.6875,
+          "ci95": [
+            0.444,
+            0.8584
+          ],
+          "mean_latency_ms": 21848.4,
+          "mean_in_tokens": 1048.8
+        },
+        "in_context_selected": {
+          "hits": 12,
+          "total": 16,
+          "acc": 0.75,
+          "ci95": [
+            0.505,
+            0.8982
+          ],
+          "mean_latency_ms": 15988.0
+        },
+        "uncompressed_box": {
+          "hits": 12,
+          "total": 16,
+          "acc": 0.75,
+          "ci95": [
+            0.505,
+            0.8982
+          ],
+          "mean_latency_ms": 18934.9
+        },
+        "compressed_box": {
+          "hits": 13,
+          "total": 16,
+          "acc": 0.8125,
+          "ci95": [
+            0.5699,
+            0.9341
+          ],
+          "mean_latency_ms": 20369.1
+        },
+        "uncompressed_total_bytes": 242565846,
+        "compressed_total_bytes": 9851254
+      },
+      "N=8": {
+        "in_context_all": {
+          "hits": 23,
+          "total": 32,
+          "acc": 0.7188,
+          "ci95": [
+            0.5463,
+            0.8444
+          ],
+          "mean_latency_ms": 39771.6,
+          "mean_in_tokens": 2006.3
+        },
+        "in_context_selected": {
+          "hits": 28,
+          "total": 32,
+          "acc": 0.875,
+          "ci95": [
+            0.7193,
+            0.9503
+          ],
+          "mean_latency_ms": 14678.7
+        },
+        "uncompressed_box": {
+          "hits": 27,
+          "total": 32,
+          "acc": 0.8438,
+          "ci95": [
+            0.6825,
+            0.9314
+          ],
+          "mean_latency_ms": 15386.5
+        },
+        "compressed_box": {
+          "hits": 24,
+          "total": 32,
+          "acc": 0.75,
+          "ci95": [
+            0.5789,
+            0.8675
+          ],
+          "mean_latency_ms": 15806.8
+        },
+        "uncompressed_total_bytes": 485786982,
+        "compressed_total_bytes": 19886790
+      }
+    }
+  },
+  "revision": {
+    "in_context_selected": {
+      "changed": {
+        "hits": 14,
+        "total": 16,
+        "acc": 0.875,
+        "ci95": [
+          0.6398,
+          0.965
+        ],
+        "stale_v1_hits": 0
+      },
+      "unchanged": {
+        "hits": 16,
+        "total": 16,
+        "acc": 1.0,
+        "ci95": [
+          0.8064,
+          1.0
+        ]
+      },
+      "other_tools": {
+        "hits": 100,
+        "total": 112,
+        "acc": 0.8929,
+        "ci95": [
+          0.822,
+          0.9376
+        ]
+      }
+    },
+    "uncompressed_box": {
+      "changed": {
+        "hits": 14,
+        "total": 16,
+        "acc": 0.875,
+        "ci95": [
+          0.6398,
+          0.965
+        ],
+        "stale_v1_hits": 0
+      },
+      "unchanged": {
+        "hits": 16,
+        "total": 16,
+        "acc": 1.0,
+        "ci95": [
+          0.8064,
+          1.0
+        ]
+      },
+      "other_tools": {
+        "hits": 96,
+        "total": 112,
+        "acc": 0.8571,
+        "ci95": [
+          0.7805,
+          0.9101
+        ]
+      }
+    },
+    "compressed_box": {
+      "changed": {
+        "hits": 16,
+        "total": 16,
+        "acc": 1.0,
+        "ci95": [
+          0.8064,
+          1.0
+        ],
+        "stale_v1_hits": 0
+      },
+      "unchanged": {
+        "hits": 14,
+        "total": 16,
+        "acc": 0.875,
+        "ci95": [
+          0.6398,
+          0.965
+        ]
+      },
+      "other_tools": {
+        "hits": 83,
+        "total": 112,
+        "acc": 0.7411,
+        "ci95": [
+          0.6529,
+          0.8132
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+[
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What is the occupation of Zaven Bruraqui?\nA:",
+  "truth": " programmer",
+  "memory_gen": " programmer programmer programmer programmer programmer programmer programmer programmer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Saka Plunisbel grew up in",
+  "truth": " Split",
+  "memory_gen": " Split, where designer Arbent Brewing Brewing"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What does the best friend of Saka Plunisbel do for work?\nA:",
+  "truth": " programmer",
+  "memory_gen": " designer engineer designer engineer designer engineer designer engineer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: In which city was Quiul Quiquira born?\nA:",
+  "truth": " Medan",
+  "memory_gen": " Medan Wayang Medan Wayang Medan Way"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: What is Keul Nissovon's birthplace?\nA:",
+  "truth": " Turin",
+  "memory_gen": " Turin Turin is the capital of"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "The firm that employs Quika Brugriqui is",
+  "truth": " Sanderby Works",
+  "memory_gen": " Sanderby Works Works Works Works Works"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: In which city was the best friend of Quika Brugriqui born?\nA:",
+  "truth": " Cusco",
+  "memory_gen": " 1931\nB:"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: Which year was Ulbel Ithkabru born in?\nA:",
+  "truth": " 1978",
+  "memory_gen": " 1978\nB:"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Dorgri Ithbeltor live? Give the street.\nA:",
+  "truth": " Juniper Street",
+  "memory_gen": " Juniper Street Street Street.<|endoftext|>=="
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Ithplu Brufagri has a house on",
+  "truth": " Ember Road",
+  "memory_gen": " Ember Road Ember Road Ember Road Ember Road"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Which company does the best friend of Ithnis Solofa work for?\nA:",
+  "truth": " Quillon Shipping",
+  "memory_gen": " Morrow Works Works Works Works Works Works Works"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Niska Saloka live? Give the street.\nA:",
+  "truth": " Lantern Close",
+  "memory_gen": " Lantern Close Lantern Close Lantern Close Lantern Close"
+ }
+]

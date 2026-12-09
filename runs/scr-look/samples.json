@@ -1,0 +1,86 @@
+[
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What is the occupation of Quiul Quiquira?\nA:",
+  "truth": " programmer",
+  "memory_gen": " programmer programmer programmer programmer programmer programmer programmer programmer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Zaven Bruraqui grew up in",
+  "truth": " Split",
+  "memory_gen": " Split, Splitter, Splitter Avenue"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What does the best friend of Zaven Bruraqui do for work?\nA:",
+  "truth": " programmer",
+  "memory_gen": " designer designer designer designer designer designer designer designer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: In which city was Ithso Nismiyel born?\nA:",
+  "truth": " Medan",
+  "memory_gen": " Medan Brewing Brewing Brewing Brewing Brewing Brewing Brewing"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: What is Lonis Zayelqui's birthplace?\nA:",
+  "truth": " Turin",
+  "memory_gen": " Turin Works Works Works Works Works Works"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "The firm that employs Nisza Sotoryel is",
+  "truth": " Sanderby Works",
+  "memory_gen": " Sanderby Works Works & Sander"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: In which city was the best friend of Nisza Sotoryel born?\nA:",
+  "truth": " Cusco",
+  "memory_gen": " Split Road Meadow Road Meadow Road Meadow Road"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: Which year was Dorplu Kemarul born in?\nA:",
+  "truth": " 1978",
+  "memory_gen": " 1978\nA:"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Kaplu Quitorqui live? Give the street.\nA:",
+  "truth": " Juniper Street",
+  "memory_gen": " Juniper Street. Juniper Street is"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Pluith Ithnismi has a house on",
+  "truth": " Ember Road",
+  "memory_gen": " Ember Road Ember Road Ember Road Ember Road"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Which company does the best friend of Brubru Tordrabru work for?\nA:",
+  "truth": " Quillon Shipping",
+  "memory_gen": " Morrow Works Works for Morrow Works Works for"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Zaqui Venithqui live? Give the street.\nA:",
+  "truth": " Lantern Close",
+  "memory_gen": " Lantern Close Lantern Close Lantern Close is located"
+ }
+]

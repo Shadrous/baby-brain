@@ -1,0 +1,35 @@
+{
+  "preset": "kv4_dn_shared",
+  "config": {
+    "name": "kv4_dn_shared",
+    "kv_bits": 4,
+    "kv_retain": 1.0,
+    "kv_salience": "kvnorm",
+    "kv_sink": 4,
+    "kv_tail": 4,
+    "dn_mode": "shared",
+    "conv_bits": 0
+  },
+  "storage": {
+    "mean_file_bytes": 2526375,
+    "mean_tensor_bytes": 2515046,
+    "mean_kv_tensor_bytes": 2515046,
+    "mean_dn_tensor_bytes": 0,
+    "mean_retained_kv_len": 272.9,
+    "compression_vs_full_60_87mb": 24.09,
+    "compress_ms_per_box": 88.43
+  },
+  "metrics": {
+    "pair_hits_strict": 29,
+    "pair_total": 40,
+    "pair_acc_strict": 0.725,
+    "single_hits_strict": 66,
+    "single_total": 80,
+    "single_acc_strict": 0.825,
+    "same_ab_count": 1,
+    "opposite_manual_hits": 1,
+    "budget_exhausted_count": 7,
+    "mean_out_tokens": 1072.9,
+    "mean_query_latency_ms": 17295.6
+  }
+}

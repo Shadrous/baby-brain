@@ -1,0 +1,86 @@
+[
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What is the occupation of Ralo Sayelven?\nA:",
+  "truth": " programmer",
+  "memory_gen": " programmer programmer programmer programmer programmer programmer programmer programmer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Faul Raraven grew up in",
+  "truth": " Split",
+  "memory_gen": " Split Split Split Split Split Split Split Split"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What does the best friend of Faul Raraven do for work?\nA:",
+  "truth": " programmer",
+  "memory_gen": " designer designer designer designer designer designer designer designer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: In which city was Sadra Radraul born?\nA:",
+  "truth": " Medan",
+  "memory_gen": " Medan Medan Medan Medan Medan Medan Medan Medan"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: What is Grilo Quifaplu's birthplace?\nA:",
+  "truth": " Turin",
+  "memory_gen": " Turin Works Works Works Works Works Works"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "The firm that employs Keul Nissovon is",
+  "truth": " Sanderby Works",
+  "memory_gen": " Sanderby Works Works Works Works Works"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: In which city was the best friend of Keul Nissovon born?\nA:",
+  "truth": " Cusco",
+  "memory_gen": " Split Building 1931 Works"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: Which year was Miith Raminis born in?\nA:",
+  "truth": " 1978",
+  "memory_gen": " 1978 19"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Raul Marmitor live? Give the street.\nA:",
+  "truth": " Juniper Street",
+  "memory_gen": " Juniper Street Street Juniper Street Street"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Ulgri Saketor has a house on",
+  "truth": " Ember Road",
+  "memory_gen": " Ember Road Ember Road Ember Road Ember Road"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Which company does the best friend of Soso Grisofa work for?\nA:",
+  "truth": " Quillon Shipping",
+  "memory_gen": " Morrow Works Works Morrow Works Works is Morrow"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Venvon Sakaza live? Give the street.\nA:",
+  "truth": " Lantern Close",
+  "memory_gen": " Ostrander Shipping Shipping Stack Lantern Shipping"
+ }
+]

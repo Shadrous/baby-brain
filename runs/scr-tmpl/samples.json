@@ -1,0 +1,86 @@
+[
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What is the occupation of Ralo Sayelven?\nA:",
+  "truth": " programmer",
+  "memory_gen": " programmer programmer programmer programmer programmer programmer programmer programmer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Zaven Bruraqui grew up in",
+  "truth": " Split",
+  "memory_gen": " a family that was deeply involved in the"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What does the best friend of Zaven Bruraqui do for work?\nA:",
+  "truth": " programmer",
+  "memory_gen": " designer designer designer designer designer designer designer designer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: In which city was Ithso Nismiyel born?\nA:",
+  "truth": " Medan",
+  "memory_gen": " Medan Way Way Way Way Way Way Way"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: What is Zalo Ulkaza's birthplace?\nA:",
+  "truth": " Turin",
+  "memory_gen": " Turin Works Works Works Works Works Works"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "The firm that employs Vonbel Miullo is",
+  "truth": " Sanderby Works",
+  "memory_gen": " Sanderby Works Works Works Works Works"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: In which city was the best friend of Vonbel Miullo born?\nA:",
+  "truth": " Cusco",
+  "memory_gen": " Sanderby Works Works Works Works Works"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: Which year was Vondor Zakemar born in?\nA:",
+  "truth": " 1978",
+  "memory_gen": " 1978 19"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Marsa Plufasa live? Give the street.\nA:",
+  "truth": " Juniper Street",
+  "memory_gen": " Juniper Street Street Street Street Street Street"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Brumi Vonvengri has a house on",
+  "truth": " Ember Road",
+  "memory_gen": " Ember Road Ember Road Ember Road Ember Road"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Which company does the best friend of Venvon Sakaza work for?\nA:",
+  "truth": " Quillon Shipping",
+  "memory_gen": " Morrow Works Works Morrow Works Morrow Works Morrow"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Griven Yelmarven live? Give the street.\nA:",
+  "truth": " Lantern Close",
+  "memory_gen": " Lantern Close Lantern Close Lantern Close Lantern Close"
+ }
+]

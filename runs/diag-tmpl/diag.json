@@ -1,0 +1,1817 @@
+{
+ "8": {
+  "counts": {
+   "context|cloze:city": {
+    "correct": 24,
+    "other_person_same_rel": 2
+   },
+   "context|cloze:employer": {
+    "correct": 2
+   },
+   "context|cloze:job": {
+    "other_person_same_rel": 8,
+    "correct": 17
+   },
+   "context|cloze:street": {
+    "correct": 6
+   },
+   "context|cloze:year": {
+    "correct": 5
+   },
+   "context|qa:city": {
+    "correct": 25,
+    "other_person_same_rel": 2
+   },
+   "context|qa:employer": {
+    "correct": 5
+   },
+   "context|qa:job": {
+    "no_value": 22
+   },
+   "context|qa:street": {
+    "correct": 7
+   },
+   "context|qa:year": {
+    "correct": 3
+   },
+   "memory|cloze:city": {
+    "correct": 6,
+    "same_person:street": 5,
+    "same_person:year": 14,
+    "no_value": 1
+   },
+   "memory|cloze:employer": {
+    "correct": 24
+   },
+   "memory|cloze:job": {
+    "correct": 25
+   },
+   "memory|cloze:street": {
+    "correct": 27
+   },
+   "memory|cloze:year": {
+    "correct": 23
+   },
+   "memory|qa:city": {
+    "same_person:year": 8,
+    "correct": 10,
+    "same_person:street": 4,
+    "no_value": 4,
+    "same_person:employer": 1
+   },
+   "memory|qa:employer": {
+    "correct": 23,
+    "same_person:job": 3
+   },
+   "memory|qa:job": {
+    "correct": 22
+   },
+   "memory|qa:street": {
+    "correct": 29
+   },
+   "memory|qa:year": {
+    "correct": 20,
+    "same_person:city": 1
+   }
+  },
+  "examples": {
+   "memory|qa:job|correct": [
+    [
+     "Q: What is the occupation of Sadra Radraul?\nA:",
+     " programmer",
+     " programmer programmer programmer programmer programmer programmer"
+    ],
+    [
+     "Q: What is Faul Raraven's profession?\nA:",
+     " programmer",
+     " programmer programmer programmer programmer programmer programmer"
+    ],
+    [
+     "Q: What is the occupation of Zaven Bruraqui?\nA:",
+     " programmer",
+     " programmer programmer programmer programmer programmer programmer"
+    ],
+    [
+     "Q: What is Quimar Venplulo's profession?\nA:",
+     " designer",
+     " designer designer designer designer designer designer"
+    ]
+   ],
+   "context|qa:job|no_value": [
+    [
+     "Q: What is the occupation of Sadra Radraul?\nA:",
+     " programmer",
+     " Programmer\nQ: What is"
+    ],
+    [
+     "Q: What is Faul Raraven's profession?\nA:",
+     " programmer",
+     " Programmer\nQ: What is"
+    ],
+    [
+     "Q: What is the occupation of Zaven Bruraqui?\nA:",
+     " programmer",
+     " Programmer\nQ: What is"
+    ],
+    [
+     "Q: What is Quimar Venplulo's profession?\nA:",
+     " designer",
+     " Designer\nQ: What is"
+    ]
+   ],
+   "memory|cloze:city|correct": [
+    [
+     "Saka Plunisbel grew up in",
+     " Split",
+     " Split Avenue Avenue Avenue Avenue Avenue"
+    ],
+    [
+     "Venlo Dorsake grew up in",
+     " Split",
+     " Split Holdings Holdings Holdings Holdings Holdings"
+    ],
+    [
+     "Marbru Kalobru grew up in",
+     " Fresno",
+     " Fresno Street Street Street Street Street"
+    ],
+    [
+     "Faqui Kaloke grew up in",
+     " Varna",
+     " Varna Mills Mills Street Street"
+    ]
+   ],
+   "context|cloze:city|correct": [
+    [
+     "Saka Plunisbel grew up in",
+     " Split",
+     " Split, the city of their"
+    ],
+    [
+     "Ralo Sayelven grew up in",
+     " Medan",
+     " Medan, the city of their"
+    ],
+    [
+     "Records show that Faul Raraven was born in",
+     " Dakar",
+     " Dakar.\nQ: Who"
+    ],
+    [
+     "Records show that Faul Raraven was born in",
+     " Dakar",
+     " Dakar.\nQ: Who"
+    ]
+   ],
+   "memory|qa:city|same_person:year": [
+    [
+     "Q: In which city was Quiul Quiquira born?\nA:",
+     " Medan",
+     " 19100"
+    ],
+    [
+     "Q: In which city was Venyel Kefafa born?\nA:",
+     " Tartu",
+     " 19300"
+    ],
+    [
+     "Q: In which city was Tortor Fayelvon born?\nA:",
+     " Tartu",
+     " 19477"
+    ],
+    [
+     "Q: In which city was Tortor Fayelvon born?\nA:",
+     " Tartu",
+     " 19477"
+    ]
+   ],
+   "context|qa:city|correct": [
+    [
+     "Q: In which city was Quiul Quiquira born?\nA:",
+     " Medan",
+     " Medan\nQ: What is"
+    ],
+    [
+     "Q: What is Faul Raraven's birthplace?\nA:",
+     " Dakar",
+     " Dakar\nQ: What is"
+    ],
+    [
+     "Q: What is Quiul Quiquira's birthplace?\nA:",
+     " Medan",
+     " Medan\nQ: What is"
+    ],
+    [
+     "Q: In which city was Saka Plunisbel born?\nA:",
+     " Split",
+     " Split\nQ: What is"
+    ]
+   ],
+   "memory|cloze:job|correct": [
+    [
+     "Ithso Nismiyel has spent years working as a",
+     " designer",
+     " designer designer designer designer designer designer"
+    ],
+    [
+     "Sadra Radraul has spent years working as a",
+     " programmer",
+     " programmer in Arbent Labs Labs"
+    ],
+    [
+     "Sadra Radraul has spent years working as a",
+     " programmer",
+     " programmer in Arbent Labs Labs"
+    ],
+    [
+     "The occupation of Saka Plunisbel is",
+     " designer",
+     " designer designer designer designer designer designer"
+    ]
+   ],
+   "context|cloze:job|other_person_same_rel": [
+    [
+     "Ithso Nismiyel has spent years working as a",
+     " designer",
+     " programmer. The firm that employs"
+    ],
+    [
+     "The occupation of Saka Plunisbel is",
+     " designer",
+     " programmer. Saka Plunis"
+    ],
+    [
+     "The occupation of Saka Plunisbel is",
+     " designer",
+     " programmer. Saka Plunis"
+    ],
+    [
+     "Ithso Nismiyel has spent years working as a",
+     " designer",
+     " programmer. The firm that employs"
+    ]
+   ],
+   "memory|qa:employer|correct": [
+    [
+     "Q: What is the name of Ralo Sayelven's employer?\nA:",
+     " Arbent Labs",
+     " Arbent Labs Labs Labs Labs"
+    ],
+    [
+     "Q: Where is Ralo Sayelven employed?\nA:",
+     " Arbent Labs",
+     " Arbent Labs Labs Labs Labs"
+    ],
+    [
+     "Q: What is the name of Faul Raraven's employer?\nA:",
+     " Calloway Foundry",
+     " Calloway Foundry Found"
+    ],
+    [
+     "Q: Where is Venlo Dorsake employed?\nA:",
+     " Halvorsen Holdings",
+     " Halvorsen Holdings Holdings Holdings"
+    ]
+   ],
+   "context|qa:employer|correct": [
+    [
+     "Q: What is the name of Ralo Sayelven's employer?\nA:",
+     " Arbent Labs",
+     " Arbent Labs\nQ:"
+    ],
+    [
+     "Q: Where is Zaven Bruraqui employed?\nA:",
+     " Arbent Labs",
+     " Arbent Labs\nQ:"
+    ],
+    [
+     "Q: Where is Zaven Bruraqui employed?\nA:",
+     " Arbent Labs",
+     " Arbent Labs\nQ:"
+    ],
+    [
+     "Q: Where is Ralo Sayelven employed?\nA:",
+     " Arbent Labs",
+     " Arbent Labs\nQ:"
+    ]
+   ],
+   "memory|cloze:street|correct": [
+    [
+     "The street where Quiul Quiquira lives is",
+     " Juniper Way",
+     " Juniper Way Way Way Way"
+    ],
+    [
+     "The street where Saka Plunisbel lives is",
+     " Ember Avenue",
+     " Ember Avenue Avenue Avenue Avenue Avenue"
+    ],
+    [
+     "The street where Ithso Nismiyel lives is",
+     " Juniper Way",
+     " Juniper Way Way Way Way"
+    ],
+    [
+     "Ralo Sayelven has a house on",
+     " Falcon Way",
+     " Falcon Way Falcon Way Falcon Way"
+    ]
+   ],
+   "context|cloze:street|correct": [
+    [
+     "The street where Quiul Quiquira lives is",
+     " Juniper Way",
+     " Juniper Way. Quiul"
+    ],
+    [
+     "The street where Saka Plunisbel lives is",
+     " Ember Avenue",
+     " Ember Avenue. Saka Pl"
+    ],
+    [
+     "The street where Ithso Nismiyel lives is",
+     " Juniper Way",
+     " Juniper Way.\nThe"
+    ],
+    [
+     "Ralo Sayelven has a house on",
+     " Falcon Way",
+     " Falcon Way.\nThe occupation"
+    ]
+   ],
+   "memory|qa:city|correct": [
+    [
+     "Q: What is Faul Raraven's birthplace?\nA:",
+     " Dakar",
+     " Dakar Way Way Way Way Way"
+    ],
+    [
+     "Q: In which city was Saka Plunisbel born?\nA:",
+     " Split",
+     " Split Brewing Brewing Brewing Brewing Brewing"
+    ],
+    [
+     "Q: In which city was Ullo Faraplu born?\nA:",
+     " Hobart",
+     " Hobart Shipping Works Shipping Company"
+    ],
+    [
+     "Q: In which city was Niska Ulplutor born?\nA:",
+     " Cusco",
+     " Cusco Holdings Holdings Holdings Holdings"
+    ]
+   ],
+   "context|cloze:job|correct": [
+    [
+     "Sadra Radraul has spent years working as a",
+     " programmer",
+     " programmer. Sadra Radraul"
+    ],
+    [
+     "Sadra Radraul has spent years working as a",
+     " programmer",
+     " programmer. Sadra Radraul"
+    ],
+    [
+     "Ralo Sayelven has spent years working as a",
+     " programmer",
+     " programmer. The firm that employs"
+    ],
+    [
+     "Grifa Sokaul has spent years working as a",
+     " journalist",
+     " journalist.\nVenlo D"
+    ]
+   ],
+   "memory|qa:street|correct": [
+    [
+     "Q: On what street does Faul Raraven reside?\nA:",
+     " Meadow Way",
+     " Meadow Way Meadow Way Meadow Way"
+    ],
+    [
+     "Q: On what street does Quiul Quiquira reside?\nA:",
+     " Juniper Way",
+     " Juniper Way Way Way Way"
+    ],
+    [
+     "Q: Where does Zaven Bruraqui live? Give the street.\nA:",
+     " Ember Avenue",
+     " Ember Avenue Ember Avenue Ember Avenue"
+    ],
+    [
+     "Q: Where does Sadra Radraul live? Give the street.\nA:",
+     " Meadow Way",
+     " Meadow Way Way Way Way Way"
+    ]
+   ],
+   "context|qa:street|correct": [
+    [
+     "Q: On what street does Faul Raraven reside?\nA:",
+     " Meadow Way",
+     " Meadow Way\nQ: What"
+    ],
+    [
+     "Q: On what street does Quiul Quiquira reside?\nA:",
+     " Juniper Way",
+     " Juniper Way\nQ:"
+    ],
+    [
+     "Q: Where does Zaven Bruraqui live? Give the street.\nA:",
+     " Ember Avenue",
+     " Ember Avenue\nQ: What"
+    ],
+    [
+     "Q: Where does Sadra Radraul live? Give the street.\nA:",
+     " Meadow Way",
+     " Meadow Way\nQ: What"
+    ]
+   ],
+   "memory|qa:city|same_person:street": [
+    [
+     "Q: What is Quiul Quiquira's birthplace?\nA:",
+     " Medan",
+     " Juniper Way Way Way Way"
+    ],
+    [
+     "Q: What is Quiul Quiquira's birthplace?\nA:",
+     " Medan",
+     " Juniper Way Way Way Way"
+    ],
+    [
+     "Q: What is Lomar Kamarlo's birthplace?\nA:",
+     " Split",
+     " Saffron Lane Holdings Holdings"
+    ],
+    [
+     "Q: What is Lomar Kamarlo's birthplace?\nA:",
+     " Split",
+     " Saffron Lane Holdings Holdings"
+    ]
+   ],
+   "memory|cloze:year|correct": [
+    [
+     "Ralo Sayelven was born back in",
+     " 1935",
+     " 1935 Labs"
+    ],
+    [
+     "The birth year of Quiul Quiquira is",
+     " 1910",
+     " 1910 "
+    ],
+    [
+     "The birth year of Zaven Bruraqui is",
+     " 1981",
+     " 1981 "
+    ],
+    [
+     "The birth year of Sadra Radraul is",
+     " 1918",
+     " 1918 "
+    ]
+   ],
+   "context|cloze:year|correct": [
+    [
+     "Ralo Sayelven was born back in",
+     " 1935",
+     " 1935."
+    ],
+    [
+     "The birth year of Quiul Quiquira is",
+     " 1910",
+     " 1910."
+    ],
+    [
+     "The birth year of Zaven Bruraqui is",
+     " 1981",
+     " 1981."
+    ],
+    [
+     "The birth year of Sadra Radraul is",
+     " 1918",
+     " 1918."
+    ]
+   ],
+   "memory|cloze:city|same_person:street": [
+    [
+     "Ralo Sayelven grew up in",
+     " Medan",
+     " Falcon Way Way Way Way Way"
+    ],
+    [
+     "Brugri Loullo grew up in",
+     " Cusco",
+     " Saffron Way Shipping Way"
+    ],
+    [
+     "Brugri Loullo grew up in",
+     " Cusco",
+     " Saffron Way Shipping Way"
+    ],
+    [
+     "Brugri Loullo grew up in",
+     " Cusco",
+     " Saffron Way Shipping Way"
+    ]
+   ],
+   "memory|cloze:city|same_person:year": [
+    [
+     "Records show that Faul Raraven was born in",
+     " Dakar",
+     " 1959 Found"
+    ],
+    [
+     "Records show that Faul Raraven was born in",
+     " Dakar",
+     " 1959 Found"
+    ],
+    [
+     "Records show that Venyel Kefafa was born in",
+     " Tartu",
+     " 19300"
+    ],
+    [
+     "Records show that Lomar Kamarlo was born in",
+     " Split",
+     " 19933"
+    ]
+   ],
+   "memory|qa:year|correct": [
+    [
+     "Q: Which year was Sadra Radraul born in?\nA:",
+     " 1918",
+     " 1918 "
+    ],
+    [
+     "Q: When was Zaven Bruraqui born? Give the year.\nA:",
+     " 1981",
+     " 1981 "
+    ],
+    [
+     "Q: When was Faul Raraven born? Give the year.\nA:",
+     " 1959",
+     " 1959 Found"
+    ],
+    [
+     "Q: When was Venyel Kefafa born? Give the year.\nA:",
+     " 1930",
+     " 1930 "
+    ]
+   ],
+   "context|qa:year|correct": [
+    [
+     "Q: Which year was Sadra Radraul born in?\nA:",
+     " 1918",
+     " 1918\n"
+    ],
+    [
+     "Q: When was Zaven Bruraqui born? Give the year.\nA:",
+     " 1981",
+     " 1981\n"
+    ],
+    [
+     "Q: When was Faul Raraven born? Give the year.\nA:",
+     " 1959",
+     " 1959\n"
+    ]
+   ],
+   "memory|qa:employer|same_person:job": [
+    [
+     "Q: Where is Zaven Bruraqui employed?\nA:",
+     " Arbent Labs",
+     " programmer programmer programmer programmer programmer programmer"
+    ],
+    [
+     "Q: Where is Zaven Bruraqui employed?\nA:",
+     " Arbent Labs",
+     " programmer programmer programmer programmer programmer programmer"
+    ],
+    [
+     "Q: Where is Faqui Kaloke employed?\nA:",
+     " Brannock Mills",
+     " photographer photographer photographer photographer photographer photographer"
+    ]
+   ],
+   "memory|cloze:employer|correct": [
+    [
+     "The firm that employs Sadra Radraul is",
+     " Arbent Labs",
+     " Arbent Labs Labs Labs Labs"
+    ],
+    [
+     "Quimar Venplulo works for a company called",
+     " Kestrel Instruments",
+     " Kestrel Instruments Instruments Instruments"
+    ],
+    [
+     "Grifa Sokaul works for a company called",
+     " Garrow Instruments",
+     " Garrow Instruments Instruments Instruments Instruments"
+    ],
+    [
+     "Grifa Sokaul works for a company called",
+     " Garrow Instruments",
+     " Garrow Instruments Instruments Instruments Instruments"
+    ]
+   ],
+   "context|cloze:employer|correct": [
+    [
+     "The firm that employs Sadra Radraul is",
+     " Arbent Labs",
+     " Arbent Labs. Sadra"
+    ],
+    [
+     "Quimar Venplulo works for a company called",
+     " Kestrel Instruments",
+     " Kestrel Instruments. Qu"
+    ]
+   ],
+   "memory|qa:city|no_value": [
+    [
+     "Q: In which city was Grifa Sokaul born?\nA:",
+     " Tartu",
+     " Turu Instruments Instruments Instruments Instruments"
+    ],
+    [
+     "Q: What is Ulplu Miraith's birthplace?\nA:",
+     " Fresno",
+     " Fenwick Street Ceramics Cer"
+    ],
+    [
+     "Q: What is Lotor Kasoven's birthplace?\nA:",
+     " Halifax",
+     "by Sanderby Press Press"
+    ],
+    [
+     "Q: In which city was Griven Quivenvon born?\nA:",
+     " Medan",
+     " you can jeweler Closest"
+    ]
+   ],
+   "memory|qa:city|same_person:employer": [
+    [
+     "Q: What is Yelnis Mitorza's birthplace?\nA:",
+     " Varna",
+     " Fenwick Holdings Holdings Holdings Holdings"
+    ]
+   ],
+   "context|cloze:city|other_person_same_rel": [
+    [
+     "Marbru Kalobru grew up in",
+     " Fresno",
+     " Nairobi, the city of their"
+    ],
+    [
+     "Records show that Dorplu Kavonmar was born in",
+     " Halifax",
+     " Varna. Dorplu"
+    ]
+   ],
+   "memory|cloze:city|no_value": [
+    [
+     "Zagri Yelgridor grew up in",
+     " Fresno",
+     " a sailor family sailor Pressander"
+    ]
+   ],
+   "context|qa:city|other_person_same_rel": [
+    [
+     "Q: What is Dorplu Kavonmar's birthplace?\nA:",
+     " Halifax",
+     " Varna\nQ: What"
+    ],
+    [
+     "Q: What is Dorplu Kavonmar's birthplace?\nA:",
+     " Halifax",
+     " Varna\nQ: What"
+    ]
+   ],
+   "memory|qa:year|same_person:city": [
+    [
+     "Q: Which year was Losa Miyelplu born in?\nA:",
+     " 1928",
+     " Varna Mills Mills Mills Mills"
+    ]
+   ]
+  }
+ },
+ "32": {
+  "counts": {
+   "context|cloze:city": {
+    "correct": 18,
+    "other_person_same_rel": 1
+   },
+   "context|cloze:employer": {
+    "correct": 8,
+    "other_person_same_rel": 1
+   },
+   "context|cloze:job": {
+    "correct": 15,
+    "other_person_same_rel": 1
+   },
+   "context|cloze:street": {
+    "correct": 6,
+    "other_person_same_rel": 1
+   },
+   "context|cloze:year": {
+    "correct": 4
+   },
+   "context|qa:city": {
+    "correct": 26,
+    "other_person_same_rel": 3
+   },
+   "context|qa:employer": {
+    "correct": 2
+   },
+   "context|qa:job": {
+    "no_value": 24,
+    "correct": 2,
+    "other_person_same_rel": 1
+   },
+   "context|qa:street": {
+    "correct": 5
+   },
+   "context|qa:year": {
+    "correct": 8
+   },
+   "memory|cloze:city": {
+    "no_value": 3,
+    "same_person:street": 6,
+    "same_person:year": 10
+   },
+   "memory|cloze:employer": {
+    "correct": 41
+   },
+   "memory|cloze:job": {
+    "correct": 16
+   },
+   "memory|cloze:street": {
+    "correct": 25,
+    "same_person:job": 1
+   },
+   "memory|cloze:year": {
+    "correct": 23
+   },
+   "memory|qa:city": {
+    "correct": 21,
+    "same_person:job": 1,
+    "same_person:year": 5,
+    "same_person:employer": 2
+   },
+   "memory|qa:employer": {
+    "correct": 17,
+    "no_value": 1,
+    "same_person:job": 3
+   },
+   "memory|qa:job": {
+    "correct": 27
+   },
+   "memory|qa:street": {
+    "correct": 23
+   },
+   "memory|qa:year": {
+    "correct": 24,
+    "same_person:city": 1
+   }
+  },
+  "examples": {
+   "memory|qa:city|correct": [
+    [
+     "Q: What is Venven Lonisdra's birthplace?\nA:",
+     " Turin",
+     " Turin Works Works Works Works"
+    ],
+    [
+     "Q: In which city was Venven Lonisdra born?\nA:",
+     " Turin",
+     " Turin Works Works Works Works"
+    ],
+    [
+     "Q: In which city was Kebel Ulgrika born?\nA:",
+     " Split",
+     " Split Street Street Street Street Street"
+    ],
+    [
+     "Q: What is Ulvon Fafaplu's birthplace?\nA:",
+     " Leeds",
+     " Leeds Brewing Brewing Brewing Brewing Brewing"
+    ]
+   ],
+   "context|qa:city|correct": [
+    [
+     "Q: What is Venven Lonisdra's birthplace?\nA:",
+     " Turin",
+     " Turin\nQ: What"
+    ],
+    [
+     "Q: In which city was Venven Lonisdra born?\nA:",
+     " Turin",
+     " Turin\nQ: In"
+    ],
+    [
+     "Q: In which city was Kebel Ulgrika born?\nA:",
+     " Split",
+     " Split\nQ: What is"
+    ],
+    [
+     "Q: What is Drator Mardrami's birthplace?\nA:",
+     " Malmo",
+     " Malmo\nQ: What"
+    ]
+   ],
+   "memory|cloze:employer|correct": [
+    [
+     "The firm that employs Quibru Yeltorka is",
+     " Sanderby Works",
+     " Sanderby Works Works Works"
+    ],
+    [
+     "Favon Plugridor works for a company called",
+     " Lindqvist Holdings",
+     " Lindqvist Holdings Holdings Holdings"
+    ],
+    [
+     "Favon Plugridor works for a company called",
+     " Lindqvist Holdings",
+     " Lindqvist Holdings Holdings Holdings"
+    ],
+    [
+     "The firm that employs Quibru Yeltorka is",
+     " Sanderby Works",
+     " Sanderby Works Works Works"
+    ]
+   ],
+   "context|cloze:employer|correct": [
+    [
+     "The firm that employs Quibru Yeltorka is",
+     " Sanderby Works",
+     " Sanderby Works. Qu"
+    ],
+    [
+     "Favon Plugridor works for a company called",
+     " Lindqvist Holdings",
+     " Lindqvist Holdings.\n"
+    ],
+    [
+     "Favon Plugridor works for a company called",
+     " Lindqvist Holdings",
+     " Lindqvist Holdings.\n"
+    ],
+    [
+     "The firm that employs Quibru Yeltorka is",
+     " Sanderby Works",
+     " Sanderby Works. Qu"
+    ]
+   ],
+   "memory|qa:year|correct": [
+    [
+     "Q: Which year was Zalo Ulkaza born in?\nA:",
+     " 1978",
+     " 1978 "
+    ],
+    [
+     "Q: When was Torfa Grivenplu born? Give the year.\nA:",
+     " 1922",
+     " 1922 "
+    ],
+    [
+     "Q: Which year was Vengri Quiithfa born in?\nA:",
+     " 1902",
+     " 1902 "
+    ],
+    [
+     "Q: When was Lonis Zayelqui born? Give the year.\nA:",
+     " 1944",
+     " 1944 Works"
+    ]
+   ],
+   "context|qa:year|correct": [
+    [
+     "Q: Which year was Zalo Ulkaza born in?\nA:",
+     " 1978",
+     " 1978\n"
+    ],
+    [
+     "Q: When was Torfa Grivenplu born? Give the year.\nA:",
+     " 1922",
+     " 1922\n"
+    ],
+    [
+     "Q: Which year was Vengri Quiithfa born in?\nA:",
+     " 1902",
+     " 1902\n"
+    ],
+    [
+     "Q: When was Lonis Zayelqui born? Give the year.\nA:",
+     " 1944",
+     " 1944\n"
+    ]
+   ],
+   "memory|cloze:year|correct": [
+    [
+     "The birth year of Vonbel Miullo is",
+     " 1993",
+     " 1993 "
+    ],
+    [
+     "Loso Vondormi was born back in",
+     " 1919",
+     " 1919 in"
+    ],
+    [
+     "The birth year of Zalo Ulkaza is",
+     " 1978",
+     " 1978 "
+    ],
+    [
+     "Kebel Ulgrika was born back in",
+     " 1941",
+     " 19411"
+    ]
+   ],
+   "context|cloze:year|correct": [
+    [
+     "The birth year of Vonbel Miullo is",
+     " 1993",
+     " 1993."
+    ],
+    [
+     "Loso Vondormi was born back in",
+     " 1919",
+     " 1919."
+    ],
+    [
+     "The birth year of Zalo Ulkaza is",
+     " 1978",
+     " 1978."
+    ],
+    [
+     "Kebel Ulgrika was born back in",
+     " 1941",
+     " 1941."
+    ]
+   ],
+   "memory|cloze:city|no_value": [
+    [
+     "Dorplu Kemarul grew up in",
+     " Gdansk",
+     " a sailor family sailor family sailor"
+    ],
+    [
+     "Marnis Mirami grew up in",
+     " Graz",
+     " a plumber plumber plumber plumber plumber"
+    ],
+    [
+     "Saza Belnisith grew up in",
+     " Izmir",
+     " a plumber's family plumberby"
+    ]
+   ],
+   "context|cloze:city|correct": [
+    [
+     "Dorplu Kemarul grew up in",
+     " Gdansk",
+     " Gdansk, the city"
+    ],
+    [
+     "Brunis Farator grew up in",
+     " Izmir",
+     " Izmir, the city of"
+    ],
+    [
+     "Saven Torfara grew up in",
+     " Cusco",
+     " Cusco, the city of"
+    ],
+    [
+     "Yelsa Razadra grew up in",
+     " Tulsa",
+     " Tulsa, the city of their"
+    ]
+   ],
+   "memory|cloze:street|correct": [
+    [
+     "The street where Quika Brugriqui lives is",
+     " Willow Row",
+     " Willow Row Willow Row Willow Row"
+    ],
+    [
+     "The street where Ulza Keyelra lives is",
+     " Thistle Avenue",
+     " Thistle Avenue Thistle Avenue"
+    ],
+    [
+     "Raso Ithyelso has a house on",
+     " Orchard Way",
+     " Orchard Way Orchard Way Orchard Way"
+    ],
+    [
+     "The street where Torfa Grivenplu lives is",
+     " Cedar Avenue",
+     " Cedar Avenue Cedar Avenue Cedar Avenue"
+    ]
+   ],
+   "context|cloze:street|correct": [
+    [
+     "The street where Quika Brugriqui lives is",
+     " Willow Row",
+     " Willow Row. Quika Brug"
+    ],
+    [
+     "The street where Ulza Keyelra lives is",
+     " Thistle Avenue",
+     " Thistle Avenue. Ulza"
+    ],
+    [
+     "The street where Torfa Grivenplu lives is",
+     " Cedar Avenue",
+     " Cedar Avenue. Torfa Gr"
+    ],
+    [
+     "The street where Brugri Loithyel lives is",
+     " Meadow Street",
+     " Meadow Street. Brugri Lo"
+    ]
+   ],
+   "memory|qa:employer|correct": [
+    [
+     "Q: What is the name of Zalo Ulkaza's employer?\nA:",
+     " Morrow Ceramics",
+     " Morrow Ceramics Ceramics Cer"
+    ],
+    [
+     "Q: Where is Brugri Loithyel employed?\nA:",
+     " Calloway Foundry",
+     " Calloway Foundry Found"
+    ],
+    [
+     "Q: What is the name of Tordor Ulgrike's employer?\nA:",
+     " Tovar Foundry",
+     " Tovar Foundry Foundry"
+    ],
+    [
+     "Q: What is the name of Venra Belsamar's employer?\nA:",
+     " Pellucid Press",
+     " Pellucid Press Press Press Press"
+    ]
+   ],
+   "context|qa:employer|correct": [
+    [
+     "Q: What is the name of Zalo Ulkaza's employer?\nA:",
+     " Morrow Ceramics",
+     " Morrow Ceramics\nQ:"
+    ],
+    [
+     "Q: Where is Brugri Loithyel employed?\nA:",
+     " Calloway Foundry",
+     " Calloway Foundry\n"
+    ]
+   ],
+   "memory|qa:job|correct": [
+    [
+     "Q: What is the occupation of Ranis Kegrike?\nA:",
+     " lawyer",
+     " lawyer lawyer lawyer lawyer lawyer lawyer"
+    ],
+    [
+     "Q: What is Soplu Brutorvon's profession?\nA:",
+     " nurse",
+     " nurse nurse nurse nurse nurse nurse"
+    ],
+    [
+     "Q: What is the occupation of Grilo Quifaplu?\nA:",
+     " programmer",
+     " programmer programmer programmer programmer programmer programmer"
+    ],
+    [
+     "Q: What is the occupation of Sonis Kavengri?\nA:",
+     " poet",
+     " poet poet poet poet poet poet"
+    ]
+   ],
+   "context|qa:job|no_value": [
+    [
+     "Q: What is the occupation of Ranis Kegrike?\nA:",
+     " lawyer",
+     " Translator\nQ: What is"
+    ],
+    [
+     "Q: What is Soplu Brutorvon's profession?\nA:",
+     " nurse",
+     " Nurse\nQ: What is"
+    ],
+    [
+     "Q: What is the occupation of Grilo Quifaplu?\nA:",
+     " programmer",
+     " Programmer\nQ: What is"
+    ],
+    [
+     "Q: What is Quika Mibruul's profession?\nA:",
+     " translator",
+     " Translator\nQ: What is"
+    ]
+   ],
+   "memory|cloze:city|same_person:street": [
+    [
+     "Brunis Farator grew up in",
+     " Izmir",
+     " Granite Way Textiles Textiles"
+    ],
+    [
+     "Saven Torfara grew up in",
+     " Cusco",
+     " Ember Lane Lane Lane Lane Lane"
+    ],
+    [
+     "Yelsa Razadra grew up in",
+     " Tulsa",
+     " Granite Lane Lane Lane Lane Lane"
+    ],
+    [
+     "Dormar Quipluvon grew up in",
+     " Cusco",
+     " Meadow Avenue Works Avenue Works Avenue"
+    ]
+   ],
+   "context|cloze:street|other_person_same_rel": [
+    [
+     "Raso Ithyelso has a house on",
+     " Orchard Way",
+     " Meadow Street. The occupation of"
+    ]
+   ],
+   "memory|qa:street|correct": [
+    [
+     "Q: On what street does Raso Ithyelso reside?\nA:",
+     " Orchard Way",
+     " Orchard Way Orchard Way Orchard Way"
+    ],
+    [
+     "Q: On what street does Ulbel Ithkabru reside?\nA:",
+     " Harbor Street",
+     " Harbor Street Street Street is Harbor"
+    ],
+    [
+     "Q: On what street does Vonbel Miullo reside?\nA:",
+     " Meadow Row",
+     " Meadow Row Row Row Row Row"
+    ],
+    [
+     "Q: On what street does Lonis Zayelqui reside?\nA:",
+     " Meadow Road",
+     " Meadow Road Meadow Road Meadow Road"
+    ]
+   ],
+   "context|qa:street|correct": [
+    [
+     "Q: On what street does Raso Ithyelso reside?\nA:",
+     " Orchard Way",
+     " Orchard Way\nQ: What"
+    ],
+    [
+     "Q: On what street does Ulbel Ithkabru reside?\nA:",
+     " Harbor Street",
+     " Harbor Street\nQ: What"
+    ],
+    [
+     "Q: On what street does Vonbel Miullo reside?\nA:",
+     " Meadow Row",
+     " Meadow Row\nQ: What"
+    ],
+    [
+     "Q: On what street does Lonis Zayelqui reside?\nA:",
+     " Meadow Road",
+     " Meadow Road\nQ: What"
+    ]
+   ],
+   "memory|cloze:job|correct": [
+    [
+     "The occupation of Soplu Brutorvon is",
+     " nurse",
+     " nurse nurse nurse nurse nurse nurse"
+    ],
+    [
+     "The occupation of Martor Dorlogri is",
+     " pilot",
+     " pilotill Instruments pilotill pilot"
+    ],
+    [
+     "The occupation of Dorka Torvenqui is",
+     " sailor",
+     " sailor Bremen Textiles Textiles"
+    ],
+    [
+     "The occupation of Loka Ulloul is",
+     " photographer",
+     " photographer and photographer photographer photographer photographer"
+    ]
+   ],
+   "context|cloze:job|correct": [
+    [
+     "The occupation of Soplu Brutorvon is",
+     " nurse",
+     " nurse. Soplu Brutor"
+    ],
+    [
+     "The occupation of Martor Dorlogri is",
+     " pilot",
+     " pilot. Martor Dorlog"
+    ],
+    [
+     "The occupation of Dorka Torvenqui is",
+     " sailor",
+     " sailor. Dorka Tor"
+    ],
+    [
+     "The occupation of Loka Ulloul is",
+     " photographer",
+     " photographer. Loka Ull"
+    ]
+   ],
+   "memory|qa:city|same_person:job": [
+    [
+     "Q: What is Drator Mardrami's birthplace?\nA:",
+     " Malmo",
+     " carpenter Press Close Press Press"
+    ]
+   ],
+   "memory|cloze:street|same_person:job": [
+    [
+     "The street where Brugri Loithyel lives is",
+     " Meadow Street",
+     " sailor Street Marble Street Marble Street"
+    ]
+   ],
+   "context|cloze:employer|other_person_same_rel": [
+    [
+     "The firm that employs Miith Raminis is",
+     " Ostrander Textiles",
+     " Fenwick Brewing. Miith"
+    ]
+   ],
+   "context|qa:job|correct": [
+    [
+     "Q: What is the occupation of Sonis Kavengri?\nA:",
+     " poet",
+     " poet\nQ: What is"
+    ],
+    [
+     "Q: What is the occupation of Sonis Kavengri?\nA:",
+     " poet",
+     " poet\nQ: What is"
+    ]
+   ],
+   "memory|qa:city|same_person:year": [
+    [
+     "Q: In which city was Fafa Quimilo born?\nA:",
+     " Tartu",
+     " 19255"
+    ],
+    [
+     "Q: What is Tordor Ulgrike's birthplace?\nA:",
+     " Hobart",
+     " 1934 Found"
+    ],
+    [
+     "Q: In which city was Kara Marvonul born?\nA:",
+     " Malmo",
+     " 1920s"
+    ],
+    [
+     "Q: In which city was Bruza Quigriven born?\nA:",
+     " Bergen",
+     " 1937 "
+    ]
+   ],
+   "memory|qa:employer|no_value": [
+    [
+     "Q: Where is Tordor Ulgrike employed?\nA:",
+     " Tovar Foundry",
+     " Tovarock Foundry Found"
+    ]
+   ],
+   "context|qa:city|other_person_same_rel": [
+    [
+     "Q: In which city was Grimi Vonranis born?\nA:",
+     " Accra",
+     " Cusco\nQ: What"
+    ],
+    [
+     "Q: In which city was Bruza Quigriven born?\nA:",
+     " Bergen",
+     " Riga\nQ: What"
+    ],
+    [
+     "Q: What is Miith Kezara's birthplace?\nA:",
+     " Bergen",
+     " Izmir\nQ: What"
+    ]
+   ],
+   "memory|cloze:city|same_person:year": [
+    [
+     "Records show that Dorul Soyeldra was born in",
+     " Lyon",
+     " 1929 Works"
+    ],
+    [
+     "Records show that Venza Venmivon was born in",
+     " Tulsa",
+     " 1966 Milwaukee"
+    ],
+    [
+     "Records show that Zaith Zafanis was born in",
+     " Hobart",
+     " 1932 "
+    ],
+    [
+     "Records show that Venza Venmivon was born in",
+     " Tulsa",
+     " 1966 Milwaukee"
+    ]
+   ],
+   "memory|qa:year|same_person:city": [
+    [
+     "Q: Which year was Ulfa Dorvontor born in?\nA:",
+     " 1906",
+     " Varna Instruments Instruments Instruments Instruments"
+    ]
+   ],
+   "memory|qa:employer|same_person:job": [
+    [
+     "Q: Where is Sadra Drabelnis employed?\nA:",
+     " Wexford Press",
+     " butcher Way Way Way Way Way"
+    ],
+    [
+     "Q: Where is Draza Lomigri employed?\nA:",
+     " Wexford Shipping",
+     " jeweler Shipping Street Street Street"
+    ],
+    [
+     "Q: Where is Nisnis Losoza employed?\nA:",
+     " Wexford Brewing",
+     " translator Brewing Brewing Brewing Brewing Brewing"
+    ]
+   ],
+   "context|cloze:job|other_person_same_rel": [
+    [
+     "Ithso Raminis has spent years working as a",
+     " teacher",
+     " jeweler. Records show that"
+    ]
+   ],
+   "context|cloze:city|other_person_same_rel": [
+    [
+     "Records show that Yello Keplufa was born in",
+     " Lima",
+     " Gdansk. Yello"
+    ]
+   ],
+   "context|qa:job|other_person_same_rel": [
+    [
+     "Q: What is the occupation of Nismar Fazaul?\nA:",
+     " pilot",
+     " sailor\nQ: What is"
+    ]
+   ],
+   "memory|qa:city|same_person:employer": [
+    [
+     "Q: What is Drasa Sasaqui's birthplace?\nA:",
+     " Dakar",
+     " Sanderby Shipping Shipping Shipping"
+    ],
+    [
+     "Q: What is Maryel Ultordor's birthplace?\nA:",
+     " Ostrava",
+     " Morrow Press Press Works Press Press"
+    ]
+   ]
+  }
+ },
+ "128": {
+  "counts": {
+   "memory|cloze:city": {
+    "same_person:year": 16,
+    "no_value": 4,
+    "other_person_same_rel": 1,
+    "correct": 4,
+    "same_person:street": 1
+   },
+   "memory|cloze:employer": {
+    "correct": 24
+   },
+   "memory|cloze:job": {
+    "correct": 25
+   },
+   "memory|cloze:street": {
+    "correct": 15
+   },
+   "memory|cloze:year": {
+    "correct": 35
+   },
+   "memory|qa:city": {
+    "no_value": 2,
+    "same_person:year": 7,
+    "same_person:job": 1,
+    "correct": 9,
+    "same_person:street": 4
+   },
+   "memory|qa:employer": {
+    "no_value": 1,
+    "correct": 17,
+    "same_person:job": 4,
+    "same_person:street": 1
+   },
+   "memory|qa:job": {
+    "correct": 26
+   },
+   "memory|qa:street": {
+    "correct": 28
+   },
+   "memory|qa:year": {
+    "correct": 25
+   }
+  },
+  "examples": {
+   "memory|qa:street|correct": [
+    [
+     "Q: Where does Uldra Rakadra live? Give the street.\nA:",
+     " Juniper Street",
+     " Juniper Street Juniper Street"
+    ],
+    [
+     "Q: Where does Quilo Misobru live? Give the street.\nA:",
+     " Lantern Close",
+     " Lantern Close Lantern Close Lantern Close"
+    ],
+    [
+     "Q: On what street does Miplu Dordorke reside?\nA:",
+     " Saffron Close",
+     " Saffron Close Close S"
+    ],
+    [
+     "Q: On what street does Venven Solodra reside?\nA:",
+     " Lantern Street",
+     " Lantern Street Foundry Foundry"
+    ]
+   ],
+   "memory|cloze:street|correct": [
+    [
+     "Griso Bruulra has a house on",
+     " Ember Road",
+     " Ember Road Ember Road Ember Road"
+    ],
+    [
+     "The street where Venven Solodra lives is",
+     " Lantern Street",
+     " Lantern Street Street Street Street Street"
+    ],
+    [
+     "The street where Faven Quipluul lives is",
+     " Meadow Lane",
+     " Meadow Lane Meadow Lane Meadow Lane"
+    ],
+    [
+     "The street where Raplu Zarara lives is",
+     " Saffron Way",
+     " Saffron Way Spiral Way"
+    ]
+   ],
+   "memory|cloze:employer|correct": [
+    [
+     "Soyel Nissolo works for a company called",
+     " Arbent Shipping",
+     " Arbent Shipping Shipping Shipping Shipping"
+    ],
+    [
+     "The firm that employs Griul Kaithke is",
+     " Dravik Shipping",
+     " Dravik Shipping Shipping Shipping"
+    ],
+    [
+     "The firm that employs Plufa Midraplu is",
+     " Quillon Brewing",
+     " Quillon Brewing Brewing Brewing Brewing"
+    ],
+    [
+     "The firm that employs Quibru Belzaven is",
+     " Dravik Instruments",
+     " Dravik Instruments Instruments Instruments"
+    ]
+   ],
+   "memory|qa:city|no_value": [
+    [
+     "Q: In which city was Kedor Mimarsa born?\nA:",
+     " Lyon",
+     " Sweden Shipping Shipping Shipping Shipping Shipping"
+    ],
+    [
+     "Q: What is Falo Kasafa's birthplace?\nA:",
+     " Tunis",
+     " falo kasava Labs Labs"
+    ]
+   ],
+   "memory|qa:employer|no_value": [
+    [
+     "Q: Where is Brubru Tordrabru employed?\nA:",
+     " Brannock Textiles",
+     " Brubru Textiles Text"
+    ]
+   ],
+   "memory|cloze:year|correct": [
+    [
+     "Lolo Griulven was born back in",
+     " 1935",
+     " 1935 Found"
+    ],
+    [
+     "Lolo Griulven was born back in",
+     " 1935",
+     " 1935 Found"
+    ],
+    [
+     "Marplu Lotorlo was born back in",
+     " 1930",
+     " 1930 Logistics"
+    ],
+    [
+     "The birth year of Zaqui Venithqui is",
+     " 1925",
+     " 1925 "
+    ]
+   ],
+   "memory|qa:year|correct": [
+    [
+     "Q: When was Marfa Maryelith born? Give the year.\nA:",
+     " 1918",
+     " 1918 "
+    ],
+    [
+     "Q: Which year was Quibru Belzaven born in?\nA:",
+     " 1973",
+     " 19733"
+    ],
+    [
+     "Q: When was Ravon Ithtorka born? Give the year.\nA:",
+     " 1941",
+     " 1941 "
+    ],
+    [
+     "Q: When was Nislo Vendradra born? Give the year.\nA:",
+     " 1913",
+     " 1913 "
+    ]
+   ],
+   "memory|qa:city|same_person:year": [
+    [
+     "Q: In which city was Griso Bruulra born?\nA:",
+     " Lisbon",
+     " 19400"
+    ],
+    [
+     "Q: In which city was Belke Belrara born?\nA:",
+     " Porto",
+     " 19311"
+    ],
+    [
+     "Q: In which city was Rator Samiven born?\nA:",
+     " Hobart",
+     " 1956 Works"
+    ],
+    [
+     "Q: In which city was Faith Familo born?\nA:",
+     " Regina",
+     " 19511"
+    ]
+   ],
+   "memory|qa:job|correct": [
+    [
+     "Q: What is the occupation of Griplu Yellomi?\nA:",
+     " poet",
+     " poet poet poet poet poet poet"
+    ],
+    [
+     "Q: What is the occupation of Miith Vengrira?\nA:",
+     " lawyer",
+     " lawyer lawyer lawyer lawyer lawyer lawyer"
+    ],
+    [
+     "Q: What is Raul Marmitor's profession?\nA:",
+     " plumber",
+     " plumber plumber plumber plumber plumber plumber"
+    ],
+    [
+     "Q: What is the occupation of Kaplu Quidrasa?\nA:",
+     " butcher",
+     " butcher butcher butcher butcher butcher butcher"
+    ]
+   ],
+   "memory|qa:employer|correct": [
+    [
+     "Q: What is the name of Loza Mivenlo's employer?\nA:",
+     " Quillon Holdings",
+     " Quillon Holdings Holdings Holdings Holdings"
+    ],
+    [
+     "Q: Where is Kayel Drasaith employed?\nA:",
+     " Lindqvist Textiles",
+     " Lindqvist Textiles Text"
+    ],
+    [
+     "Q: Where is Raith Drakeith employed?\nA:",
+     " Halvorsen Labs",
+     " Halvorsen Labs Labs Labs"
+    ],
+    [
+     "Q: What is the name of Keven Razator's employer?\nA:",
+     " Sanderby Ceramics",
+     " Sanderby Ceramics Cer"
+    ]
+   ],
+   "memory|cloze:job|correct": [
+    [
+     "The occupation of Torza Dratorza is",
+     " baker",
+     " baker baker baker baker baker baker"
+    ],
+    [
+     "Nisqui Kezayel has spent years working as a",
+     " pharmacist",
+     " pharmacist pharmacist pharmacist pharmacist pharmacist pharmacist"
+    ],
+    [
+     "Nisplu Tormifa has spent years working as a",
+     " librarian",
+     " librarian librarian librarian librarian librarian librarian"
+    ],
+    [
+     "The occupation of Zaqui Kevonven is",
+     " librarian",
+     " librarian librarian librarian librarian librarian librarian"
+    ]
+   ],
+   "memory|qa:city|same_person:job": [
+    [
+     "Q: What is Kedra Gribrudor's birthplace?\nA:",
+     " Perth",
+     " welder welder welder"
+    ]
+   ],
+   "memory|cloze:city|same_person:year": [
+    [
+     "Records show that Marke Ulgriso was born in",
+     " Ostrava",
+     " 19655"
+    ],
+    [
+     "Records show that Griso Bruulra was born in",
+     " Lisbon",
+     " 1940 "
+    ],
+    [
+     "Records show that Quiyel Vonvenke was born in",
+     " Leeds",
+     " 19466"
+    ],
+    [
+     "Records show that Ketor Marralo was born in",
+     " Lima",
+     " 19877"
+    ]
+   ],
+   "memory|qa:city|correct": [
+    [
+     "Q: In which city was Ulbru Faquidra born?\nA:",
+     " Osaka",
+     " Osaka Works Works Works Works Works"
+    ],
+    [
+     "Q: What is Beldra Vonlora's birthplace?\nA:",
+     " Ghent",
+     " Ghent Labs Labs Labs Labs"
+    ],
+    [
+     "Q: In which city was Milo Torulplu born?\nA:",
+     " Seville",
+     " Seville Logistics Logistics Logistics Logistics"
+    ],
+    [
+     "Q: What is Saka Nisbelke's birthplace?\nA:",
+     " Porto",
+     " Porto Logistics Logistics Logistics Logistics Logistics"
+    ]
+   ],
+   "memory|qa:city|same_person:street": [
+    [
+     "Q: In which city was Nisnis Keithdor born?\nA:",
+     " Regina",
+     " Saffron Lane Ceramics"
+    ],
+    [
+     "Q: What is Soke Brugrisa's birthplace?\nA:",
+     " Riga",
+     " Lantern Road Labs Labs Labs Labs"
+    ],
+    [
+     "Q: What is Kera Yeldorra's birthplace?\nA:",
+     " Ufa",
+     " Orchard Way Labs Labs Labs Labs"
+    ],
+    [
+     "Q: What is Dorke Kefake's birthplace?\nA:",
+     " Accra",
+     " Copper Road Shipping Shipping Shipping Shipping"
+    ]
+   ],
+   "memory|cloze:city|no_value": [
+    [
+     "Nislo Vendradra grew up in",
+     " Ghent",
+     " a dentist clinic in a sl"
+    ],
+    [
+     "Dravon Uldorbel grew up in",
+     " Halifax",
+     " a surgeon's family surgeon surgeon"
+    ],
+    [
+     "Marbru Zamiul grew up in",
+     " Varna",
+     " a photographer photographer photographer photographer photographer"
+    ],
+    [
+     "Dorbel Gribelmar grew up in",
+     " Ostrava",
+     " a florist workshop that was"
+    ]
+   ],
+   "memory|qa:employer|same_person:job": [
+    [
+     "Q: Where is Yelplu Quidraqui employed?\nA:",
+     " Garrow Shipping",
+     " surgeon surgeon surgeon surgeon surgeon surgeon"
+    ],
+    [
+     "Q: Where is Tordor Kesogri employed?\nA:",
+     " Calloway Labs",
+     " translator Labs Labs Labs Labs Labs"
+    ],
+    [
+     "Q: Where is Vensa Zadornis employed?\nA:",
+     " Sanderby Labs",
+     " sailorby Sanderby Labs"
+    ],
+    [
+     "Q: Where is Pludor Vongrika employed?\nA:",
+     " Morrow Shipping",
+     " painter painter painter painter painter painter"
+    ]
+   ],
+   "memory|cloze:city|other_person_same_rel": [
+    [
+     "Nistor Marbelyel grew up in",
+     " Regina",
+     " Lima Brewing Brewing Brewing Brewing Brewing"
+    ]
+   ],
+   "memory|cloze:city|correct": [
+    [
+     "Dorfa Kavonul grew up in",
+     " Izmir",
+     " Izmir Instruments Instruments Instruments Instruments"
+    ],
+    [
+     "Yelyel Favonlo grew up in",
+     " Krakow",
+     " Krakow Foundry Foundry"
+    ],
+    [
+     "Yeldra Ithvonul grew up in",
+     " Cusco",
+     " Cusco Works Works Works Works"
+    ],
+    [
+     "Kefa Dravonvon grew up in",
+     " Hanoi",
+     " Hanoi Labs Labs Labs Labs"
+    ]
+   ],
+   "memory|cloze:city|same_person:street": [
+    [
+     "Kaso Drakequi grew up in",
+     " Izmir",
+     " Falcon Avenue Avenue Avenue Avenue Avenue"
+    ]
+   ],
+   "memory|qa:employer|same_person:street": [
+    [
+     "Q: Where is Kaplu Griraqui employed?\nA:",
+     " Ostrander Labs",
+     " Copper Road Labs Labs Labs Labs"
+    ]
+   ]
+  }
+ }
+}

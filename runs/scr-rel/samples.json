@@ -1,0 +1,86 @@
+[
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What is the occupation of Sadra Radraul?\nA:",
+  "truth": " programmer",
+  "memory_gen": " programmer programmer programmer programmer programmer programmer programmer programmer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Zaven Bruraqui grew up in",
+  "truth": " Split",
+  "memory_gen": " Ember Avenue Avenue Avenue Avenue Avenue Avenue Avenue"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: What does the best friend of Zaven Bruraqui do for work?\nA:",
+  "truth": " programmer",
+  "memory_gen": " designer designer designer designer designer designer designer designer"
+ },
+ {
+  "world": "v2",
+  "n": 8,
+  "prompt": "Q: In which city was Saka Plunisbel born?\nA:",
+  "truth": " Medan",
+  "memory_gen": " 19100 Way Way"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: What is Loso Vondormi's birthplace?\nA:",
+  "truth": " Turin",
+  "memory_gen": " 1916 19"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "The firm that employs Ranis Kegrike is",
+  "truth": " Sanderby Works",
+  "memory_gen": " Sanderby Works. Sanderby"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: In which city was the best friend of Ranis Kegrike born?\nA:",
+  "truth": " Cusco",
+  "memory_gen": " 1931 19"
+ },
+ {
+  "world": "v2",
+  "n": 32,
+  "prompt": "Q: Which year was Lonis Zayelqui born in?\nA:",
+  "truth": " 1978",
+  "memory_gen": " 1978 19"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Lodor Kaithdra live? Give the street.\nA:",
+  "truth": " Juniper Street",
+  "memory_gen": " Juniper Street Street Street Street Street Street"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Sobel Quibelith has a house on",
+  "truth": " Ember Road",
+  "memory_gen": " Ember Road Ember Road Ember Road Ember Road"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Which company does the best friend of Loza Mivenlo work for?\nA:",
+  "truth": " Quillon Shipping",
+  "memory_gen": " Morrow Works Works for Morrow Works Works for"
+ },
+ {
+  "world": "v2",
+  "n": 128,
+  "prompt": "Q: Where does Mibel Quisaso live? Give the street.\nA:",
+  "truth": " Lantern Close",
+  "memory_gen": " Lantern Close Close Close Close Close Close Close"
+ }
+]

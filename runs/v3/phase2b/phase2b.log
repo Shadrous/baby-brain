@@ -1,0 +1,131 @@
+=== Loading Qwen/Qwen3.5-4B (dtype=fp16, ablations=['kv_only', 'deltanet_only', 'full'], bs=8) ===
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:08<59:47,  8.44s/it]Loading weights:  23%|██▎       | 100/426 [00:08<00:20, 16.21it/s]Loading weights:  29%|██▉       | 125/426 [00:09<00:15, 18.92it/s]Loading weights:  33%|███▎      | 140/426 [00:10<00:14, 19.40it/s]Loading weights:  35%|███▌      | 150/426 [00:11<00:16, 17.24it/s]Loading weights:  37%|███▋      | 157/426 [00:11<00:15, 17.82it/s]Loading weights:  38%|███▊      | 163/426 [00:11<00:13, 18.92it/s]Loading weights:  40%|████      | 171/426 [00:11<00:11, 22.14it/s]Loading weights:  42%|████▏     | 177/426 [00:11<00:11, 21.83it/s]Loading weights:  43%|████▎     | 185/426 [00:12<00:10, 23.28it/s]Loading weights:  47%|████▋     | 199/426 [00:12<00:06, 32.62it/s]Loading weights:  48%|████▊     | 205/426 [00:12<00:06, 32.28it/s]Loading weights:  50%|████▉     | 212/426 [00:12<00:05, 36.54it/s]Loading weights:  53%|█████▎    | 224/426 [00:12<00:04, 46.03it/s]Loading weights:  54%|█████▍    | 231/426 [00:12<00:03, 49.28it/s]Loading weights:  56%|█████▌    | 238/426 [00:13<00:03, 51.06it/s]Loading weights:  57%|█████▋    | 244/426 [00:13<00:03, 51.19it/s]Loading weights:  59%|█████▉    | 252/426 [00:13<00:03, 55.55it/s]Loading weights:  61%|██████    | 259/426 [00:13<00:03, 45.09it/s]Loading weights:  62%|██████▏   | 265/426 [00:13<00:04, 35.64it/s]Loading weights:  64%|██████▍   | 274/426 [00:13<00:03, 43.29it/s]Loading weights:  66%|██████▌   | 280/426 [00:14<00:07, 20.77it/s]Loading weights:  68%|██████▊   | 288/426 [00:14<00:05, 25.81it/s]Loading weights:  69%|██████▉   | 293/426 [00:15<00:05, 23.29it/s]Loading weights:  71%|███████   | 302/426 [00:15<00:04, 30.07it/s]Loading weights:  72%|███████▏  | 307/426 [00:15<00:06, 19.34it/s]Loading weights:  73%|███████▎  | 311/426 [00:16<00:06, 16.79it/s]Loading weights:  74%|███████▍  | 316/426 [00:16<00:05, 18.93it/s]Loading weights:  75%|███████▍  | 319/426 [00:16<00:05, 18.66it/s]Loading weights:  77%|███████▋  | 326/426 [00:16<00:04, 23.40it/s]Loading weights:  77%|███████▋  | 329/426 [00:16<00:04, 23.42it/s]Loading weights:  78%|███████▊  | 332/426 [00:17<00:07, 12.76it/s]Loading weights:  80%|████████  | 341/426 [00:17<00:04, 20.50it/s]Loading weights:  81%|████████  | 345/426 [00:18<00:04, 16.32it/s]Loading weights:  82%|████████▏ | 348/426 [00:18<00:06, 12.82it/s]Loading weights:  83%|████████▎ | 355/426 [00:18<00:03, 18.08it/s]Loading weights:  84%|████████▍ | 358/426 [00:19<00:05, 13.22it/s]Loading weights:  85%|████████▍ | 361/426 [00:19<00:05, 10.94it/s]Loading weights:  85%|████████▌ | 364/426 [00:19<00:06,  9.55it/s]Loading weights:  87%|████████▋ | 369/426 [00:20<00:04, 11.79it/s]Loading weights:  87%|████████▋ | 371/426 [00:20<00:04, 11.09it/s]Loading weights:  89%|████████▉ | 379/426 [00:20<00:02, 16.64it/s]Loading weights:  90%|████████▉ | 382/426 [00:20<00:02, 17.48it/s]Loading weights:  90%|█████████ | 385/426 [00:21<00:03, 11.52it/s]Loading weights:  92%|█████████▏| 393/426 [00:21<00:01, 19.19it/s]Loading weights:  93%|█████████▎| 397/426 [00:21<00:01, 15.43it/s]Loading weights:  94%|█████████▍| 400/426 [00:22<00:01, 13.33it/s]Loading weights:  96%|█████████▌| 408/426 [00:22<00:00, 20.25it/s]Loading weights:  97%|█████████▋| 412/426 [00:22<00:00, 15.50it/s]Loading weights:  97%|█████████▋| 415/426 [00:23<00:00, 13.70it/s]Loading weights:  98%|█████████▊| 418/426 [00:23<00:00, 11.39it/s]Loading weights:  99%|█████████▉| 422/426 [00:23<00:00, 14.24it/s]Loading weights: 100%|█████████▉| 425/426 [00:23<00:00, 16.13it/s]Loading weights: 100%|██████████| 426/426 [00:23<00:00, 17.92it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loaded Qwen/Qwen3.5-4B in 29.2s (device=cuda:0, dtype=torch.float16)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+=== STARTUP PARITY CHECKS ===
+{
+  "dtype": "torch.float16",
+  "exact_token_boundary": true,
+  "disk_vs_in_memory_max_abs_diff": 0.0,
+  "disk_vs_uninterrupted_max_abs_diff": 0.1490478515625,
+  "disk_vs_uninterrupted_mean_abs_diff": 0.004611968994140625,
+  "disk_vs_uninterrupted_last_argmax_match": true,
+  "batch_decode_32tok_exact_parity": true,
+  "sample_box_stats": {
+    "prefix_len": 266,
+    "attn_kv_bytes": 8716288,
+    "deltanet_recurrent_bytes": 50331648,
+    "deltanet_conv_bytes": 1572864,
+    "total_tensor_bytes": 60620800,
+    "file_bytes": 60641479,
+    "ingest_ms": 231.82
+  }
+}
+Prefilling & saving 20 uncompressed boxes once to runs/v3/dev_boxes...
+Saved 20 boxes (mean ingest 245 ms).
+
+================ RUNNING ABLATION: kv_only (bs=8) ================
+  [BOX kv_only] dev_pair_0 (kestrel): mp_pair=0/4 mp_single=1/8 agree_ic=1/8 exh=7 avg_tok=1999 | CUM pair=0/4 (0.0%) single=1/8 (12.5%)
+  [BOX kv_only] dev_pair_1 (marrow): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/8 (0.0%) single=1/16 (6.2%)
+  [BOX kv_only] dev_pair_2 (tallow): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/12 (0.0%) single=1/24 (4.2%)
+  [BOX kv_only] dev_pair_3 (verbena): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/16 (0.0%) single=1/32 (3.1%)
+  [BOX kv_only] dev_pair_4 (burlap): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/20 (0.0%) single=1/40 (2.5%)
+  [BOX kv_only] dev_pair_5 (cinder): mp_pair=0/4 mp_single=1/8 agree_ic=1/8 exh=7 avg_tok=1984 | CUM pair=0/24 (0.0%) single=2/48 (4.2%)
+  [BOX kv_only] dev_pair_6 (sorrel): mp_pair=0/4 mp_single=1/8 agree_ic=1/8 exh=7 avg_tok=2039 | CUM pair=0/28 (0.0%) single=3/56 (5.4%)
+  [BOX kv_only] dev_pair_7 (wicker): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/32 (0.0%) single=3/64 (4.7%)
+  [BOX kv_only] dev_pair_8 (fennel): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/36 (0.0%) single=3/72 (4.2%)
+  [BOX kv_only] dev_pair_9 (pewter): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/40 (0.0%) single=3/80 (3.8%)
+=== SUMMARY (kv_only) ===
+{
+  "pair_hits_strict": 0,
+  "pair_total": 40,
+  "pair_acc_strict": 0.0,
+  "single_hits_strict": 3,
+  "single_total": 80,
+  "single_acc_strict": 0.0375,
+  "agree_in_context_singles": 3,
+  "agree_in_context_single_rate": 0.0375,
+  "agree_in_context_pairs": 0,
+  "same_ab_count": 37,
+  "opposite_manual_hits": 0,
+  "budget_exhausted_count": 77,
+  "mean_out_tokens": 2035.8,
+  "max_out_tokens": 2048,
+  "mean_ingest_ms": 245.47,
+  "mean_query_latency_ms": 21480.0
+}
+
+================ RUNNING ABLATION: deltanet_only (bs=8) ================
+  [BOX deltanet_only] dev_pair_0 (kestrel): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/4 (0.0%) single=0/8 (0.0%)
+  [BOX deltanet_only] dev_pair_1 (marrow): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/8 (0.0%) single=0/16 (0.0%)
+  [BOX deltanet_only] dev_pair_2 (tallow): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/12 (0.0%) single=0/24 (0.0%)
+  [BOX deltanet_only] dev_pair_3 (verbena): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/16 (0.0%) single=0/32 (0.0%)
+  [BOX deltanet_only] dev_pair_4 (burlap): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/20 (0.0%) single=0/40 (0.0%)
+  [BOX deltanet_only] dev_pair_5 (cinder): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/24 (0.0%) single=0/48 (0.0%)
+  [BOX deltanet_only] dev_pair_6 (sorrel): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/28 (0.0%) single=0/56 (0.0%)
+  [BOX deltanet_only] dev_pair_7 (wicker): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/32 (0.0%) single=0/64 (0.0%)
+  [BOX deltanet_only] dev_pair_8 (fennel): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/36 (0.0%) single=0/72 (0.0%)
+  [BOX deltanet_only] dev_pair_9 (pewter): mp_pair=0/4 mp_single=0/8 agree_ic=0/8 exh=8 avg_tok=2048 | CUM pair=0/40 (0.0%) single=0/80 (0.0%)
+=== SUMMARY (deltanet_only) ===
+{
+  "pair_hits_strict": 0,
+  "pair_total": 40,
+  "pair_acc_strict": 0.0,
+  "single_hits_strict": 0,
+  "single_total": 80,
+  "single_acc_strict": 0.0,
+  "agree_in_context_singles": 0,
+  "agree_in_context_single_rate": 0.0,
+  "agree_in_context_pairs": 0,
+  "same_ab_count": 40,
+  "opposite_manual_hits": 0,
+  "budget_exhausted_count": 80,
+  "mean_out_tokens": 2048.0,
+  "max_out_tokens": 2048,
+  "mean_ingest_ms": 245.47,
+  "mean_query_latency_ms": 21283.86
+}
+
+================ RUNNING ABLATION: full (bs=8) ================
+  [BOX full] dev_pair_0 (kestrel): mp_pair=3/4 mp_single=7/8 agree_ic=6/8 exh=1 avg_tok=932 | CUM pair=3/4 (75.0%) single=7/8 (87.5%)
+  [BOX full] dev_pair_1 (marrow): mp_pair=4/4 mp_single=8/8 agree_ic=4/8 exh=0 avg_tok=1054 | CUM pair=7/8 (87.5%) single=15/16 (93.8%)
+  [BOX full] dev_pair_2 (tallow): mp_pair=2/4 mp_single=5/8 agree_ic=6/8 exh=0 avg_tok=819 | CUM pair=9/12 (75.0%) single=20/24 (83.3%)
+  [BOX full] dev_pair_3 (verbena): mp_pair=1/4 mp_single=4/8 agree_ic=7/8 exh=0 avg_tok=855 | CUM pair=10/16 (62.5%) single=24/32 (75.0%)
+  [BOX full] dev_pair_4 (burlap): mp_pair=4/4 mp_single=8/8 agree_ic=8/8 exh=0 avg_tok=783 | CUM pair=14/20 (70.0%) single=32/40 (80.0%)
+  [BOX full] dev_pair_5 (cinder): mp_pair=4/4 mp_single=8/8 agree_ic=8/8 exh=0 avg_tok=1051 | CUM pair=18/24 (75.0%) single=40/48 (83.3%)
+  [BOX full] dev_pair_6 (sorrel): mp_pair=3/4 mp_single=7/8 agree_ic=7/8 exh=0 avg_tok=787 | CUM pair=21/28 (75.0%) single=47/56 (83.9%)
+  [BOX full] dev_pair_7 (wicker): mp_pair=3/4 mp_single=7/8 agree_ic=7/8 exh=0 avg_tok=979 | CUM pair=24/32 (75.0%) single=54/64 (84.4%)
+  [BOX full] dev_pair_8 (fennel): mp_pair=4/4 mp_single=8/8 agree_ic=8/8 exh=0 avg_tok=1145 | CUM pair=28/36 (77.8%) single=62/72 (86.1%)
+  [BOX full] dev_pair_9 (pewter): mp_pair=4/4 mp_single=8/8 agree_ic=8/8 exh=0 avg_tok=965 | CUM pair=32/40 (80.0%) single=70/80 (87.5%)
+=== SUMMARY (full) ===
+{
+  "pair_hits_strict": 32,
+  "pair_total": 40,
+  "pair_acc_strict": 0.8,
+  "single_hits_strict": 70,
+  "single_total": 80,
+  "single_acc_strict": 0.875,
+  "agree_in_context_singles": 69,
+  "agree_in_context_single_rate": 0.8625,
+  "agree_in_context_pairs": 30,
+  "same_ab_count": 1,
+  "opposite_manual_hits": 1,
+  "budget_exhausted_count": 1,
+  "mean_out_tokens": 936.9,
+  "max_out_tokens": 2048,
+  "mean_ingest_ms": 245.47,
+  "mean_query_latency_ms": 14399.66
+}
+
+=== ALL PHASE 2B ABLATIONS COMPLETE ===
+  kv_only       : pair=0/40 (0.0%) single=3/80 (3.8%) bytes=8.94MB exh=77 avg_tok=2035.8 avg_ms=21480
+  deltanet_only : pair=0/40 (0.0%) single=0/80 (0.0%) bytes=51.90MB exh=80 avg_tok=2048.0 avg_ms=21284
+  full          : pair=32/40 (80.0%) single=70/80 (87.5%) bytes=60.85MB exh=1 avg_tok=936.9 avg_ms=14400
+PHASE2_DONE

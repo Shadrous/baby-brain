@@ -1,0 +1,142 @@
+[
+  {
+    "preset": "kv16_dn_shared",
+    "config": {
+      "name": "kv16_dn_shared",
+      "kv_bits": 16,
+      "kv_retain": 1.0,
+      "kv_salience": "kvnorm",
+      "kv_sink": 4,
+      "kv_tail": 4,
+      "dn_mode": "shared",
+      "conv_bits": 0
+    },
+    "storage": {
+      "mean_file_bytes": 8948884,
+      "mean_tensor_bytes": 8942387,
+      "mean_kv_tensor_bytes": 8942387,
+      "mean_dn_tensor_bytes": 0,
+      "mean_retained_kv_len": 272.9,
+      "compression_vs_full_60_87mb": 6.8,
+      "compress_ms_per_box": 47.61
+    },
+    "metrics": {
+      "pair_hits_strict": 28,
+      "pair_total": 40,
+      "pair_acc_strict": 0.7,
+      "single_hits_strict": 66,
+      "single_total": 80,
+      "single_acc_strict": 0.825,
+      "same_ab_count": 2,
+      "opposite_manual_hits": 1,
+      "budget_exhausted_count": 6,
+      "mean_out_tokens": 1068.0,
+      "mean_query_latency_ms": 15542.7
+    }
+  },
+  {
+    "preset": "kv16_dn_svd4_int8",
+    "config": {
+      "name": "kv16_dn_svd4_int8",
+      "kv_bits": 16,
+      "kv_retain": 1.0,
+      "kv_salience": "kvnorm",
+      "kv_sink": 4,
+      "kv_tail": 4,
+      "dn_mode": "svd_r4_int8",
+      "conv_bits": 8
+    },
+    "storage": {
+      "mean_file_bytes": 10970224,
+      "mean_tensor_bytes": 10920755,
+      "mean_kv_tensor_bytes": 8942387,
+      "mean_dn_tensor_bytes": 1978368,
+      "mean_retained_kv_len": 272.9,
+      "compression_vs_full_60_87mb": 5.55,
+      "compress_ms_per_box": 1655.46
+    },
+    "metrics": {
+      "pair_hits_strict": 11,
+      "pair_total": 40,
+      "pair_acc_strict": 0.275,
+      "single_hits_strict": 35,
+      "single_total": 80,
+      "single_acc_strict": 0.4375,
+      "same_ab_count": 16,
+      "opposite_manual_hits": 0,
+      "budget_exhausted_count": 44,
+      "mean_out_tokens": 1697.6,
+      "mean_query_latency_ms": 19751.5
+    }
+  },
+  {
+    "preset": "kv16_dn_svd8_int8",
+    "config": {
+      "name": "kv16_dn_svd8_int8",
+      "kv_bits": 16,
+      "kv_retain": 1.0,
+      "kv_salience": "kvnorm",
+      "kv_sink": 4,
+      "kv_tail": 4,
+      "dn_mode": "svd_r8_int8",
+      "conv_bits": 8
+    },
+    "storage": {
+      "mean_file_bytes": 11769008,
+      "mean_tensor_bytes": 11719475,
+      "mean_kv_tensor_bytes": 8942387,
+      "mean_dn_tensor_bytes": 2777088,
+      "mean_retained_kv_len": 272.9,
+      "compression_vs_full_60_87mb": 5.17,
+      "compress_ms_per_box": 1653.67
+    },
+    "metrics": {
+      "pair_hits_strict": 24,
+      "pair_total": 40,
+      "pair_acc_strict": 0.6,
+      "single_hits_strict": 62,
+      "single_total": 80,
+      "single_acc_strict": 0.775,
+      "same_ab_count": 1,
+      "opposite_manual_hits": 0,
+      "budget_exhausted_count": 12,
+      "mean_out_tokens": 1185.8,
+      "mean_query_latency_ms": 18130.9
+    }
+  },
+  {
+    "preset": "kv16_dn_int4",
+    "config": {
+      "name": "kv16_dn_int4",
+      "kv_bits": 16,
+      "kv_retain": 1.0,
+      "kv_salience": "kvnorm",
+      "kv_sink": 4,
+      "kv_tail": 4,
+      "dn_mode": "int4",
+      "conv_bits": 8
+    },
+    "storage": {
+      "mean_file_bytes": 17235744,
+      "mean_tensor_bytes": 17199923,
+      "mean_kv_tensor_bytes": 8942387,
+      "mean_dn_tensor_bytes": 8257536,
+      "mean_retained_kv_len": 272.9,
+      "compression_vs_full_60_87mb": 3.53,
+      "compress_ms_per_box": 318.01
+    },
+    "metrics": {
+      "pair_hits_strict": 26,
+      "pair_total": 40,
+      "pair_acc_strict": 0.65,
+      "single_hits_strict": 64,
+      "single_total": 80,
+      "single_acc_strict": 0.8,
+      "same_ab_count": 2,
+      "opposite_manual_hits": 0,
+      "budget_exhausted_count": 12,
+      "mean_out_tokens": 1114.2,
+      "mean_query_latency_ms": 16140.8
+    }
+  }
+]

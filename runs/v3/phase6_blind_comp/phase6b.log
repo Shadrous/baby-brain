@@ -1,0 +1,39 @@
+Verified FROZEN blind_test sha256=90c1d3ee7855ae7bb62011557806a416f45cb5a0a773328f5852a9eb4180e8ab
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [04:14<04:14, 254.43s/it]Fetching 2 files: 100%|██████████| 2/2 [04:14<00:00, 127.22s/it]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:09<1:09:38,  9.83s/it]Loading weights:  24%|██▍       | 103/426 [00:09<00:22, 14.63it/s]Loading weights:  35%|███▍      | 147/426 [00:11<00:16, 17.26it/s]Loading weights:  40%|████      | 172/426 [00:13<00:16, 15.66it/s]Loading weights:  44%|████▍     | 188/426 [00:15<00:16, 14.73it/s]Loading weights:  47%|████▋     | 199/426 [00:15<00:14, 15.51it/s]Loading weights:  49%|████▊     | 207/426 [00:16<00:15, 14.46it/s]Loading weights:  50%|█████     | 213/426 [00:16<00:14, 14.83it/s]Loading weights:  52%|█████▏    | 220/426 [00:17<00:12, 16.53it/s]Loading weights:  53%|█████▎    | 225/426 [00:17<00:13, 14.95it/s]Loading weights:  54%|█████▍    | 229/426 [00:17<00:12, 15.15it/s]Loading weights:  55%|█████▌    | 235/426 [00:17<00:10, 17.76it/s]Loading weights:  56%|█████▌    | 239/426 [00:18<00:12, 14.68it/s]Loading weights:  57%|█████▋    | 242/426 [00:18<00:13, 13.83it/s]Loading weights:  58%|█████▊    | 249/426 [00:18<00:09, 18.38it/s]Loading weights:  59%|█████▉    | 252/426 [00:19<00:11, 14.79it/s]Loading weights:  60%|█████▉    | 255/426 [00:19<00:13, 12.56it/s]Loading weights:  61%|██████    | 258/426 [00:20<00:15, 11.12it/s]Loading weights:  62%|██████▏   | 263/426 [00:20<00:11, 13.86it/s]Loading weights:  62%|██████▏   | 265/426 [00:20<00:12, 13.13it/s]Loading weights:  64%|██████▍   | 273/426 [00:20<00:07, 20.06it/s]Loading weights:  65%|██████▍   | 276/426 [00:20<00:07, 19.89it/s]Loading weights:  65%|██████▌   | 279/426 [00:21<00:12, 12.00it/s]Loading weights:  68%|██████▊   | 288/426 [00:21<00:06, 19.86it/s]Loading weights:  69%|██████▊   | 292/426 [00:21<00:09, 14.72it/s]Loading weights:  69%|██████▉   | 295/426 [00:22<00:09, 13.67it/s]Loading weights:  71%|███████   | 302/426 [00:22<00:06, 19.11it/s]Loading weights:  72%|███████▏  | 305/426 [00:22<00:08, 14.69it/s]Loading weights:  72%|███████▏  | 308/426 [00:23<00:09, 12.37it/s]Loading weights:  73%|███████▎  | 311/426 [00:23<00:10, 10.88it/s]Loading weights:  74%|███████▍  | 316/426 [00:23<00:08, 13.68it/s]Loading weights:  75%|███████▍  | 318/426 [00:23<00:08, 12.93it/s]Loading weights:  77%|███████▋  | 326/426 [00:24<00:04, 20.05it/s]Loading weights:  77%|███████▋  | 329/426 [00:24<00:04, 20.02it/s]Loading weights:  78%|███████▊  | 332/426 [00:24<00:08, 11.64it/s]Loading weights:  80%|███████▉  | 340/426 [00:24<00:04, 19.23it/s]Loading weights:  81%|████████  | 344/426 [00:25<00:05, 14.68it/s]Loading weights:  81%|████████▏ | 347/426 [00:25<00:06, 11.45it/s]Loading weights:  83%|████████▎ | 355/426 [00:26<00:04, 17.09it/s]Loading weights:  84%|████████▍ | 358/426 [00:26<00:05, 12.71it/s]Loading weights:  85%|████████▍ | 361/426 [00:27<00:06, 10.45it/s]Loading weights:  85%|████████▌ | 364/426 [00:27<00:06,  9.38it/s]Loading weights:  87%|████████▋ | 369/426 [00:27<00:04, 11.67it/s]Loading weights:  87%|████████▋ | 371/426 [00:27<00:04, 11.45it/s]Loading weights:  89%|████████▉ | 379/426 [00:28<00:02, 18.75it/s]Loading weights:  90%|████████▉ | 382/426 [00:28<00:02, 19.02it/s]Loading weights:  90%|█████████ | 385/426 [00:28<00:03, 11.94it/s]Loading weights:  92%|█████████▏| 393/426 [00:28<00:01, 19.44it/s]Loading weights:  93%|█████████▎| 397/426 [00:29<00:01, 15.53it/s]Loading weights:  94%|█████████▍| 400/426 [00:29<00:02, 13.00it/s]Loading weights:  96%|█████████▌| 408/426 [00:29<00:00, 19.62it/s]Loading weights:  97%|█████████▋| 412/426 [00:30<00:00, 14.69it/s]Loading weights:  97%|█████████▋| 415/426 [00:30<00:00, 13.45it/s]Loading weights:  98%|█████████▊| 417/426 [00:31<00:00, 10.72it/s]Loading weights:  99%|█████████▉| 422/426 [00:31<00:00, 13.58it/s]Loading weights: 100%|█████████▉| 424/426 [00:31<00:00, 13.86it/s]Loading weights: 100%|██████████| 426/426 [00:31<00:00, 13.59it/s]
+Loaded Qwen/Qwen3.5-4B (fp16) in 302.5s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+Prefilling 40 blind_test manual boxes...
+
+=== BLIND TEST PAIRS: kv4_dn_shared (20 manual pairs) ===
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen3_5ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  [kv4_dn_shared] blind_test_pair_0: 1/5 | CUM pair=1/5 (20.0%) single=6/10 (60.0%) exh=1
+  [kv4_dn_shared] blind_test_pair_1: 2/5 | CUM pair=3/10 (30.0%) single=12/20 (60.0%) exh=5
+  [kv4_dn_shared] blind_test_pair_2: 2/5 | CUM pair=5/15 (33.3%) single=19/30 (63.3%) exh=6
+  [kv4_dn_shared] blind_test_pair_3: 2/5 | CUM pair=7/20 (35.0%) single=26/40 (65.0%) exh=7
+  [kv4_dn_shared] blind_test_pair_4: 1/5 | CUM pair=8/25 (32.0%) single=32/50 (64.0%) exh=8
+  [kv4_dn_shared] blind_test_pair_5: 3/5 | CUM pair=11/30 (36.7%) single=40/60 (66.7%) exh=9
+  [kv4_dn_shared] blind_test_pair_6: 4/5 | CUM pair=15/35 (42.9%) single=48/70 (68.6%) exh=10
+  [kv4_dn_shared] blind_test_pair_7: 1/5 | CUM pair=16/40 (40.0%) single=54/80 (67.5%) exh=11
+  [kv4_dn_shared] blind_test_pair_8: 5/5 | CUM pair=21/45 (46.7%) single=64/90 (71.1%) exh=11
+  [kv4_dn_shared] blind_test_pair_9: 4/5 | CUM pair=25/50 (50.0%) single=73/100 (73.0%) exh=11
+  [kv4_dn_shared] blind_test_pair_10: 3/5 | CUM pair=28/55 (50.9%) single=80/110 (72.7%) exh=13
+  [kv4_dn_shared] blind_test_pair_11: 4/5 | CUM pair=32/60 (53.3%) single=89/120 (74.2%) exh=14
+  [kv4_dn_shared] blind_test_pair_12: 4/5 | CUM pair=36/65 (55.4%) single=98/130 (75.4%) exh=14
+  [kv4_dn_shared] blind_test_pair_13: 4/5 | CUM pair=40/70 (57.1%) single=107/140 (76.4%) exh=14
+  [kv4_dn_shared] blind_test_pair_14: 4/5 | CUM pair=44/75 (58.7%) single=116/150 (77.3%) exh=14
+  [kv4_dn_shared] blind_test_pair_15: 5/5 | CUM pair=49/80 (61.2%) single=126/160 (78.8%) exh=14
+  [kv4_dn_shared] blind_test_pair_16: 0/5 | CUM pair=49/85 (57.6%) single=131/170 (77.1%) exh=14
+  [kv4_dn_shared] blind_test_pair_17: 3/5 | CUM pair=52/90 (57.8%) single=139/180 (77.2%) exh=15
+  [kv4_dn_shared] blind_test_pair_18: 3/5 | CUM pair=55/95 (57.9%) single=146/190 (76.8%) exh=16
+  [kv4_dn_shared] blind_test_pair_19: 4/5 | CUM pair=59/100 (59.0%) single=155/200 (77.5%) exh=17
+=== BLIND PAIRS DONE [kv4_dn_shared]: pair={'hits': 59, 'total': 100, 'acc': 0.59, 'ci95': [0.492, 0.6813]} single={'hits': 155, 'total': 200, 'acc': 0.775, 'ci95': [0.7123, 0.8274]} ===
+
+=== BLIND TEST PAIRS: kv4_r75_dn_shared (20 manual pairs) ===
+  [kv4_r75_dn_shared] blind_test_pair_0: 1/5 | CUM pair=1/5 (20.0%) single=6/10 (60.0%) exh=2

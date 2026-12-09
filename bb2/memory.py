@@ -108,9 +108,16 @@ def _delta_rule():
 class LinearDeltaMemory(nn.Module):
     kind = "delta"
 
-    def __init__(s, d_model, heads=4, d_k=512, d_v=256, beta_bias=-1.0):
+    def __init__(s, d_model, heads=4, d_k=512, d_v=256, beta_bias=-1.0, lookahead=False, look_src="hidden", write_rule="delta"):
         super().__init__()
         s.H, s.dk, s.dv = heads, d_k, d_v
+        s.write_rule = write_rule  # "delta" (erase what the key retrieves, then write) or "additive" (no erase)
+        s.lookahead, s.look_src = lookahead, look_src
+        if lookahead:  # key also sees the stored value's own position (write is offline, so t+1 is available)
+            s.k2 = nn.Linear(d_model, heads * d_k, bias=False)
+            nn.init.zeros_(s.k2.weight)  # starts as the plain key
+            if look_src == "embed":  # the value token's EMBEDDING: its type, without the context before it
+                s.norm_e = nn.LayerNorm(d_model)
         s.d_q, s.d_out = heads * d_k, heads * d_v
         s.norm_w = nn.LayerNorm(d_model)
         s.norm_r = nn.LayerNorm(d_model)
@@ -128,9 +135,23 @@ class LinearDeltaMemory(nn.Module):
     def _heads(s, x, d):
         return x.view(*x.shape[:-1], s.H, d)
 
+    def look_in(s, hn, e):
+        """Input of k2 at each position t: the value token's (t+1) normed hidden state (look_src=hidden) or normed
+        embedding (look_src=embed). Zero at the last position."""
+        x = s.norm_e(e.float()) if s.look_src == "embed" else hn
+        return torch.cat([x[..., 1:, :], torch.zeros_like(x[..., :1, :])], -2)
+
+    def _keys(s, hn, e=None):
+        """Key for the value stored at t+1: from h_t, plus (lookahead) the value token itself, which carries the
+        value's type (a city vs a year) when the context before it does not (lab-notebook 2026-11-15 / 2026-11-20)."""
+        x = s.k(hn)
+        if s.lookahead:
+            x = x + s.k2(s.look_in(hn, e))
+        return F.normalize(s._heads(x, s.dk), dim=-1)
+
     def keys_values(s, h, e):
         h = s.norm_w(h.float())
-        k = F.normalize(s._heads(s.k(h), s.dk), dim=-1)
+        k = s._keys(h, e)
         v = F.normalize(s._heads(s.v(e.float()), s.dv), dim=-1)
         return h, k.flatten(-2), v.flatten(-2)
 
@@ -151,12 +172,17 @@ class LinearDeltaMemory(nn.Module):
             s.chunk_fn = _delta_rule()
         with torch.set_grad_enabled(train):
             hn = s.norm_w(h.float())
-            k = F.normalize(s._heads(s.k(hn), s.dk), dim=-1)
+            k = s._keys(hn, e)
             v = F.normalize(s._heads(s.v(e.float()), s.dv), dim=-1)
             v = torch.cat([v[:, 1:], torch.zeros_like(v[:, :1])], 1)
             mask = mask * torch.cat([mask[:, 1:], torch.zeros_like(mask[:, :1])], 1)
             beta = torch.sigmoid(s.wgate(hn)) * mask.unsqueeze(-1)  # (B,T,H)
             s.last_gate_mean = beta.mean(-1).sum() / mask.sum().clamp(min=1)
+            if s.write_rule == "additive":
+                # S = S0 + sum_t beta_t k_t v_t^T: no erase term, so a later similar key cannot overwrite an earlier
+                # fact and the result does not depend on write order (lab-notebook 2026-11-20, erase-ambig). No decay.
+                S = state[0] + torch.einsum("bthk,bthv,bth->bhkv", k, v, beta)
+                return [S] if train else [S.detach()]
             g = (-s.log_decay.exp()).view(1, 1, -1) * mask.unsqueeze(-1)  # log decay, 0 on padding
             _, S = s.chunk_fn(k, k, v, g=g.expand_as(beta).contiguous(), beta=beta, initial_state=state[0],
                               output_final_state=True, use_qk_l2norm_in_kernel=False)
@@ -178,7 +204,8 @@ class LinearDeltaMemory(nn.Module):
 def make_memory(a, d_model):
     if a.mem == "entity":
         from .entity import EntityMemory
-        return EntityMemory(d_model, a.heads, a.d_k, a.d_v, getattr(a, "beta_bias", -1.0))
+        return EntityMemory(d_model, a.heads, a.d_k, a.d_v, getattr(a, "beta_bias", -1.0), getattr(a, "lookahead", False),
+                            getattr(a, "look_src", "hidden"), getattr(a, "write_rule", "delta"))
     if a.mem == "delta":
         return LinearDeltaMemory(d_model, a.heads, a.d_k, a.d_v, getattr(a, "beta_bias", -1.0))
     return FastMemory(d_model, a.d_mem, a.d_hid, a.chunk, a.inner_steps, a.momentum)

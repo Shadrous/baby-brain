@@ -1,0 +1,103 @@
+Verified runs/v3/bench_dev.json sha256=bb92cced62fa6c0dce7d5ec480b9c1d028137d4b4ce87e09120a2dd8a3f7f429
+
+=== Loading Qwen/Qwen3.5-0.8B (thinking=False, max_new_tokens=64) ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   8%|▊         | 27/320 [00:00<00:01, 267.54it/s]Loading weights:  44%|████▍     | 141/320 [00:00<00:00, 776.14it/s]Loading weights:  79%|███████▉  | 253/320 [00:00<00:00, 925.91it/s]Loading weights: 100%|██████████| 320/320 [00:00<00:00, 874.69it/s]
+Loaded Qwen/Qwen3.5-0.8B in 24.3s (device=cuda:0, dtype=torch.bfloat16)
+[Qwen__Qwen3.5-0.8B__nothink] Running no_manual on 10 pairs...
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  [no_manual] pair 2/10 | single_strict=0/16 (0.0%) | single_ext=0/16 (0.0%)
+  [no_manual] pair 4/10 | single_strict=0/32 (0.0%) | single_ext=0/32 (0.0%)
+  [no_manual] pair 6/10 | single_strict=0/48 (0.0%) | single_ext=0/48 (0.0%)
+  [no_manual] pair 8/10 | single_strict=0/64 (0.0%) | single_ext=0/64 (0.0%)
+  [no_manual] pair 10/10 | single_strict=0/80 (0.0%) | single_ext=0/80 (0.0%)
+[Qwen__Qwen3.5-0.8B__nothink] Running in_context_single on 10 pairs...
+  [in_context] pair 1/10 (4 qpairs) | pair_strict=0/4 (0.0%) single_strict=0/8 (0.0%) | pair_ext=0/4 (0.0%) single_ext=0/8 (0.0%)
+  [in_context] pair 2/10 (8 qpairs) | pair_strict=0/8 (0.0%) single_strict=0/16 (0.0%) | pair_ext=0/8 (0.0%) single_ext=0/16 (0.0%)
+  [in_context] pair 3/10 (12 qpairs) | pair_strict=0/12 (0.0%) single_strict=0/24 (0.0%) | pair_ext=0/12 (0.0%) single_ext=0/24 (0.0%)
+  [in_context] pair 4/10 (16 qpairs) | pair_strict=0/16 (0.0%) single_strict=0/32 (0.0%) | pair_ext=0/16 (0.0%) single_ext=0/32 (0.0%)
+  [in_context] pair 5/10 (20 qpairs) | pair_strict=0/20 (0.0%) single_strict=0/40 (0.0%) | pair_ext=0/20 (0.0%) single_ext=0/40 (0.0%)
+  [in_context] pair 6/10 (24 qpairs) | pair_strict=0/24 (0.0%) single_strict=0/48 (0.0%) | pair_ext=0/24 (0.0%) single_ext=0/48 (0.0%)
+  [in_context] pair 7/10 (28 qpairs) | pair_strict=0/28 (0.0%) single_strict=0/56 (0.0%) | pair_ext=0/28 (0.0%) single_ext=0/56 (0.0%)
+  [in_context] pair 8/10 (32 qpairs) | pair_strict=0/32 (0.0%) single_strict=0/64 (0.0%) | pair_ext=0/32 (0.0%) single_ext=0/64 (0.0%)
+  [in_context] pair 9/10 (36 qpairs) | pair_strict=0/36 (0.0%) single_strict=0/72 (0.0%) | pair_ext=0/36 (0.0%) single_ext=0/72 (0.0%)
+  [in_context] pair 10/10 (40 qpairs) | pair_strict=0/40 (0.0%) single_strict=0/80 (0.0%) | pair_ext=0/40 (0.0%) single_ext=0/80 (0.0%)
+=== SUMMARY Qwen__Qwen3.5-0.8B__nothink ===
+{
+  "model_id": "Qwen/Qwen3.5-0.8B",
+  "slug": "Qwen__Qwen3.5-0.8B__nothink",
+  "enable_thinking": false,
+  "max_new_tokens": 64,
+  "load_s": 24.29,
+  "n_query_pairs": 40,
+  "no_manual": {
+    "single_acc_strict": 0.0,
+    "single_acc_extracted": 0.0,
+    "pair_acc_strict": 0.0,
+    "mean_latency_ms": 625.74
+  },
+  "in_context_single": {
+    "pair_acc_strict": 0.0,
+    "single_acc_strict": 0.0,
+    "pair_acc_extracted": 0.0,
+    "single_acc_extracted": 0.0,
+    "mean_latency_ms": 1054.07,
+    "gate1_pass_strict": false,
+    "gate1_pass_extracted": false
+  }
+}
+
+=== Loading Qwen/Qwen3.5-4B (thinking=False, max_new_tokens=64) ===
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:27<00:27, 27.74s/it]Fetching 2 files: 100%|██████████| 2/2 [00:27<00:00, 13.87s/it]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<02:01,  3.51it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:04, 87.94it/s]Loading weights:  11%|█         | 47/426 [00:00<00:03, 121.33it/s]Loading weights:  18%|█▊        | 78/426 [00:00<00:01, 179.50it/s]Loading weights:  24%|██▎       | 101/426 [00:00<00:01, 177.30it/s]Loading weights:  31%|███       | 132/426 [00:00<00:01, 208.06it/s]Loading weights:  36%|███▋      | 155/426 [00:00<00:01, 202.67it/s]Loading weights:  43%|████▎     | 185/426 [00:01<00:01, 222.87it/s]Loading weights:  49%|████▉     | 209/426 [00:01<00:01, 215.89it/s]Loading weights:  56%|█████▌    | 238/426 [00:01<00:00, 229.71it/s]Loading weights:  62%|██████▏   | 262/426 [00:01<00:00, 220.33it/s]Loading weights:  68%|██████▊   | 291/426 [00:01<00:00, 232.49it/s]Loading weights:  74%|███████▍  | 315/426 [00:01<00:00, 221.95it/s]Loading weights:  81%|████████  | 344/426 [00:01<00:00, 233.41it/s]Loading weights:  86%|████████▋ | 368/426 [00:01<00:00, 223.30it/s]Loading weights:  93%|█████████▎| 397/426 [00:02<00:00, 226.84it/s]Loading weights:  99%|█████████▊| 420/426 [00:02<00:00, 223.57it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 199.76it/s]
+Loaded Qwen/Qwen3.5-4B in 35.1s (device=cuda:0, dtype=torch.bfloat16)
+[Qwen__Qwen3.5-4B__nothink] Running no_manual on 10 pairs...
+  [no_manual] pair 2/10 | single_strict=0/16 (0.0%) | single_ext=0/16 (0.0%)
+  [no_manual] pair 4/10 | single_strict=0/32 (0.0%) | single_ext=0/32 (0.0%)
+  [no_manual] pair 6/10 | single_strict=0/48 (0.0%) | single_ext=0/48 (0.0%)
+  [no_manual] pair 8/10 | single_strict=0/64 (0.0%) | single_ext=0/64 (0.0%)
+  [no_manual] pair 10/10 | single_strict=0/80 (0.0%) | single_ext=0/80 (0.0%)
+[Qwen__Qwen3.5-4B__nothink] Running in_context_single on 10 pairs...
+  [in_context] pair 1/10 (4 qpairs) | pair_strict=0/4 (0.0%) single_strict=0/8 (0.0%) | pair_ext=0/4 (0.0%) single_ext=0/8 (0.0%)
+  [in_context] pair 2/10 (8 qpairs) | pair_strict=0/8 (0.0%) single_strict=0/16 (0.0%) | pair_ext=0/8 (0.0%) single_ext=0/16 (0.0%)
+  [in_context] pair 3/10 (12 qpairs) | pair_strict=0/12 (0.0%) single_strict=1/24 (4.2%) | pair_ext=0/12 (0.0%) single_ext=1/24 (4.2%)
+  [in_context] pair 4/10 (16 qpairs) | pair_strict=0/16 (0.0%) single_strict=1/32 (3.1%) | pair_ext=0/16 (0.0%) single_ext=1/32 (3.1%)
+  [in_context] pair 5/10 (20 qpairs) | pair_strict=0/20 (0.0%) single_strict=2/40 (5.0%) | pair_ext=0/20 (0.0%) single_ext=2/40 (5.0%)
+  [in_context] pair 6/10 (24 qpairs) | pair_strict=0/24 (0.0%) single_strict=2/48 (4.2%) | pair_ext=0/24 (0.0%) single_ext=2/48 (4.2%)
+  [in_context] pair 7/10 (28 qpairs) | pair_strict=0/28 (0.0%) single_strict=2/56 (3.6%) | pair_ext=0/28 (0.0%) single_ext=2/56 (3.6%)
+  [in_context] pair 8/10 (32 qpairs) | pair_strict=0/32 (0.0%) single_strict=2/64 (3.1%) | pair_ext=0/32 (0.0%) single_ext=2/64 (3.1%)
+  [in_context] pair 9/10 (36 qpairs) | pair_strict=0/36 (0.0%) single_strict=2/72 (2.8%) | pair_ext=0/36 (0.0%) single_ext=2/72 (2.8%)
+  [in_context] pair 10/10 (40 qpairs) | pair_strict=0/40 (0.0%) single_strict=2/80 (2.5%) | pair_ext=0/40 (0.0%) single_ext=2/80 (2.5%)
+=== SUMMARY Qwen__Qwen3.5-4B__nothink ===
+{
+  "model_id": "Qwen/Qwen3.5-4B",
+  "slug": "Qwen__Qwen3.5-4B__nothink",
+  "enable_thinking": false,
+  "max_new_tokens": 64,
+  "load_s": 35.14,
+  "n_query_pairs": 40,
+  "no_manual": {
+    "single_acc_strict": 0.0,
+    "single_acc_extracted": 0.0,
+    "pair_acc_strict": 0.0,
+    "mean_latency_ms": 786.57
+  },
+  "in_context_single": {
+    "pair_acc_strict": 0.0,
+    "single_acc_strict": 0.025,
+    "pair_acc_extracted": 0.0,
+    "single_acc_extracted": 0.025,
+    "mean_latency_ms": 964.78,
+    "gate1_pass_strict": false,
+    "gate1_pass_extracted": false
+  }
+}
+
+=== ALL PHASE 1 MODELS COMPLETE ===
+  Qwen__Qwen3.5-0.8B__nothink: no_manual=0.0% | in_ctx pair=0.0% (ext 0.0%) single=0.0% (ext 0.0%) | GATE1_STRICT=FAIL
+  Qwen__Qwen3.5-4B__nothink: no_manual=0.0% | in_ctx pair=0.0% (ext 0.0%) single=2.5% (ext 2.5%) | GATE1_STRICT=FAIL
+PHASE1_DONE
